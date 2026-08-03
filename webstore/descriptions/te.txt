@@ -1,0 +1,19 @@
+Facebook & Instagram అన్ని Messages Delete చేయండి – DM Cleaner
+
+🧹 Chrome side panel నుంచే Facebook Messenger conversations మరియు Instagram DMs శుభ్రం చేయండి. Facebook chats‌ను bulk delete, archive లేదా restore చేయడం, Instagram conversation scan చేసి మీరు పంపిన messages‌ను unsend చేయడం DM Cleaner‌తో సులభం.
+
+✨ ముఖ్య ఫీచర్లు
+
+🗑️ Messenger conversations bulk delete
+📦 Facebook chats archive మరియు restore
+📨 Instagram DM scan మరియు sent messages unsend
+📅 వయస్సు లేదా custom date range filter
+🥷 Stealth mode‌లో పాత messages ముందుగా process
+📊 Live cleanup progress
+🛑 నడుస్తున్న batch‌ను సురక్షితంగా ఆపండి
+
+🚀 Messenger లేదా Instagram DM తెరిచి, DM Cleaner ప్రారంభించి, action ఎంచుకుని confirm చేయండి.
+
+🔒 Extension మీ ప్రస్తుత session‌తో browser‌లో locally పనిచేస్తుంది. Message content collect లేదా upload చేయబడదు.
+
+DM Cleaner స్వతంత్ర extension; Facebook, Instagram, Messenger లేదా Metaతో అనుబంధం లేదు.

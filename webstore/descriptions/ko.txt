@@ -1,0 +1,19 @@
+Facebook 및 Instagram 모든 메시지 삭제 – DM Cleaner
+
+🧹 Chrome 사이드 패널에서 Facebook Messenger 대화와 Instagram DM을 간편하게 정리하세요. DM Cleaner로 Facebook 채팅을 일괄 삭제하고 보관하거나 복원하며, Instagram 대화를 스캔해 내가 보낸 메시지의 전송을 취소할 수 있습니다.
+
+✨ 주요 기능
+
+🗑️ Messenger 대화 일괄 삭제
+📦 Facebook 채팅 보관 및 복원
+📨 Instagram DM 스캔 및 보낸 메시지 전송 취소
+📅 메시지 기간과 사용자 지정 날짜 필터
+🥷 오래된 메시지부터 처리하는 Stealth 모드
+📊 실시간 정리 진행률
+🛑 실행 중인 작업 안전하게 중지
+
+🚀 Messenger 또는 Instagram DM을 열고 DM Cleaner에서 작업을 선택한 뒤 확인하세요.
+
+🔒 기존 로그인 세션을 사용해 브라우저에서 로컬로 작동합니다. 메시지 내용은 수집되거나 업로드되지 않습니다.
+
+DM Cleaner는 Facebook, Instagram, Messenger 또는 Meta와 제휴하지 않은 독립 확장 프로그램입니다.

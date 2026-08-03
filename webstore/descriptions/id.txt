@@ -1,0 +1,19 @@
+Hapus Semua Pesan Facebook & Instagram – DM Cleaner
+
+🧹 Bersihkan percakapan Facebook Messenger dan DM Instagram dari panel samping Chrome. DM Cleaner membantu menghapus chat Facebook secara massal, mengarsipkan atau memulihkan percakapan, memindai DM Instagram, dan membatalkan pengiriman pesan yang Anda kirim.
+
+✨ Fitur utama
+
+🗑️ Hapus percakapan Messenger secara massal
+📦 Arsipkan dan pulihkan chat Facebook
+📨 Pindai DM Instagram dan batalkan pengiriman pesan
+📅 Filter berdasarkan usia atau rentang tanggal
+🥷 Proses pesan lama lebih dulu dengan mode Stealth
+📊 Pantau progres pembersihan secara langsung
+🛑 Hentikan proses dengan aman
+
+🚀 Buka Messenger atau DM Instagram, jalankan DM Cleaner, pilih tindakan, lalu konfirmasi.
+
+🔒 Ekstensi bekerja secara lokal memakai sesi Anda. Isi pesan tidak dikumpulkan atau diunggah.
+
+DM Cleaner adalah ekstensi independen dan tidak berafiliasi dengan Facebook, Instagram, Messenger, atau Meta.

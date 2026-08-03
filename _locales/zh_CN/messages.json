@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "删除 Facebook 和 Instagram 的所有消息" },
+  "extShortName": { "message": "DM Cleaner" },
+  "extDescription": { "message": "批量删除 Facebook Messenger 对话和 Instagram 私信。删除不需要的消息，一键清理两个收件箱。" }
+}

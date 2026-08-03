@@ -1,0 +1,20 @@
+删除 Facebook 和 Instagram 的所有消息 – DM Cleaner
+
+🧹 通过 Chrome 侧边栏轻松清理 Facebook Messenger 对话和 Instagram 私信。DM Cleaner 可批量删除 Facebook 聊天、归档或恢复对话，并扫描 Instagram DM，批量撤回您发送的消息。
+
+✨ 主要功能
+
+🗑️ 批量删除 Messenger 对话
+📦 归档和恢复 Facebook 聊天
+📨 扫描 Instagram 私信并批量撤回已发送消息
+📅 按消息时间或自定义日期范围筛选
+🥷 使用 Stealth 模式优先处理旧消息
+📊 实时查看扫描和清理进度
+🛑 安全停止正在运行的任务
+🪟 在 Chrome 侧边栏中与 Facebook 或 Instagram 并排使用
+
+🚀 打开 Messenger 或 Instagram 私信，启动 DM Cleaner，选择操作并确认即可。
+
+🔒 扩展使用现有登录会话在浏览器本地运行，不会收集或上传消息内容。
+
+DM Cleaner 是独立浏览器扩展，与 Facebook、Instagram、Messenger 或 Meta 无关联。

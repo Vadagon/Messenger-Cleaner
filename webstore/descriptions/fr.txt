@@ -1,0 +1,20 @@
+Supprimer tous les messages Facebook et Instagram – DM Cleaner
+
+🧹 Nettoyez vos conversations Facebook Messenger et vos DM Instagram depuis un panneau latéral Chrome pratique. DM Cleaner permet de supprimer des discussions Facebook en lot, d’archiver ou restaurer des conversations et d’analyser un chat Instagram pour annuler l’envoi de vos messages.
+
+✨ Fonctions principales
+
+🗑️ Suppression groupée de conversations Messenger
+📦 Archivage et restauration des discussions Facebook archivées
+📨 Analyse des DM Instagram et annulation groupée de vos envois
+📅 Filtres par ancienneté ou plage de dates
+🥷 Traitement des messages anciens en premier avec le mode Stealth
+📊 Progression du nettoyage en direct
+🛑 Arrêt sécurisé d’une opération en cours
+🪟 Utilisation côte à côte avec Facebook ou Instagram
+
+🚀 Ouvrez Messenger ou un DM Instagram, lancez DM Cleaner, choisissez une action puis confirmez.
+
+🔒 Tout fonctionne localement avec vos sessions existantes. Le contenu des messages n’est ni collecté ni téléversé.
+
+DM Cleaner est indépendant de Facebook, Instagram, Messenger et Meta.

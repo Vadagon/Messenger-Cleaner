@@ -1,1 +1,34 @@
-# Messanger-Cleaner
+# Delete All Messages for Facebook & Instagram
+
+A Manifest V3 Chrome extension that combines two cleanup workflows in one side panel:
+
+- **Facebook Messenger:** bulk delete conversations, archive chats, and restore archived chats.
+- **Instagram:** scan the active DM conversation and bulk unsend messages sent by the signed-in user.
+
+The side panel automatically selects the correct workflow when the active tab changes or either site navigates without a full page reload.
+
+## Local installation
+
+1. Open `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Choose **Load unpacked** and select this directory.
+4. Open Facebook Messenger or an Instagram DM and click the extension toolbar button.
+
+## Free and unlimited access
+
+Facebook deletes/archives and successful Instagram unsends share a local allowance of 10 actions per calendar day. Facebook restore actions and Instagram scans are not metered. The shared anonymous CleanMySocial license key is stored in `chrome.storage.sync`; a valid `cleanmysocial` entitlement unlocks both workflows.
+
+Checkout and license validation use `https://cleanmysocial.verblike.com/`. No Facebook or Instagram message content is sent to the licensing service.
+
+## Privacy
+
+Facebook conversation actions run in the supported Messenger tab. Instagram scanning communicates directly with Instagram using the user's existing signed-in browser session. The extension does not upload message contents, passwords, cookies, friend lists, or conversation data to the developer.
+
+## Structure
+
+- `src/background/service-worker.js` — shared routing, Instagram jobs, licensing, quota, and platform-aware side-panel selection.
+- `src/lib/facebook-content.js` — Facebook Messenger DOM automation.
+- `src/lib/session.js`, `instagram.js`, `unsend.js` — Instagram session, scanning, and unsend implementation.
+- `src/panel/home.*` — platform chooser.
+- `src/panel/facebook.*` and `instagram.*` — platform-specific side panels.
+- `_locales/` — localized manifest metadata for 19 languages.
