@@ -7,6 +7,11 @@ A Manifest V3 Chrome extension that combines two cleanup workflows in one side p
 
 The side panel automatically selects the correct workflow when the active tab changes or either site navigates without a full page reload.
 
+## Chrome Web Store
+
+- Extension ID: `cboolboidgkagffpalhlojepcghkkfej`
+- Listing: <https://chromewebstore.google.com/detail/cboolboidgkagffpalhlojepcghkkfej>
+
 ## Local installation
 
 1. Open `chrome://extensions`.
