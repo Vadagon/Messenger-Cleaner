@@ -6,6 +6,7 @@ watchInstagramHeaders();
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 chrome.runtime.onInstalled.addListener(async () => {
   await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  await chrome.sidePanel.setOptions({ path: 'src/panel/home.html', enabled: true });
   await getLicenseKey();
 });
 
@@ -231,7 +232,9 @@ async function runDelete({ threadId, messages, oldestFirst = false }) {
 
 // Shared CleanMySocial access, daily quota, Facebook messaging, and panel routing.
 const PURCHASE_URL = 'https://cleanmysocial.verblike.com/';
-const LICENSE_API = 'https://cleanmysocial.verblike.com/api/license?extension=cleanmysocial&key=';
+// Identify this extension specifically, so the server can tell which tool is
+// asking. Asking as 'cleanmysocial' means any purchase unlocks everything.
+const LICENSE_API = 'https://cleanmysocial.verblike.com/api/license?extension=facebook-instagram-cleaner&key=';
 const LICENSE_KEY_STORAGE = 'verblike_license_key';
 const DAILY_USAGE_STORAGE = 'fb_ig_cleaner_daily_usage';
 const LICENSE_CACHE_STORAGE = 'fb_ig_cleaner_license_cache';
@@ -364,17 +367,6 @@ function platformForUrl(url = '') {
   return 'home';
 }
 
-function panelPath(platform) {
-  if (platform === 'instagram') return 'src/panel/instagram.html';
-  if (platform === 'facebook') return 'src/panel/facebook.html';
-  return 'src/panel/home.html';
-}
-
-async function configurePanel(tab) {
-  if (!tab?.id) return;
-  await chrome.sidePanel.setOptions({ tabId: tab.id, path: panelPath(platformForUrl(tab.url)), enabled: true }).catch(() => {});
-}
-
 async function activeTab(windowId) {
   const query = { active: true };
   if (Number.isInteger(windowId)) query.windowId = windowId;
@@ -394,30 +386,27 @@ function publishActiveTab(tab, reason) {
 
 chrome.tabs.onActivated.addListener(async ({ tabId }) => {
   const tab = await chrome.tabs.get(tabId).catch(() => null);
-  if (tab) { await configurePanel(tab); publishActiveTab(tab, 'activated'); }
+  if (tab) publishActiveTab(tab, 'activated');
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (!changeInfo.url && changeInfo.status !== 'complete') return;
-  configurePanel(tab);
   if (tab.active) publishActiveTab(tab, changeInfo.url ? 'navigated' : 'updated');
 });
 
 chrome.webNavigation.onHistoryStateUpdated.addListener(details => {
   if (details.frameId !== 0) return;
   chrome.tabs.get(details.tabId).then(tab => {
-    configurePanel(tab);
     if (tab.active) publishActiveTab(tab, 'history-state');
   }).catch(() => {});
 });
 
 // A newly opened Instagram/Facebook tab can commit its first URL before the
-// normal tabs.onUpdated lifecycle has settled. Configure and announce that
-// first real page immediately so an open side panel never keeps stale state.
+// normal tabs.onUpdated lifecycle has settled. Announce the first real page so
+// the one global side panel immediately renders the active platform workflow.
 chrome.webNavigation.onCommitted.addListener(details => {
   if (details.frameId !== 0) return;
   chrome.tabs.get(details.tabId).then(tab => {
-    configurePanel(tab);
     if (tab.active) publishActiveTab(tab, 'committed');
   }).catch(() => {});
 });
@@ -425,14 +414,31 @@ chrome.webNavigation.onCommitted.addListener(details => {
 chrome.windows.onFocusChanged.addListener(async windowId => {
   if (windowId === chrome.windows.WINDOW_ID_NONE) return;
   const tab = await activeTab(windowId);
-  if (tab) { await configurePanel(tab); publishActiveTab(tab, 'window-focused'); }
+  if (tab) publishActiveTab(tab, 'window-focused');
 });
 
 chrome.runtime.onStartup.addListener(async () => {
-  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
-  const tabs = await chrome.tabs.query({});
-  await Promise.all(tabs.map(configurePanel));
+  await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+  await chrome.sidePanel.setOptions({ path: 'src/panel/home.html', enabled: true }).catch(() => {});
 });
+
+// Chrome 142+ exposes close events. During migration from older versions that
+// created one panel instance per tab, closing any retained instance should also
+// close the other instances in that window so none can reappear on tab return.
+let closingAllPanels = false;
+if (chrome.sidePanel.onClosed && chrome.sidePanel.close) {
+  chrome.sidePanel.onClosed.addListener(async ({ windowId }) => {
+    if (closingAllPanels) return;
+    closingAllPanels = true;
+    try {
+      await chrome.sidePanel.close({ windowId }).catch(() => {});
+      const tabs = await chrome.tabs.query({ windowId });
+      await Promise.all(tabs.map(tab => chrome.sidePanel.close({ tabId: tab.id }).catch(() => {})));
+    } finally {
+      closingAllPanels = false;
+    }
+  });
+}
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (!message?.type) return false;
@@ -446,11 +452,10 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.type === 'OPEN_PLATFORM') {
     const url = message.platform === 'instagram' ? 'https://www.instagram.com/direct/inbox/' : 'https://www.facebook.com/messages/';
     chrome.tabs.create({ url, active: true }).then(async tab => {
-      // A side panel is scoped to its tab. Explicitly open the configured panel
-      // for the newly created tab; otherwise Chrome can leave the visible panel
-      // attached to the chooser tab until the user switches tabs again.
-      await configurePanel({ ...tab, url });
-      if (chrome.sidePanel.open) await chrome.sidePanel.open({ tabId: tab.id }).catch(() => {});
+      // Keep one global side-panel instance for the window. Tab-specific panels
+      // retain independent open/closed state and can reappear when revisiting a
+      // tab, even after the user closed a different instance.
+      if (chrome.sidePanel.open) await chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
       publishActiveTab({ ...tab, url, active: true }, 'platform-opened');
       respond({ ok: true, tabId: tab.id });
     }).catch(error => respond({ ok: false, error: error.message }));
@@ -499,4 +504,4 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   return false;
 });
 
-activeTab().then(configurePanel).catch(() => {});
+chrome.sidePanel.setOptions({ path: 'src/panel/home.html', enabled: true }).catch(() => {});
