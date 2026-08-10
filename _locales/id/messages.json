@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Hapus Semua Pesan Facebook & Instagram" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Hapus massal chat Facebook Messenger dan DM Instagram. Hapus pesan tak diinginkan dan bersihkan kedua kotak masuk dalam 1 klik." }
+  "extName": {
+    "message": "Hapus Semua Pesan Facebook & Instagram"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Hapus massal chat Facebook Messenger dan DM Instagram. Hapus pesan tak diinginkan dan bersihkan kedua kotak masuk dalam 1 klik."
+  },
+  "igPanelSubtitle": {
+    "message": "Batalkan pengiriman DM Instagram Anda secara massal"
+  },
+  "igSignIn": {
+    "message": "Masuk"
+  },
+  "igSignInDescription": {
+    "message": "Masuk melalui tab Instagram di sebelah panel ini."
+  },
+  "igReload": {
+    "message": "Muat ulang Instagram"
+  },
+  "igConversation": {
+    "message": "Percakapan"
+  },
+  "igNoConversation": {
+    "message": "Tidak ada percakapan"
+  },
+  "igSelectConversation": {
+    "message": "Pilih percakapan di tab Instagram."
+  },
+  "igReadyToScan": {
+    "message": "Siap untuk memindai."
+  },
+  "igChooseHow": {
+    "message": "Pilih cara membersihkannya"
+  },
+  "igScanDescription": {
+    "message": "Pindai terlebih dahulu untuk melihat pratinjau pesan Anda, atau segera mulai menghapus saat pesan lama dimuat."
+  },
+  "igScan": {
+    "message": "Pindai"
+  },
+  "or": {
+    "message": "atau"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "Hapus tanpa pemindaian"
+  },
+  "igManyMessagesTitle": {
+    "message": "Sepertinya Anda punya banyak pesan."
+  },
+  "igManyMessagesDescription": {
+    "message": "Apakah Anda ingin mulai menghapus sekarang daripada menunggu pemindaian penuh?"
+  },
+  "igStartDeletingNow": {
+    "message": "Mulai hapus sekarang"
+  },
+  "igScanning": {
+    "message": "Memindai…"
+  },
+  "igTotal": {
+    "message": "Jumlah"
+  },
+  "igYours": {
+    "message": "Milikmu"
+  },
+  "igDelete": {
+    "message": "Hapus"
+  },
+  "igDeleteDescription": {
+    "message": "Sekitar 3,5 detik antara setiap penghapusan pesan untuk mengurangi risiko pemblokiran Instagram."
+  },
+  "igWhatToDelete": {
+    "message": "Apa yang harus dihapus"
+  },
+  "igEverything": {
+    "message": "Semuanya"
+  },
+  "igOlderMonth": {
+    "message": "Lebih dari 1 bulan"
+  },
+  "igOlderSixMonths": {
+    "message": "Lebih tua dari 6 bulan"
+  },
+  "igOlderYear": {
+    "message": "Lebih tua dari 1 tahun"
+  },
+  "igCustom": {
+    "message": "Adat"
+  },
+  "igFrom": {
+    "message": "Dari"
+  },
+  "igTo": {
+    "message": "Untuk"
+  },
+  "igStealthMode": {
+    "message": "Modus sembunyi-sembunyi"
+  },
+  "igOldestFirst": {
+    "message": "Menghapus dari terlama ke terbaru."
+  },
+  "igStealthHelp": {
+    "message": "Menghapus dari terlama ke terbaru. Pesan lama Anda didahulukan, sehingga orang lain tidak melihat pesan terbaru Anda hilang."
+  },
+  "igUnsendAll": {
+    "message": "Batalkan pengiriman semuanya"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "Mulai segera menghapus?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner akan memuat dan menghapus pesan terkirim Anda dari yang terbaru hingga terlama. Anda tidak akan melihat pratinjau lengkap terlebih dahulu. Hal ini tidak dapat dibatalkan."
+  },
+  "igScanningAndDeleting": {
+    "message": "Memuat dan menghapus pesan terbaru…"
+  },
+  "igDailyLimitReached": {
+    "message": "Batas gratis harian tercapai"
+  },
+  "igUnsendComplete": {
+    "message": "✓ Pembatalan pengiriman selesai"
+  },
+  "igCooldown": {
+    "message": "Instagram mendorong kembali, memperlambat dan mencoba lagi…"
+  },
+  "igStreamingProgress": {
+    "message": "$1 yang dipindai · menghapus $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "memuat lebih lama…"
+  },
+  "milestoneTitle": {
+    "message": "Kerja bagus!"
+  },
+  "milestoneMessage": {
+    "message": "Anda telah menghapus pesan $1!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "Menikmati Pembersih DM? Tinjauan singkat membantu orang lain menemukannya."
+  },
+  "footerReview": {
+    "message": "Menikmati Pembersih DM? Tinggalkan ulasan"
+  },
+  "igPromoQuestion": {
+    "message": "Ingin tahu siapa yang tidak mengikuti Anda kembali?"
+  },
+  "igPromoName": {
+    "message": "Pelacak Pengikut untuk Instagram"
+  },
+  "fbPromoQuestion": {
+    "message": "Perlu membersihkan daftar teman Anda juga?"
+  },
+  "fbPromoName": {
+    "message": "Penghapus Teman Massal untuk Facebook"
+  },
+  "homePlatforms": {
+    "message": "Facebook & Instagram"
+  },
+  "homeEyebrow": {
+    "message": "SATU PEMBERSIH · DUA KOTAK MASUK"
+  },
+  "homeTitle": {
+    "message": "Pilih tempat untuk membersihkan"
+  },
+  "homeDescription": {
+    "message": "Buka kotak masuk yang didukung. Panel samping secara otomatis beralih ke alur kerja yang tepat."
+  },
+  "homeFacebook": {
+    "message": "Facebook Messenger"
+  },
+  "homeFacebookDescription": {
+    "message": "Hapus, arsipkan, atau pulihkan percakapan"
+  },
+  "homeInstagram": {
+    "message": "DM Instagram"
+  },
+  "homeInstagramDescription": {
+    "message": "Pindai dan batalkan pengiriman pesan yang Anda kirim"
+  },
+  "homePrivacy": {
+    "message": "Berjalan secara lokal di browser Anda. Tidak ada konten pesan yang dikumpulkan."
+  },
+  "igSignedIn": {
+    "message": "Masuk"
+  },
+  "igSignedInAs": {
+    "message": "Masuk sebagai pengguna Instagram $1.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "Percakapan Instagram"
+  },
+  "igInstagramUser": {
+    "message": "pengguna Instagram"
+  },
+  "igGroupConversation": {
+    "message": "Percakapan kelompok"
+  },
+  "igParticipants": {
+    "message": "Peserta $1",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "Percakapan terdeteksi"
+  },
+  "igScanComplete": {
+    "message": "✓ Pemindaian selesai"
+  },
+  "igScanCounts": {
+    "message": "Pesan $1 · $2 milik Anda",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "Pesan $1",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 siap dihapus",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "Tidak ada apa pun dalam kisaran ini"
+  },
+  "igUnsendCount": {
+    "message": "Batalkan pengiriman pesan $1",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ Pemindaian terhenti"
+  },
+  "igScanFailed": {
+    "message": "Pemindaian gagal"
+  },
+  "igFindingConversation": {
+    "message": "Menemukan percakapan Anda…"
+  },
+  "igScanningConversation": {
+    "message": "Memindai $1…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "Memindai · halaman $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "Batalkan pengiriman pesan $1?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nPerkiraan waktu: sekitar $2 menit (sekitar 3,5 detik antara setiap pesan).\n\nHal ini tidak dapat dibatalkan.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram sempat memblokir kami"
+  },
+  "igTabClosed": {
+    "message": "Tab Instagram ditutup. Buka kembali percakapan dan penghapusan akan dilanjutkan dengan sendirinya."
+  },
+  "igDeleteStats": {
+    "message": "$1 dihapus · $2 gagal",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Pembersih Messenger – Hapus Semua Pesan Facebook"
+  },
+  "extensionShortName": {
+    "message": "Pembersih Messenger"
+  },
+  "extensionDescription": {
+    "message": "Hapus percakapan Facebook Messenger secara massal dan hapus pesan yang tidak diinginkan untuk membersihkan kotak masuk Anda dalam 1 klik."
+  },
+  "panelTitle": {
+    "message": "Pembersih Messenger"
+  },
+  "checkingTab": {
+    "message": "Memeriksa tab saat ini…"
+  },
+  "refresh": {
+    "message": "Segarkan"
+  },
+  "openMessengerTitle": {
+    "message": "Buka Facebook Messenger"
+  },
+  "openMessengerDescription": {
+    "message": "Beralih ke kotak masuk Messenger untuk mulai membersihkan percakapan."
+  },
+  "openMessengerButton": {
+    "message": "Buka Messenger"
+  },
+  "ready": {
+    "message": "Siap"
+  },
+  "chooseAction": {
+    "message": "Pilih tindakan di bawah ini"
+  },
+  "stop": {
+    "message": "Berhenti"
+  },
+  "inboxTools": {
+    "message": "ALAT KOTAK MASUK"
+  },
+  "bulkActions": {
+    "message": "Tindakan massal"
+  },
+  "speed": {
+    "message": "Kecepatan"
+  },
+  "speedSafe": {
+    "message": "Aman"
+  },
+  "speedNormal": {
+    "message": "Biasa"
+  },
+  "speedFast": {
+    "message": "Cepat"
+  },
+  "deleteAll": {
+    "message": "Hapus semua obrolan"
+  },
+  "deleteAllDescription": {
+    "message": "Hapus secara permanen setiap percakapan yang terlihat"
+  },
+  "archiveAll": {
+    "message": "Arsipkan semua obrolan"
+  },
+  "archiveAllDescription": {
+    "message": "Pindahkan percakapan kotak masuk ke dalam arsip"
+  },
+  "restoreAll": {
+    "message": "Pulihkan obrolan yang diarsipkan"
+  },
+  "restoreAllDescription": {
+    "message": "Buka Obrolan yang Diarsipkan untuk memulihkan percakapan"
+  },
+  "keepTabVisible": {
+    "message": "Jaga agar tab Messenger tetap terlihat."
+  },
+  "pauseNotice": {
+    "message": "Pembersihan dijeda dengan aman saat Anda beralih dan dilanjutkan saat Anda kembali."
+  },
+  "localPrivacy": {
+    "message": "Berjalan secara lokal di browser Anda"
+  },
+  "noData": {
+    "message": "Tidak ada data pesan yang dikumpulkan"
+  },
+  "confirmDeleteTitle": {
+    "message": "Hapus setiap percakapan?"
+  },
+  "confirmDeleteDescription": {
+    "message": "Hal ini tidak dapat dibatalkan. Messenger dapat menghapus percakapan dan riwayat pesannya secara permanen."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "Saya memahami tindakan ini bersifat permanen"
+  },
+  "cancel": {
+    "message": "Batalkan"
+  },
+  "deleteNow": {
+    "message": "Hapus sekarang"
+  },
+  "connectedToMessenger": {
+    "message": "Terhubung ke Messenger"
+  },
+  "loadingMessenger": {
+    "message": "Memuat Messenger…"
+  },
+  "notOnMessenger": {
+    "message": "Messenger tidak aktif"
+  },
+  "noActiveTab": {
+    "message": "Tidak ada tab yang aktif"
+  },
+  "openArchivedTooltip": {
+    "message": "Buka Obrolan yang Diarsipkan untuk memulihkan percakapan"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "Pengarsipan tidak tersedia pada obrolan yang Diarsipkan"
+  },
+  "working": {
+    "message": "Bekerja"
+  },
+  "paused": {
+    "message": "Dijeda"
+  },
+  "complete": {
+    "message": "Lengkap"
+  },
+  "stopped": {
+    "message": "Berhenti"
+  },
+  "error": {
+    "message": "Kesalahan"
+  },
+  "status": {
+    "message": "Status"
+  },
+  "startFailed": {
+    "message": "Tidak dapat memulai operasi."
+  },
+  "starting": {
+    "message": "Mulai…"
+  },
+  "freeBadge": {
+    "message": "GRATIS"
+  },
+  "unlimitedBadge": {
+    "message": "TANPA BATAS"
+  },
+  "dailyFreeUsage": {
+    "message": "Penggunaan gratis setiap hari"
+  },
+  "getUnlimited": {
+    "message": "DAPATKAN TANPA BATAS"
+  },
+  "quotaExplanation": {
+    "message": "Semua tindakan pembersihan Facebook dan Instagram memiliki batas 10 tindakan per hari."
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "freePlanLimit": {
+    "message": "BATAS PAKET GRATIS"
+  },
+  "dailyLimitTitle": {
+    "message": "10 tindakan gratis Anda digunakan"
+  },
+  "dailyLimitDescription": {
+    "message": "Paket gratis mencakup 10 tindakan pembersihan setiap hari. Tingkatkan untuk pembersihan tanpa batas."
+  },
+  "upgradeTitle": {
+    "message": "Buka kunci pembersihan tanpa batas"
+  },
+  "upgradeDescription": {
+    "message": "Hapus batas harian dan bersihkan akun sosial Anda kapan pun Anda mau."
+  },
+  "unlimitedBenefit": {
+    "message": "Tindakan pembersihan tanpa batas"
+  },
+  "allExtensionsBenefit": {
+    "message": "Akses ke paket CleanMySocial"
+  },
+  "lifetimeBenefit": {
+    "message": "Pembelian satu kali"
+  },
+  "getUnlimitedAccess": {
+    "message": "Dapatkan akses tanpa batas"
+  },
+  "alreadyPurchased": {
+    "message": "Sudah dibeli?"
+  },
+  "licensePlaceholder": {
+    "message": "Kunci lisensi"
+  },
+  "unlock": {
+    "message": "Buka kunci"
+  },
+  "checkingLicense": {
+    "message": "Memeriksa lisensi…"
+  },
+  "licenseActivated": {
+    "message": "Akses tak terbatas diaktifkan."
+  },
+  "licenseInvalid": {
+    "message": "Kunci lisensi itu tidak aktif."
+  },
+  "batchComplete": {
+    "message": "BATCH SELESAI"
+  },
+  "reviewTitle": {
+    "message": "Menikmati Pembersih Messenger?"
+  },
+  "reviewDescription": {
+    "message": "Tinjauan singkat Toko Web Chrome membantu lebih banyak orang menemukan ekstensi tersebut."
+  },
+  "maybeLater": {
+    "message": "Mungkin nanti"
+  },
+  "leaveReview": {
+    "message": "Tinggalkan ulasan"
+  },
+  "panelSubtitle": {
+    "message": "Bersihkan obrolan Facebook Anda secara massal"
+  },
+  "connectMessenger": {
+    "message": "Buka Messenger"
+  },
+  "connectDescription": {
+    "message": "Buka kotak masuk Messenger Anda di tab di samping panel ini."
+  },
+  "waiting": {
+    "message": "Menunggu"
+  },
+  "connected": {
+    "message": "Terhubung"
+  },
+  "loading": {
+    "message": "Memuat"
+  },
+  "chooseCleanupAction": {
+    "message": "Pilih suatu tindakan"
+  },
+  "actionDescription": {
+    "message": "Pilih apa yang harus dilakukan Messenger Cleaner dengan percakapan Anda."
+  },
+  "processTitle": {
+    "message": "Proses percakapan"
+  },
+  "inboxView": {
+    "message": "Kotak masuk"
+  },
+  "archivedView": {
+    "message": "Diarsipkan"
+  },
+  "igPrivacy": {
+    "message": "Pesan Anda tetap berada di antara browser dan Instagram. Tidak ada data akun yang diunggah."
+  },
+  "igUnsendThese": {
+    "message": "Batalkan pengiriman pesan ini?"
+  },
+  "igUnsend": {
+    "message": "Batalkan pengiriman"
+  }
 }

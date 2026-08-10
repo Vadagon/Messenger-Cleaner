@@ -14,10 +14,22 @@ The side panel automatically selects the correct workflow when the active tab ch
 
 ## Local installation
 
+Build the production package first:
+
+```bash
+npm install
+npm run build
+```
+
 1. Open `chrome://extensions`.
 2. Enable **Developer mode**.
-3. Choose **Load unpacked** and select this directory.
+3. Choose **Load unpacked** and select the generated `dist` directory.
 4. Open Facebook Messenger or an Instagram DM and click the extension toolbar button.
+
+`npm run build` bundles and minifies the React panels, background service worker, and Messenger content script. It creates:
+
+- `dist/` — unpacked production extension for local testing.
+- `dist.zip` — compressed package with `manifest.json` at its root, ready for Chrome Web Store upload.
 
 ## Free and unlimited access
 
@@ -34,6 +46,7 @@ Facebook conversation actions run in the supported Messenger tab. Instagram scan
 - `src/background/service-worker.js` — shared routing, Instagram jobs, licensing, quota, and platform-aware side-panel selection.
 - `src/lib/facebook-content.js` — Facebook Messenger DOM automation.
 - `src/lib/session.js`, `instagram.js`, `unsend.js` — Instagram session, scanning, and unsend implementation.
-- `src/panel/home.*` — platform chooser.
-- `src/panel/facebook.*` and `instagram.*` — platform-specific side panels.
+- `src/react/` — React panel entry points, shared React surface, and panel markup.
+- `src/panel/home.js`, `facebook.js`, and `instagram.js` — controller adapters loaded after React mounts each panel.
+- `scripts/build.mjs` — production bundling, minification, validation, and ZIP packaging.
 - `_locales/` — localized manifest metadata for 19 languages.

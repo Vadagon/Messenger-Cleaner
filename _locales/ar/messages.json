@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "حذف جميع رسائل Facebook وInstagram" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "احذف محادثات Facebook Messenger ورسائل Instagram جماعيًا. تخلّص من الرسائل غير المرغوبة ونظّف صندوقي الوارد بنقرة واحدة." }
+  "extName": {
+    "message": "حذف جميع رسائل Facebook وInstagram"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "احذف محادثات Facebook Messenger ورسائل Instagram جماعيًا. تخلّص من الرسائل غير المرغوبة ونظّف صندوقي الوارد بنقرة واحدة."
+  },
+  "igPanelSubtitle": {
+    "message": "قم بإلغاء إرسال رسائل Instagram DM الخاصة بك بشكل جماعي"
+  },
+  "igSignIn": {
+    "message": "تسجيل الدخول"
+  },
+  "igSignInDescription": {
+    "message": "قم بتسجيل الدخول من خلال علامة التبويب Instagram الموجودة بجوار هذه اللوحة."
+  },
+  "igReload": {
+    "message": "إعادة تحميل الانستقرام"
+  },
+  "igConversation": {
+    "message": "محادثة"
+  },
+  "igNoConversation": {
+    "message": "لا محادثة"
+  },
+  "igSelectConversation": {
+    "message": "حدد محادثة في علامة التبويب Instagram."
+  },
+  "igReadyToScan": {
+    "message": "جاهز للمسح."
+  },
+  "igChooseHow": {
+    "message": "اختر كيفية التنظيف"
+  },
+  "igScanDescription": {
+    "message": "قم بالمسح أولاً لمعاينة رسائلك، أو ابدأ في الحذف فورًا أثناء تحميل الرسائل القديمة."
+  },
+  "igScan": {
+    "message": "مسح"
+  },
+  "or": {
+    "message": "أو"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "حذف دون المسح"
+  },
+  "igManyMessagesTitle": {
+    "message": "يبدو أن لديك الكثير من الرسائل."
+  },
+  "igManyMessagesDescription": {
+    "message": "هل ترغب في بدء الحذف الآن بدلاً من انتظار الفحص الكامل؟"
+  },
+  "igStartDeletingNow": {
+    "message": "ابدأ بالحذف الآن"
+  },
+  "igScanning": {
+    "message": "جارٍ المسح…"
+  },
+  "igTotal": {
+    "message": "المجموع"
+  },
+  "igYours": {
+    "message": "لك"
+  },
+  "igDelete": {
+    "message": "حذف"
+  },
+  "igDeleteDescription": {
+    "message": "حوالي 3.5 ثانية بين كل عملية حذف للرسالة لتقليل مخاطر حظر Instagram."
+  },
+  "igWhatToDelete": {
+    "message": "ما يجب حذفه"
+  },
+  "igEverything": {
+    "message": "كل شيء"
+  },
+  "igOlderMonth": {
+    "message": "أقدم من شهر واحد"
+  },
+  "igOlderSixMonths": {
+    "message": "أقدم من 6 أشهر"
+  },
+  "igOlderYear": {
+    "message": "أقدم من 1 سنة"
+  },
+  "igCustom": {
+    "message": "مخصص"
+  },
+  "igFrom": {
+    "message": "من"
+  },
+  "igTo": {
+    "message": "ل"
+  },
+  "igStealthMode": {
+    "message": "وضع التخفي"
+  },
+  "igOldestFirst": {
+    "message": "الحذف من الأقدم إلى الأحدث."
+  },
+  "igStealthHelp": {
+    "message": "الحذف من الأقدم إلى الأحدث. يتم إرسال رسائلك القديمة أولاً، حتى لا يرى الشخص الآخر رسائلك الأخيرة تختفي."
+  },
+  "igUnsendAll": {
+    "message": "قم بإلغاء إرسال الكل"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "البدء في الحذف على الفور؟"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "سيقوم DM Cleaner بتحميل وحذف رسائلك المرسلة من الأحدث إلى الأقدم. لن ترى معاينة كاملة أولاً. لا يمكن التراجع عن هذا."
+  },
+  "igScanningAndDeleting": {
+    "message": "جارٍ تحميل أحدث الرسائل وحذفها..."
+  },
+  "igDailyLimitReached": {
+    "message": "تم الوصول إلى الحد المجاني اليومي"
+  },
+  "igUnsendComplete": {
+    "message": "✓ اكتمل إلغاء الإرسال"
+  },
+  "igCooldown": {
+    "message": "إنستغرام يتراجع ويبطئ ويعيد المحاولة.."
+  },
+  "igStreamingProgress": {
+    "message": "تم مسح $1 · تم حذف $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "تحميل كبار السن…"
+  },
+  "milestoneTitle": {
+    "message": "عمل عظيم!"
+  },
+  "milestoneMessage": {
+    "message": "لقد قمت بحذف رسائل $1!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "هل تستمتع بـ DM Cleaner؟ تساعد المراجعة السريعة الآخرين في العثور عليه."
+  },
+  "footerReview": {
+    "message": "هل تستمتع بـ DM Cleaner؟ ترك التعليق"
+  },
+  "igPromoQuestion": {
+    "message": "هل تريد معرفة من لا يتابعك؟"
+  },
+  "igPromoName": {
+    "message": "تعقب المتابعين ل Instagram"
+  },
+  "fbPromoQuestion": {
+    "message": "هل تحتاج إلى تنظيف قائمة أصدقائك أيضًا؟"
+  },
+  "fbPromoName": {
+    "message": "مزيل الأصدقاء الشامل للفيسبوك"
+  },
+  "homePlatforms": {
+    "message": "فيسبوك وإنستغرام"
+  },
+  "homeEyebrow": {
+    "message": "منظف واحد · صندوقان للبريد الوارد"
+  },
+  "homeTitle": {
+    "message": "اختر مكان التنظيف"
+  },
+  "homeDescription": {
+    "message": "افتح صندوق الوارد المدعوم. تتحول اللوحة الجانبية تلقائيًا إلى سير العمل الصحيح."
+  },
+  "homeFacebook": {
+    "message": "فيسبوك ماسنجر"
+  },
+  "homeFacebookDescription": {
+    "message": "حذف المحادثات أو أرشفتها أو استعادتها"
+  },
+  "homeInstagram": {
+    "message": "رسائل مباشرة على إنستغرام"
+  },
+  "homeInstagramDescription": {
+    "message": "مسح وإلغاء إرسال الرسائل التي أرسلتها"
+  },
+  "homePrivacy": {
+    "message": "يعمل محليا في المتصفح الخاص بك. يتم جمع أية محتويات الرسالة."
+  },
+  "igSignedIn": {
+    "message": "تم تسجيل الدخول"
+  },
+  "igSignedInAs": {
+    "message": "تم تسجيل الدخول كمستخدم Instagram $1.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "محادثة انستغرام"
+  },
+  "igInstagramUser": {
+    "message": "مستخدم انستغرام"
+  },
+  "igGroupConversation": {
+    "message": "محادثة جماعية"
+  },
+  "igParticipants": {
+    "message": "المشاركون في $1",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "تم اكتشاف المحادثة"
+  },
+  "igScanComplete": {
+    "message": "✓ اكتمل المسح"
+  },
+  "igScanCounts": {
+    "message": "رسائل $1 · $2 لك",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "رسائل $1",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 جاهز للحذف",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "لا شيء في هذا النطاق"
+  },
+  "igUnsendCount": {
+    "message": "قم بإلغاء إرسال رسائل $1",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ توقف المسح"
+  },
+  "igScanFailed": {
+    "message": "فشل المسح"
+  },
+  "igFindingConversation": {
+    "message": "جارٍ العثور على محادثتك..."
+  },
+  "igScanningConversation": {
+    "message": "جارٍ مسح $1...",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "المسح الضوئي · صفحة $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "هل تريد إلغاء إرسال رسائل $1؟",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nالوقت المقدر: حوالي $2 دقيقة (حوالي 3.5 ثانية بين كل رسالة).\n\nلا يمكن التراجع عن هذا.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ قام Instagram بحظرنا لفترة وجيزة"
+  },
+  "igTabClosed": {
+    "message": "تم إغلاق علامة تبويب Instagram. أعد فتح المحادثة واستأنف الحذف من تلقاء نفسه."
+  },
+  "igDeleteStats": {
+    "message": "تم حذف $1 · فشل $2",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Messenger Cleaner – حذف جميع رسائل الفيسبوك"
+  },
+  "extensionShortName": {
+    "message": "منظف رسول"
+  },
+  "extensionDescription": {
+    "message": "قم بحذف محادثات Facebook Messenger بشكل جماعي وإزالة الرسائل غير المرغوب فيها لتنظيف صندوق الوارد الخاص بك بنقرة واحدة."
+  },
+  "panelTitle": {
+    "message": "منظف رسول"
+  },
+  "checkingTab": {
+    "message": "جارٍ التحقق من علامة التبويب الحالية..."
+  },
+  "refresh": {
+    "message": "تحديث"
+  },
+  "openMessengerTitle": {
+    "message": "افتح فيسبوك ماسنجر"
+  },
+  "openMessengerDescription": {
+    "message": "قم بالتبديل إلى البريد الوارد لبرنامج Messenger لبدء تنظيف المحادثات."
+  },
+  "openMessengerButton": {
+    "message": "افتح الماسنجر"
+  },
+  "ready": {
+    "message": "جاهز"
+  },
+  "chooseAction": {
+    "message": "اختر إجراءً أدناه"
+  },
+  "stop": {
+    "message": "توقف"
+  },
+  "inboxTools": {
+    "message": "أدوات البريد الوارد"
+  },
+  "bulkActions": {
+    "message": "الإجراءات السائبة"
+  },
+  "speed": {
+    "message": "السرعة"
+  },
+  "speedSafe": {
+    "message": "آمنة"
+  },
+  "speedNormal": {
+    "message": "عادي"
+  },
+  "speedFast": {
+    "message": "سريع"
+  },
+  "deleteAll": {
+    "message": "حذف جميع الدردشات"
+  },
+  "deleteAllDescription": {
+    "message": "قم بإزالة كل محادثة مرئية نهائيًا"
+  },
+  "archiveAll": {
+    "message": "أرشفة جميع الدردشات"
+  },
+  "archiveAllDescription": {
+    "message": "نقل محادثات البريد الوارد إلى الأرشيف"
+  },
+  "restoreAll": {
+    "message": "استعادة الدردشات المؤرشفة"
+  },
+  "restoreAllDescription": {
+    "message": "افتح الدردشات المؤرشفة لاستعادة المحادثات"
+  },
+  "keepTabVisible": {
+    "message": "أبقِ علامة تبويب Messenger مرئية."
+  },
+  "pauseNotice": {
+    "message": "يتوقف التنظيف مؤقتًا بشكل آمن عند التبديل بعيدًا ويستأنف عند العودة."
+  },
+  "localPrivacy": {
+    "message": "يعمل محليا في المتصفح الخاص بك"
+  },
+  "noData": {
+    "message": "لم يتم جمع بيانات الرسالة"
+  },
+  "confirmDeleteTitle": {
+    "message": "هل تريد حذف كل محادثة؟"
+  },
+  "confirmDeleteDescription": {
+    "message": "لا يمكن التراجع عن هذا. قد يقوم Messenger بإزالة المحادثات وسجل رسائلها نهائيًا."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "أنا أفهم أن هذا الإجراء دائم"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "deleteNow": {
+    "message": "احذف الآن"
+  },
+  "connectedToMessenger": {
+    "message": "متصل بالماسنجر"
+  },
+  "loadingMessenger": {
+    "message": "جارٍ تحميل المراسلة..."
+  },
+  "notOnMessenger": {
+    "message": "الماسنجر غير نشط"
+  },
+  "noActiveTab": {
+    "message": "لا توجد علامة تبويب نشطة"
+  },
+  "openArchivedTooltip": {
+    "message": "افتح الدردشات المؤرشفة لاستعادة المحادثات"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "الأرشفة غير متاحة في الدردشات المؤرشفة"
+  },
+  "working": {
+    "message": "العمل"
+  },
+  "paused": {
+    "message": "متوقف مؤقتًا"
+  },
+  "complete": {
+    "message": "كامل"
+  },
+  "stopped": {
+    "message": "توقف"
+  },
+  "error": {
+    "message": "خطأ"
+  },
+  "status": {
+    "message": "الحالة"
+  },
+  "startFailed": {
+    "message": "لا يمكن بدء العملية."
+  },
+  "starting": {
+    "message": "جارٍ البدء…"
+  },
+  "freeBadge": {
+    "message": "مجاني"
+  },
+  "unlimitedBadge": {
+    "message": "غير محدود"
+  },
+  "dailyFreeUsage": {
+    "message": "الاستخدام اليومي المجاني"
+  },
+  "getUnlimited": {
+    "message": "احصل على عدد غير محدود"
+  },
+  "quotaExplanation": {
+    "message": "تشترك جميع إجراءات تنظيف Facebook وInstagram بحد أقصى 10 في اليوم."
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "freePlanLimit": {
+    "message": "حد الخطة المجانية"
+  },
+  "dailyLimitTitle": {
+    "message": "يتم استخدام الإجراءات العشرة المجانية الخاصة بك"
+  },
+  "dailyLimitDescription": {
+    "message": "تتضمن الخطة المجانية أي 10 إجراءات تنظيف كل يوم. الترقية لتنظيف غير محدود."
+  },
+  "upgradeTitle": {
+    "message": "فتح تنظيف غير محدود"
+  },
+  "upgradeDescription": {
+    "message": "قم بإزالة الحد اليومي وتنظيف حساباتك الاجتماعية وقتما تشاء."
+  },
+  "unlimitedBenefit": {
+    "message": "إجراءات تنظيف غير محدودة"
+  },
+  "allExtensionsBenefit": {
+    "message": "الوصول إلى حزمة CleanMySocial"
+  },
+  "lifetimeBenefit": {
+    "message": "شراء لمرة واحدة"
+  },
+  "getUnlimitedAccess": {
+    "message": "احصل على وصول غير محدود"
+  },
+  "alreadyPurchased": {
+    "message": "اشتريت بالفعل؟"
+  },
+  "licensePlaceholder": {
+    "message": "مفتاح الترخيص"
+  },
+  "unlock": {
+    "message": "فتح"
+  },
+  "checkingLicense": {
+    "message": "جارٍ التحقق من الترخيص…"
+  },
+  "licenseActivated": {
+    "message": "تم تفعيل الوصول غير المحدود."
+  },
+  "licenseInvalid": {
+    "message": "مفتاح الترخيص هذا غير نشط."
+  },
+  "batchComplete": {
+    "message": "الدفعة كاملة"
+  },
+  "reviewTitle": {
+    "message": "هل تستمتع بمنظف Messenger؟"
+  },
+  "reviewDescription": {
+    "message": "تساعد المراجعة السريعة لسوق Chrome الإلكتروني المزيد من الأشخاص على اكتشاف الامتداد."
+  },
+  "maybeLater": {
+    "message": "ربما في وقت لاحق"
+  },
+  "leaveReview": {
+    "message": "ترك التعليق"
+  },
+  "panelSubtitle": {
+    "message": "قم بتنظيف محادثات الفيسبوك الخاصة بك بشكل جماعي"
+  },
+  "connectMessenger": {
+    "message": "افتح الماسنجر"
+  },
+  "connectDescription": {
+    "message": "افتح صندوق الوارد الخاص بـ Messenger في علامة التبويب الموجودة بجوار هذه اللوحة."
+  },
+  "waiting": {
+    "message": "في انتظار"
+  },
+  "connected": {
+    "message": "متصل"
+  },
+  "loading": {
+    "message": "جاري التحميل"
+  },
+  "chooseCleanupAction": {
+    "message": "اختر إجراءً"
+  },
+  "actionDescription": {
+    "message": "اختر ما يجب أن يفعله Messenger Cleaner في محادثاتك."
+  },
+  "processTitle": {
+    "message": "معالجة المحادثات"
+  },
+  "inboxView": {
+    "message": "البريد الوارد"
+  },
+  "archivedView": {
+    "message": "مؤرشف"
+  },
+  "igPrivacy": {
+    "message": "تبقى رسائلك بين متصفحك وInstagram. لا يتم تحميل أي بيانات الحساب."
+  },
+  "igUnsendThese": {
+    "message": "هل تريد إلغاء إرسال هذه الرسائل؟"
+  },
+  "igUnsend": {
+    "message": "إلغاء الإرسال"
+  }
 }

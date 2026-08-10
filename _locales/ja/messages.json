@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Facebook・Instagramの全メッセージ削除" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Facebook Messengerの会話とInstagram DMを一括削除。不要なメッセージを消し、両方の受信箱を1クリックで整理します。" }
+  "extName": {
+    "message": "Facebook・Instagramの全メッセージ削除"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Facebook Messengerの会話とInstagram DMを一括削除。不要なメッセージを消し、両方の受信箱を1クリックで整理します。"
+  },
+  "igPanelSubtitle": {
+    "message": "InstagramのDMの一括送信取り消し"
+  },
+  "igSignIn": {
+    "message": "サインイン"
+  },
+  "igSignInDescription": {
+    "message": "このパネルの隣にある Instagram タブからサインインします。"
+  },
+  "igReload": {
+    "message": "インスタグラムをリロードする"
+  },
+  "igConversation": {
+    "message": "会話"
+  },
+  "igNoConversation": {
+    "message": "会話なし"
+  },
+  "igSelectConversation": {
+    "message": "Instagram タブで会話を選択します。"
+  },
+  "igReadyToScan": {
+    "message": "スキャンの準備ができました。"
+  },
+  "igChooseHow": {
+    "message": "掃除方法を選ぶ"
+  },
+  "igScanDescription": {
+    "message": "最初にスキャンしてメッセージをプレビューするか、古いメッセージが読み込まれる間にすぐに削除を開始します。"
+  },
+  "igScan": {
+    "message": "スキャン"
+  },
+  "or": {
+    "message": "または"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "スキャンせずに削除する"
+  },
+  "igManyMessagesTitle": {
+    "message": "大量のメッセージがあるようです。"
+  },
+  "igManyMessagesDescription": {
+    "message": "フルスキャンを待たずに、今すぐ削除を開始しますか?"
+  },
+  "igStartDeletingNow": {
+    "message": "今すぐ削除を開始してください"
+  },
+  "igScanning": {
+    "message": "スキャン中…"
+  },
+  "igTotal": {
+    "message": "合計"
+  },
+  "igYours": {
+    "message": "あなたのもの"
+  },
+  "igDelete": {
+    "message": "削除"
+  },
+  "igDeleteDescription": {
+    "message": "Instagram がブロックされるリスクを軽減するために、各メッセージを削除する間隔は約 3.5 秒です。"
+  },
+  "igWhatToDelete": {
+    "message": "何を削除するか"
+  },
+  "igEverything": {
+    "message": "すべて"
+  },
+  "igOlderMonth": {
+    "message": "1ヶ月以上経過"
+  },
+  "igOlderSixMonths": {
+    "message": "6か月以上"
+  },
+  "igOlderYear": {
+    "message": "1歳以上"
+  },
+  "igCustom": {
+    "message": "カスタム"
+  },
+  "igFrom": {
+    "message": "から"
+  },
+  "igTo": {
+    "message": "に"
+  },
+  "igStealthMode": {
+    "message": "ステルスモード"
+  },
+  "igOldestFirst": {
+    "message": "古いものから新しいものへ削除します。"
+  },
+  "igStealthHelp": {
+    "message": "古いものから新しいものへ削除します。古いメッセージが最初に表示されるため、相手には最近のメッセージが消えていることがわかりません。"
+  },
+  "igUnsendAll": {
+    "message": "すべて送信取り消し"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "すぐに削除を開始しますか?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner は、送信されたメッセージを新しいものから古いものまでロードして削除します。最初に完全なプレビューは表示されません。これを元に戻すことはできません。"
+  },
+  "igScanningAndDeleting": {
+    "message": "最新のメッセージをロードおよび削除しています…"
+  },
+  "igDailyLimitReached": {
+    "message": "1 日の無料制限に達しました"
+  },
+  "igUnsendComplete": {
+    "message": "✓ 送信取り消しが完了しました"
+  },
+  "igCooldown": {
+    "message": "Instagram は反発し、速度を落とし、再試行しています…"
+  },
+  "igStreamingProgress": {
+    "message": "$1 をスキャンしました · $2 を削除しました",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "古いものを読み込んでいます…"
+  },
+  "milestoneTitle": {
+    "message": "素晴らしい仕事だ！"
+  },
+  "milestoneMessage": {
+    "message": "$1 メッセージを削除しました。",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "DM クリーナーをお楽しみですか?簡単なレビューは他の人が見つけるのに役立ちます。"
+  },
+  "footerReview": {
+    "message": "DM クリーナーをお楽しみですか?レビューを残す"
+  },
+  "igPromoQuestion": {
+    "message": "あなたをフォローバックしない人を知りたいですか?"
+  },
+  "igPromoName": {
+    "message": "Instagram用フォロワートラッカー"
+  },
+  "fbPromoQuestion": {
+    "message": "友達リストも整理する必要がありますか?"
+  },
+  "fbPromoName": {
+    "message": "Facebook 用大量友達リムーバー"
+  },
+  "homePlatforms": {
+    "message": "フェイスブックとインスタグラム"
+  },
+  "homeEyebrow": {
+    "message": "1 つのクリーナーと 2 つの受信ボックス"
+  },
+  "homeTitle": {
+    "message": "掃除する場所を選ぶ"
+  },
+  "homeDescription": {
+    "message": "サポートされている受信トレイを開きます。サイドパネルは自動的に適切なワークフローに切り替わります。"
+  },
+  "homeFacebook": {
+    "message": "Facebookメッセンジャー"
+  },
+  "homeFacebookDescription": {
+    "message": "会話を削除、アーカイブ、または復元する"
+  },
+  "homeInstagram": {
+    "message": "インスタグラムのDM"
+  },
+  "homeInstagramDescription": {
+    "message": "送信したメッセージをスキャンして送信を取り消す"
+  },
+  "homePrivacy": {
+    "message": "ブラウザ内でローカルに実行されます。メッセージ内容は収集されません。"
+  },
+  "igSignedIn": {
+    "message": "サインインしました"
+  },
+  "igSignedInAs": {
+    "message": "Instagram ユーザー $1 としてサインインしました。",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "インスタグラムでの会話"
+  },
+  "igInstagramUser": {
+    "message": "インスタグラムユーザー"
+  },
+  "igGroupConversation": {
+    "message": "グループ会話"
+  },
+  "igParticipants": {
+    "message": "$1参加者",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "会話が検出されました"
+  },
+  "igScanComplete": {
+    "message": "✓ スキャン完了"
+  },
+  "igScanCounts": {
+    "message": "$1 メッセージ · $2 あなたのもの",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1 メッセージ",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 を削除する準備ができました",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "この範囲には何もありません"
+  },
+  "igUnsendCount": {
+    "message": "$1 メッセージの送信を取り消す",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ スキャンが停止しました"
+  },
+  "igScanFailed": {
+    "message": "スキャンに失敗しました"
+  },
+  "igFindingConversation": {
+    "message": "会話を探しています…"
+  },
+  "igScanningConversation": {
+    "message": "$1 をスキャン中…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "スキャン・ページ $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "$1 メッセージの送信を取り消しますか?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\n推定時間: 約 $2 分 (各メッセージ間の間隔は約 3.5 秒)。\n\nこれを元に戻すことはできません。",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram が一時的に私たちをブロックしました"
+  },
+  "igTabClosed": {
+    "message": "Instagramタブが閉じられました。会話を再度開くと、削除が自動的に再開されます。"
+  },
+  "igDeleteStats": {
+    "message": "$1 が削除されました · $2 が失敗しました",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "メッセンジャー クリーナー – すべての Facebook メッセージを削除"
+  },
+  "extensionShortName": {
+    "message": "メッセンジャークリーナー"
+  },
+  "extensionDescription": {
+    "message": "ワンクリックで Facebook Messenger の会話を一括削除し、不要なメッセージを削除して受信トレイを整理します。"
+  },
+  "panelTitle": {
+    "message": "メッセンジャークリーナー"
+  },
+  "checkingTab": {
+    "message": "現在のタブを確認しています…"
+  },
+  "refresh": {
+    "message": "リフレッシュ"
+  },
+  "openMessengerTitle": {
+    "message": "Facebookメッセンジャーを開く"
+  },
+  "openMessengerDescription": {
+    "message": "メッセンジャーの受信トレイに切り替えて、会話のクリーンアップを開始します。"
+  },
+  "openMessengerButton": {
+    "message": "メッセンジャーを開く"
+  },
+  "ready": {
+    "message": "準備完了"
+  },
+  "chooseAction": {
+    "message": "以下のアクションを選択してください"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "inboxTools": {
+    "message": "受信トレイツール"
+  },
+  "bulkActions": {
+    "message": "一括アクション"
+  },
+  "speed": {
+    "message": "速度"
+  },
+  "speedSafe": {
+    "message": "安全"
+  },
+  "speedNormal": {
+    "message": "ノーマル"
+  },
+  "speedFast": {
+    "message": "速い"
+  },
+  "deleteAll": {
+    "message": "すべてのチャットを削除する"
+  },
+  "deleteAllDescription": {
+    "message": "表示されているすべての会話を完全に削除します"
+  },
+  "archiveAll": {
+    "message": "すべてのチャットをアーカイブする"
+  },
+  "archiveAllDescription": {
+    "message": "受信トレイの会話をアーカイブに移動する"
+  },
+  "restoreAll": {
+    "message": "アーカイブされたチャットを復元する"
+  },
+  "restoreAllDescription": {
+    "message": "アーカイブされたチャットを開いて会話を復元する"
+  },
+  "keepTabVisible": {
+    "message": "「メッセンジャー」タブを表示したままにします。"
+  },
+  "pauseNotice": {
+    "message": "掃除は、切り替えると安全に一時停止され、戻ると再開されます。"
+  },
+  "localPrivacy": {
+    "message": "ブラウザでローカルに実行"
+  },
+  "noData": {
+    "message": "メッセージデータは収集されません"
+  },
+  "confirmDeleteTitle": {
+    "message": "すべての会話を削除しますか?"
+  },
+  "confirmDeleteDescription": {
+    "message": "これを元に戻すことはできません。メッセンジャーは会話とそのメッセージ履歴を永久に削除する場合があります。"
+  },
+  "confirmDeleteCheckbox": {
+    "message": "このアクションは永続的なものであることを理解しています"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "deleteNow": {
+    "message": "今すぐ削除"
+  },
+  "connectedToMessenger": {
+    "message": "メッセンジャーに接続しました"
+  },
+  "loadingMessenger": {
+    "message": "メッセンジャーを読み込み中…"
+  },
+  "notOnMessenger": {
+    "message": "メッセンジャーはアクティブではありません"
+  },
+  "noActiveTab": {
+    "message": "アクティブなタブがありません"
+  },
+  "openArchivedTooltip": {
+    "message": "アーカイブされたチャットを開いて会話を復元する"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "アーカイブされたチャットではアーカイブは利用できません"
+  },
+  "working": {
+    "message": "働く"
+  },
+  "paused": {
+    "message": "一時停止中"
+  },
+  "complete": {
+    "message": "完了"
+  },
+  "stopped": {
+    "message": "停止しました"
+  },
+  "error": {
+    "message": "エラー"
+  },
+  "status": {
+    "message": "ステータス"
+  },
+  "startFailed": {
+    "message": "操作を開始できませんでした。"
+  },
+  "starting": {
+    "message": "開始中…"
+  },
+  "freeBadge": {
+    "message": "無料"
+  },
+  "unlimitedBadge": {
+    "message": "無制限"
+  },
+  "dailyFreeUsage": {
+    "message": "毎日の無料使用量"
+  },
+  "getUnlimited": {
+    "message": "無制限に入手"
+  },
+  "quotaExplanation": {
+    "message": "Facebook と Instagram のすべてのクリーンアップ アクションには、1 日あたり 10 件の制限があります。"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "freePlanLimit": {
+    "message": "無料プランの制限"
+  },
+  "dailyLimitTitle": {
+    "message": "10 個の無料アクションが使用されます"
+  },
+  "dailyLimitDescription": {
+    "message": "無料プランには、毎日 10 回のクリーンアップ アクションが含まれています。アップグレードすると、無制限のクリーニングが可能になります。"
+  },
+  "upgradeTitle": {
+    "message": "無制限のクリーニングのロックを解除する"
+  },
+  "upgradeDescription": {
+    "message": "1 日あたりの制限を解除し、いつでもソーシャル アカウントをクリーンアップします。"
+  },
+  "unlimitedBenefit": {
+    "message": "無制限のクリーンアップアクション"
+  },
+  "allExtensionsBenefit": {
+    "message": "CleanMySocial バンドルへのアクセス"
+  },
+  "lifetimeBenefit": {
+    "message": "1回限りの購入"
+  },
+  "getUnlimitedAccess": {
+    "message": "無制限にアクセスできる"
+  },
+  "alreadyPurchased": {
+    "message": "すでに購入済みですか?"
+  },
+  "licensePlaceholder": {
+    "message": "ライセンスキー"
+  },
+  "unlock": {
+    "message": "ロックを解除する"
+  },
+  "checkingLicense": {
+    "message": "ライセンスを確認中…"
+  },
+  "licenseActivated": {
+    "message": "無制限のアクセスが有効になりました。"
+  },
+  "licenseInvalid": {
+    "message": "そのライセンス キーはアクティブではありません。"
+  },
+  "batchComplete": {
+    "message": "バッチが完了しました"
+  },
+  "reviewTitle": {
+    "message": "メッセンジャー クリーナーをお楽しみですか?"
+  },
+  "reviewDescription": {
+    "message": "Chrome ウェブストアで簡単にレビューすると、より多くの人が拡張機能を発見できるようになります。"
+  },
+  "maybeLater": {
+    "message": "たぶん後で"
+  },
+  "leaveReview": {
+    "message": "レビューを残す"
+  },
+  "panelSubtitle": {
+    "message": "Facebook チャットを一括クリーンアップ"
+  },
+  "connectMessenger": {
+    "message": "メッセンジャーを開く"
+  },
+  "connectDescription": {
+    "message": "このパネルの横のタブでメッセンジャーの受信箱を開きます。"
+  },
+  "waiting": {
+    "message": "待っています"
+  },
+  "connected": {
+    "message": "接続済み"
+  },
+  "loading": {
+    "message": "読み込み中"
+  },
+  "chooseCleanupAction": {
+    "message": "アクションを選択してください"
+  },
+  "actionDescription": {
+    "message": "Messenger Cleaner が会話に対して何を行うかを選択します。"
+  },
+  "processTitle": {
+    "message": "会話を処理する"
+  },
+  "inboxView": {
+    "message": "受信箱"
+  },
+  "archivedView": {
+    "message": "アーカイブ済み"
+  },
+  "igPrivacy": {
+    "message": "メッセージはブラウザと Instagram の間に留まります。アカウントデータはアップロードされません。"
+  },
+  "igUnsendThese": {
+    "message": "これらのメッセージの送信を取り消しますか?"
+  },
+  "igUnsend": {
+    "message": "送信取り消し"
+  }
 }

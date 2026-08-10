@@ -1,4 +1,4 @@
-import { getInstagramHeaders } from './session.js';
+import { readInstagramRequestContext } from './session.js';
 
 const DOCUMENT_ID = '26948700068153789';
 const FRIENDLY_NAME = 'IGDMessageUnsendDialogOffMsysMutation';
@@ -53,7 +53,7 @@ function unsendInsideInstagram({ threadId, messageId, documentId, friendlyName, 
     .catch(error => ({ status: 0, deleted: false, reason: error.message }));
 }
 
-export async function getInstagramTab(preferredTabId = null) {
+export async function locateInstagramWorkspaceTab(preferredTabId = null) {
   if (preferredTabId != null) {
     try {
       const preferred = await chrome.tabs.get(preferredTabId);
@@ -66,8 +66,8 @@ export async function getInstagramTab(preferredTabId = null) {
   return any[0]?.id || null;
 }
 
-export async function unsendMessage(threadId, messageId, tabId) {
-  const captured = await getInstagramHeaders();
+export async function retractInstagramMessage(threadId, messageId, tabId) {
+  const captured = await readInstagramRequestContext();
   try {
     const result = await chrome.scripting.executeScript({
       target: { tabId }, world: 'MAIN', func: unsendInsideInstagram,

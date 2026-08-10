@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Facebook और Instagram के सभी संदेश हटाएँ" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Facebook Messenger बातचीत और Instagram DM बल्क में हटाएँ। अनचाहे संदेश मिटाएँ और दोनों इनबॉक्स 1 क्लिक में साफ़ करें।" }
+  "extName": {
+    "message": "Facebook और Instagram के सभी संदेश हटाएँ"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Facebook Messenger बातचीत और Instagram DM बल्क में हटाएँ। अनचाहे संदेश मिटाएँ और दोनों इनबॉक्स 1 क्लिक में साफ़ करें।"
+  },
+  "igPanelSubtitle": {
+    "message": "अपने इंस्टाग्राम डीएम को थोक में अनसेंड करें"
+  },
+  "igSignIn": {
+    "message": "साइन इन करें"
+  },
+  "igSignInDescription": {
+    "message": "इस पैनल के आगे इंस्टाग्राम टैब के माध्यम से साइन इन करें।"
+  },
+  "igReload": {
+    "message": "इंस्टाग्राम पुनः लोड करें"
+  },
+  "igConversation": {
+    "message": "बातचीत"
+  },
+  "igNoConversation": {
+    "message": "कोई बातचीत नहीं"
+  },
+  "igSelectConversation": {
+    "message": "इंस्टाग्राम टैब में एक वार्तालाप चुनें।"
+  },
+  "igReadyToScan": {
+    "message": "स्कैन करने के लिए तैयार."
+  },
+  "igChooseHow": {
+    "message": "साफ़ करने का तरीका चुनें"
+  },
+  "igScanDescription": {
+    "message": "अपने संदेशों का पूर्वावलोकन करने के लिए पहले स्कैन करें, या पुराने संदेश लोड होने पर तुरंत हटाना शुरू करें।"
+  },
+  "igScan": {
+    "message": "स्कैन करें"
+  },
+  "or": {
+    "message": "या"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "बिना स्कैन किए डिलीट करें"
+  },
+  "igManyMessagesTitle": {
+    "message": "ऐसा लगता है कि आपके पास ढेर सारे संदेश हैं।"
+  },
+  "igManyMessagesDescription": {
+    "message": "क्या आप पूर्ण स्कैन की प्रतीक्षा करने के बजाय अभी हटाना शुरू करना चाहेंगे?"
+  },
+  "igStartDeletingNow": {
+    "message": "अभी हटाना प्रारंभ करें"
+  },
+  "igScanning": {
+    "message": "स्कैन किया जा रहा है..."
+  },
+  "igTotal": {
+    "message": "कुल"
+  },
+  "igYours": {
+    "message": "आपका"
+  },
+  "igDelete": {
+    "message": "हटाएँ"
+  },
+  "igDeleteDescription": {
+    "message": "इंस्टाग्राम ब्लॉक के जोखिम को कम करने के लिए प्रत्येक संदेश को हटाने के बीच लगभग 3.5 सेकंड।"
+  },
+  "igWhatToDelete": {
+    "message": "क्या हटाना है"
+  },
+  "igEverything": {
+    "message": "हर चीज़"
+  },
+  "igOlderMonth": {
+    "message": "1 माह से अधिक पुराना"
+  },
+  "igOlderSixMonths": {
+    "message": "6 महीने से अधिक पुराना"
+  },
+  "igOlderYear": {
+    "message": "1 वर्ष से अधिक पुराना"
+  },
+  "igCustom": {
+    "message": "कस्टम"
+  },
+  "igFrom": {
+    "message": "से"
+  },
+  "igTo": {
+    "message": "को"
+  },
+  "igStealthMode": {
+    "message": "चुपके मोड"
+  },
+  "igOldestFirst": {
+    "message": "सबसे पुराने से नवीनतम तक हटाता है।"
+  },
+  "igStealthHelp": {
+    "message": "सबसे पुराने से नवीनतम तक हटाता है। आपके पुराने संदेश पहले जाते हैं, ताकि दूसरा व्यक्ति आपके हाल के संदेशों को गायब होते हुए न देख सके।"
+  },
+  "igUnsendAll": {
+    "message": "सभी को अनसेंड करें"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "तुरंत हटाना प्रारंभ करें?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "डीएम क्लीनर आपके भेजे गए संदेशों को नवीनतम से लेकर पुराने तक लोड और हटा देगा। आपको पहले पूरा पूर्वावलोकन नहीं दिखेगा. इसे असंपादित नहीं किया जा सकता है।"
+  },
+  "igScanningAndDeleting": {
+    "message": "नवीनतम संदेश लोड हो रहे हैं और हटाए जा रहे हैं…"
+  },
+  "igDailyLimitReached": {
+    "message": "दैनिक मुफ़्त सीमा पूरी हो गई"
+  },
+  "igUnsendComplete": {
+    "message": "✓ अनसेंड पूरा"
+  },
+  "igCooldown": {
+    "message": "इंस्टाग्राम पीछे हट रहा है, धीमा कर रहा है और पुनः प्रयास कर रहा है..."
+  },
+  "igStreamingProgress": {
+    "message": "स्कैन किया गया $1 · हटा दिया गया $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "पुराना लोड हो रहा है..."
+  },
+  "milestoneTitle": {
+    "message": "बढ़िया काम!"
+  },
+  "milestoneMessage": {
+    "message": "आपने $1 संदेश हटा दिए हैं!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "डीएम क्लीनर का आनंद ले रहे हैं? एक त्वरित समीक्षा दूसरों को इसे ढूंढने में मदद करती है।"
+  },
+  "footerReview": {
+    "message": "डीएम क्लीनर का आनंद ले रहे हैं? एक समीक्षा छोड़ें"
+  },
+  "igPromoQuestion": {
+    "message": "क्या आप जानना चाहते हैं कि कौन आपका अनुसरण नहीं करता?"
+  },
+  "igPromoName": {
+    "message": "इंस्टाग्राम के लिए फॉलोअर्स ट्रैकर"
+  },
+  "fbPromoQuestion": {
+    "message": "क्या आपको अपनी मित्र सूची भी साफ़ करने की आवश्यकता है?"
+  },
+  "fbPromoName": {
+    "message": "फेसबुक के लिए मास फ्रेंड्स रिमूवर"
+  },
+  "homePlatforms": {
+    "message": "फेसबुक और इंस्टाग्राम"
+  },
+  "homeEyebrow": {
+    "message": "एक क्लीनर · दो इनबॉक्स"
+  },
+  "homeTitle": {
+    "message": "चुनें कि कहां सफाई करनी है"
+  },
+  "homeDescription": {
+    "message": "एक समर्थित इनबॉक्स खोलें. साइड पैनल स्वचालित रूप से सही वर्कफ़्लो पर स्विच हो जाता है।"
+  },
+  "homeFacebook": {
+    "message": "फेसबुक मैसेंजर"
+  },
+  "homeFacebookDescription": {
+    "message": "वार्तालाप हटाएँ, संग्रहीत करें या पुनर्स्थापित करें"
+  },
+  "homeInstagram": {
+    "message": "इंस्टाग्राम डीएम"
+  },
+  "homeInstagramDescription": {
+    "message": "आपके द्वारा भेजे गए संदेशों को स्कैन करें और अनसेंड करें"
+  },
+  "homePrivacy": {
+    "message": "आपके ब्राउज़र में स्थानीय रूप से चलता है। कोई संदेश सामग्री एकत्र नहीं की जाती है."
+  },
+  "igSignedIn": {
+    "message": "साइन इन किया गया"
+  },
+  "igSignedInAs": {
+    "message": "इंस्टाग्राम उपयोगकर्ता $1 के रूप में साइन इन किया गया।",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "इंस्टाग्राम बातचीत"
+  },
+  "igInstagramUser": {
+    "message": "इंस्टाग्राम यूजर"
+  },
+  "igGroupConversation": {
+    "message": "समूह वार्तालाप"
+  },
+  "igParticipants": {
+    "message": "$1 प्रतिभागी",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "बातचीत का पता चला"
+  },
+  "igScanComplete": {
+    "message": "✓ स्कैन पूर्ण"
+  },
+  "igScanCounts": {
+    "message": "$1 संदेश · $2 आपका",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1 संदेश",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 हटाने के लिए तैयार है",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "इस रेंज में कुछ भी नहीं"
+  },
+  "igUnsendCount": {
+    "message": "$1 संदेशों को अनसेंड करें",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ स्कैन बंद हो गया"
+  },
+  "igScanFailed": {
+    "message": "स्कैन विफल"
+  },
+  "igFindingConversation": {
+    "message": "आपकी बातचीत ढूंढी जा रही है..."
+  },
+  "igScanningConversation": {
+    "message": "$1 को स्कैन किया जा रहा है...",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "स्कैनिंग · पेज $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "$1 संदेश अनसेंड करें?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nअनुमानित समय: लगभग $2 मिनट (प्रत्येक संदेश के बीच लगभग 3.5 सेकंड)।\n\nइसे असंपादित नहीं किया जा सकता है।",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ इंस्टाग्राम ने हमें कुछ देर के लिए ब्लॉक कर दिया"
+  },
+  "igTabClosed": {
+    "message": "इंस्टाग्राम टैब बंद. बातचीत को दोबारा खोलें और विलोपन अपने आप फिर से शुरू हो जाएगा।"
+  },
+  "igDeleteStats": {
+    "message": "$1 हटा दिया गया · $2 विफल रहा",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "मैसेंजर क्लीनर - सभी फेसबुक संदेश हटाएं"
+  },
+  "extensionShortName": {
+    "message": "मैसेंजर क्लीनर"
+  },
+  "extensionDescription": {
+    "message": "एक क्लिक में अपने इनबॉक्स को साफ करने के लिए फेसबुक मैसेंजर वार्तालापों को एक साथ हटाएं और अवांछित संदेशों को हटा दें।"
+  },
+  "panelTitle": {
+    "message": "मैसेंजर क्लीनर"
+  },
+  "checkingTab": {
+    "message": "वर्तमान टैब की जाँच हो रही है..."
+  },
+  "refresh": {
+    "message": "ताज़ा करें"
+  },
+  "openMessengerTitle": {
+    "message": "फेसबुक मैसेंजर खोलें"
+  },
+  "openMessengerDescription": {
+    "message": "बातचीत साफ़ करना शुरू करने के लिए मैसेंजर इनबॉक्स पर स्विच करें।"
+  },
+  "openMessengerButton": {
+    "message": "मैसेंजर खोलें"
+  },
+  "ready": {
+    "message": "तैयार"
+  },
+  "chooseAction": {
+    "message": "नीचे कोई क्रिया चुनें"
+  },
+  "stop": {
+    "message": "रुकें"
+  },
+  "inboxTools": {
+    "message": "इनबॉक्स उपकरण"
+  },
+  "bulkActions": {
+    "message": "थोक क्रियाएं"
+  },
+  "speed": {
+    "message": "गति"
+  },
+  "speedSafe": {
+    "message": "सुरक्षित"
+  },
+  "speedNormal": {
+    "message": "सामान्य"
+  },
+  "speedFast": {
+    "message": "तेज"
+  },
+  "deleteAll": {
+    "message": "सभी चैट हटाएं"
+  },
+  "deleteAllDescription": {
+    "message": "प्रत्येक दृश्यमान वार्तालाप को स्थायी रूप से हटा दें"
+  },
+  "archiveAll": {
+    "message": "सभी चैट संग्रहीत करें"
+  },
+  "archiveAllDescription": {
+    "message": "इनबॉक्स वार्तालापों को संग्रह में ले जाएँ"
+  },
+  "restoreAll": {
+    "message": "संग्रहीत चैट पुनर्स्थापित करें"
+  },
+  "restoreAllDescription": {
+    "message": "बातचीत को पुनर्स्थापित करने के लिए संग्रहीत चैट खोलें"
+  },
+  "keepTabVisible": {
+    "message": "मैसेंजर टैब को दृश्यमान रखें।"
+  },
+  "pauseNotice": {
+    "message": "जब आप दूर चले जाते हैं तो सफ़ाई सुरक्षित रूप से रुक जाती है और आपके लौटने पर फिर से शुरू हो जाती है।"
+  },
+  "localPrivacy": {
+    "message": "आपके ब्राउज़र में स्थानीय रूप से चलता है"
+  },
+  "noData": {
+    "message": "कोई संदेश डेटा एकत्र नहीं किया गया"
+  },
+  "confirmDeleteTitle": {
+    "message": "प्रत्येक वार्तालाप हटाएँ?"
+  },
+  "confirmDeleteDescription": {
+    "message": "इसे पूर्ववत नहीं किया जा सकता. मैसेंजर बातचीत और उनके संदेश इतिहास को स्थायी रूप से हटा सकता है।"
+  },
+  "confirmDeleteCheckbox": {
+    "message": "मैं समझता हूं कि यह कार्रवाई स्थायी है"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "deleteNow": {
+    "message": "अभी हटाएं"
+  },
+  "connectedToMessenger": {
+    "message": "मैसेंजर से कनेक्ट किया गया"
+  },
+  "loadingMessenger": {
+    "message": "मैसेंजर लोड हो रहा है..."
+  },
+  "notOnMessenger": {
+    "message": "मैसेंजर सक्रिय नहीं है"
+  },
+  "noActiveTab": {
+    "message": "कोई सक्रिय टैब नहीं"
+  },
+  "openArchivedTooltip": {
+    "message": "बातचीत को पुनर्स्थापित करने के लिए संग्रहीत चैट खोलें"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "आर्काइव्ड चैट पर आर्काइविंग उपलब्ध नहीं है"
+  },
+  "working": {
+    "message": "कार्य करना"
+  },
+  "paused": {
+    "message": "रुका हुआ"
+  },
+  "complete": {
+    "message": "पूर्ण"
+  },
+  "stopped": {
+    "message": "रुक गया"
+  },
+  "error": {
+    "message": "त्रुटि"
+  },
+  "status": {
+    "message": "स्थिति"
+  },
+  "startFailed": {
+    "message": "कार्रवाई प्रारंभ नहीं हो सकी."
+  },
+  "starting": {
+    "message": "शुरू हो रहा है..."
+  },
+  "freeBadge": {
+    "message": "मुफ़्त"
+  },
+  "unlimitedBadge": {
+    "message": "असीमित"
+  },
+  "dailyFreeUsage": {
+    "message": "दैनिक निःशुल्क उपयोग"
+  },
+  "getUnlimited": {
+    "message": "असीमित प्राप्त करें"
+  },
+  "quotaExplanation": {
+    "message": "सभी Facebook और Instagram सफ़ाई कार्रवाइयों की सीमा प्रति दिन 10 है।"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "freePlanLimit": {
+    "message": "निःशुल्क योजना सीमा"
+  },
+  "dailyLimitTitle": {
+    "message": "आपकी 10 निःशुल्क कार्रवाइयाँ उपयोग की जाती हैं"
+  },
+  "dailyLimitDescription": {
+    "message": "निःशुल्क योजना में प्रत्येक दिन कोई भी 10 सफ़ाई गतिविधियाँ शामिल हैं। असीमित सफ़ाई के लिए अपग्रेड करें।"
+  },
+  "upgradeTitle": {
+    "message": "असीमित सफाई अनलॉक करें"
+  },
+  "upgradeDescription": {
+    "message": "जब भी आप चाहें दैनिक सीमा हटा दें और अपने सामाजिक खाते साफ़ करें।"
+  },
+  "unlimitedBenefit": {
+    "message": "असीमित सफ़ाई क्रियाएँ"
+  },
+  "allExtensionsBenefit": {
+    "message": "CleanMySocial बंडल तक पहुंच"
+  },
+  "lifetimeBenefit": {
+    "message": "एकमुश्त खरीदारी"
+  },
+  "getUnlimitedAccess": {
+    "message": "असीमित पहुंच प्राप्त करें"
+  },
+  "alreadyPurchased": {
+    "message": "पहले से ही खरीदा गया?"
+  },
+  "licensePlaceholder": {
+    "message": "लाइसेंस कुंजी"
+  },
+  "unlock": {
+    "message": "अनलॉक"
+  },
+  "checkingLicense": {
+    "message": "लाइसेंस की जाँच हो रही है…"
+  },
+  "licenseActivated": {
+    "message": "असीमित पहुंच सक्रिय।"
+  },
+  "licenseInvalid": {
+    "message": "वह लाइसेंस कुंजी सक्रिय नहीं है."
+  },
+  "batchComplete": {
+    "message": "बैच पूरा"
+  },
+  "reviewTitle": {
+    "message": "मैसेंजर क्लीनर का आनंद ले रहे हैं?"
+  },
+  "reviewDescription": {
+    "message": "एक त्वरित Chrome वेब स्टोर समीक्षा अधिक लोगों को एक्सटेंशन खोजने में मदद करती है।"
+  },
+  "maybeLater": {
+    "message": "शायद बाद में"
+  },
+  "leaveReview": {
+    "message": "एक समीक्षा छोड़ें"
+  },
+  "panelSubtitle": {
+    "message": "अपने फेसबुक चैट को एक साथ साफ़ करें"
+  },
+  "connectMessenger": {
+    "message": "मैसेंजर खोलें"
+  },
+  "connectDescription": {
+    "message": "इस पैनल के बगल वाले टैब में अपना मैसेंजर इनबॉक्स खोलें।"
+  },
+  "waiting": {
+    "message": "इंतज़ार कर रहा हूँ"
+  },
+  "connected": {
+    "message": "जुड़ा हुआ"
+  },
+  "loading": {
+    "message": "लोड हो रहा है"
+  },
+  "chooseCleanupAction": {
+    "message": "कोई क्रिया चुनें"
+  },
+  "actionDescription": {
+    "message": "चुनें कि मैसेंजर क्लीनर को आपकी बातचीत के साथ क्या करना चाहिए।"
+  },
+  "processTitle": {
+    "message": "बातचीत की प्रक्रिया करें"
+  },
+  "inboxView": {
+    "message": "इनबॉक्स"
+  },
+  "archivedView": {
+    "message": "संग्रहीत"
+  },
+  "igPrivacy": {
+    "message": "आपके संदेश आपके ब्राउज़र और इंस्टाग्राम के बीच रहते हैं। कोई खाता डेटा अपलोड नहीं किया गया है."
+  },
+  "igUnsendThese": {
+    "message": "ये संदेश अनसेंड करें?"
+  },
+  "igUnsend": {
+    "message": "अनसेंड"
+  }
 }

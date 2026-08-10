@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Facebook ও Instagram-এর সব মেসেজ মুছুন" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Facebook Messenger কথোপকথন ও Instagram DM একসঙ্গে মুছুন। অবাঞ্ছিত মেসেজ সরিয়ে ১ ক্লিকে দুটি ইনবক্স পরিষ্কার করুন।" }
+  "extName": {
+    "message": "Facebook ও Instagram-এর সব মেসেজ মুছুন"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Facebook Messenger কথোপকথন ও Instagram DM একসঙ্গে মুছুন। অবাঞ্ছিত মেসেজ সরিয়ে ১ ক্লিকে দুটি ইনবক্স পরিষ্কার করুন।"
+  },
+  "igPanelSubtitle": {
+    "message": "আপনার Instagram DMs বাল্ক আনসেন্ড"
+  },
+  "igSignIn": {
+    "message": "সাইন ইন করুন"
+  },
+  "igSignInDescription": {
+    "message": "এই প্যানেলের পাশে Instagram ট্যাবের মাধ্যমে সাইন ইন করুন।"
+  },
+  "igReload": {
+    "message": "ইনস্টাগ্রাম পুনরায় লোড করুন"
+  },
+  "igConversation": {
+    "message": "কথোপকথন"
+  },
+  "igNoConversation": {
+    "message": "কথোপকথন নেই"
+  },
+  "igSelectConversation": {
+    "message": "Instagram ট্যাবে একটি কথোপকথন নির্বাচন করুন।"
+  },
+  "igReadyToScan": {
+    "message": "স্ক্যান করার জন্য প্রস্তুত।"
+  },
+  "igChooseHow": {
+    "message": "কীভাবে পরিষ্কার করবেন তা বেছে নিন"
+  },
+  "igScanDescription": {
+    "message": "আপনার বার্তাগুলির পূর্বরূপ দেখতে প্রথমে স্ক্যান করুন, অথবা পুরানো বার্তাগুলি লোড হওয়ার সাথে সাথে মুছে ফেলা শুরু করুন৷"
+  },
+  "igScan": {
+    "message": "স্ক্যান করুন"
+  },
+  "or": {
+    "message": "বা"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "স্ক্যানিং ছাড়াই মুছুন"
+  },
+  "igManyMessagesTitle": {
+    "message": "আপনার কাছে এক টন বার্তা আছে বলে মনে হচ্ছে৷"
+  },
+  "igManyMessagesDescription": {
+    "message": "আপনি কি সম্পূর্ণ স্ক্যানের জন্য অপেক্ষা করার পরিবর্তে এখনই মুছে ফেলা শুরু করতে চান?"
+  },
+  "igStartDeletingNow": {
+    "message": "এখন মুছে ফেলা শুরু করুন"
+  },
+  "igScanning": {
+    "message": "স্ক্যান করা হচ্ছে..."
+  },
+  "igTotal": {
+    "message": "মোট"
+  },
+  "igYours": {
+    "message": "তোমার"
+  },
+  "igDelete": {
+    "message": "মুছুন"
+  },
+  "igDeleteDescription": {
+    "message": "ইনস্টাগ্রাম ব্লকের ঝুঁকি কমাতে প্রতিটি বার্তা মুছে ফেলার মধ্যে প্রায় 3.5 সেকেন্ড।"
+  },
+  "igWhatToDelete": {
+    "message": "কি মুছে ফেলতে হবে"
+  },
+  "igEverything": {
+    "message": "সবকিছু"
+  },
+  "igOlderMonth": {
+    "message": "১ মাসের বেশি পুরানো"
+  },
+  "igOlderSixMonths": {
+    "message": "6 মাসের বেশি পুরানো"
+  },
+  "igOlderYear": {
+    "message": "1 বছরের বেশি পুরানো"
+  },
+  "igCustom": {
+    "message": "কাস্টম"
+  },
+  "igFrom": {
+    "message": "থেকে"
+  },
+  "igTo": {
+    "message": "প্রতি"
+  },
+  "igStealthMode": {
+    "message": "স্টিলথ মোড"
+  },
+  "igOldestFirst": {
+    "message": "পুরাতন থেকে নতুন মুছে দেয়।"
+  },
+  "igStealthHelp": {
+    "message": "পুরাতন থেকে নতুন মুছে দেয়। আপনার পুরানো বার্তাগুলি প্রথমে যায়, তাই অন্য ব্যক্তি আপনার সাম্প্রতিক বার্তাগুলি অদৃশ্য হয়ে যেতে দেখেন না৷"
+  },
+  "igUnsendAll": {
+    "message": "সব বাতিল করুন"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "অবিলম্বে মুছে ফেলা শুরু?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "ডিএম ক্লিনার আপনার পাঠানো বার্তাগুলিকে নতুন থেকে পুরানো পর্যন্ত লোড করবে এবং মুছে দেবে। আপনি প্রথমে একটি সম্পূর্ণ পূর্বরূপ দেখতে পাবেন না। এটি পূর্বাবস্থায় ফেরানো যাবে না।"
+  },
+  "igScanningAndDeleting": {
+    "message": "নতুন বার্তা লোড এবং মুছে ফেলা হচ্ছে..."
+  },
+  "igDailyLimitReached": {
+    "message": "দৈনিক বিনামূল্যের সীমা পৌঁছেছে"
+  },
+  "igUnsendComplete": {
+    "message": "✓ পাঠান সম্পূর্ণ"
+  },
+  "igCooldown": {
+    "message": "Instagram পিছনে ঠেলে দিচ্ছে, ধীর করছে এবং আবার চেষ্টা করছে..."
+  },
+  "igStreamingProgress": {
+    "message": "$1 স্ক্যান করা হয়েছে · $2 মুছে ফেলা হয়েছে",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "পুরোনো লোড হচ্ছে..."
+  },
+  "milestoneTitle": {
+    "message": "দারুণ কাজ!"
+  },
+  "milestoneMessage": {
+    "message": "আপনি $1 বার্তা মুছে ফেলেছেন!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "ডিএম ক্লিনার উপভোগ করছেন? একটি দ্রুত পর্যালোচনা অন্যদের এটি খুঁজে পেতে সাহায্য করে।"
+  },
+  "footerReview": {
+    "message": "ডিএম ক্লিনার উপভোগ করছেন? একটি পর্যালোচনা ছেড়ে"
+  },
+  "igPromoQuestion": {
+    "message": "কে আপনাকে অনুসরণ করে না জানতে চান?"
+  },
+  "igPromoName": {
+    "message": "ইনস্টাগ্রামের জন্য অনুসরণকারীদের ট্র্যাকার"
+  },
+  "fbPromoQuestion": {
+    "message": "আপনার বন্ধুদের তালিকাও পরিষ্কার করতে হবে?"
+  },
+  "fbPromoName": {
+    "message": "ফেসবুকের জন্য গণ ফ্রেন্ডস রিমুভার"
+  },
+  "homePlatforms": {
+    "message": "ফেসবুক এবং ইনস্টাগ্রাম"
+  },
+  "homeEyebrow": {
+    "message": "এক ক্লিনার · দুটি ইনবক্স"
+  },
+  "homeTitle": {
+    "message": "কোথায় পরিষ্কার করতে হবে তা বেছে নিন"
+  },
+  "homeDescription": {
+    "message": "একটি সমর্থিত ইনবক্স খুলুন। পাশের প্যানেলটি স্বয়ংক্রিয়ভাবে সঠিক কর্মপ্রবাহে সুইচ করে।"
+  },
+  "homeFacebook": {
+    "message": "ফেসবুক মেসেঞ্জার"
+  },
+  "homeFacebookDescription": {
+    "message": "কথোপকথন মুছুন, সংরক্ষণাগার বা পুনরুদ্ধার করুন"
+  },
+  "homeInstagram": {
+    "message": "Instagram DMs"
+  },
+  "homeInstagramDescription": {
+    "message": "আপনার পাঠানো বার্তাগুলি স্ক্যান করুন এবং পাঠান বাতিল করুন৷"
+  },
+  "homePrivacy": {
+    "message": "আপনার ব্রাউজারে স্থানীয়ভাবে চলে। কোন বার্তা বিষয়বস্তু সংগ্রহ করা হয়."
+  },
+  "igSignedIn": {
+    "message": "সাইন ইন করেছেন"
+  },
+  "igSignedInAs": {
+    "message": "ইনস্টাগ্রাম ব্যবহারকারী $1 হিসাবে সাইন ইন করেছেন৷",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "ইনস্টাগ্রাম কথোপকথন"
+  },
+  "igInstagramUser": {
+    "message": "ইনস্টাগ্রাম ব্যবহারকারী"
+  },
+  "igGroupConversation": {
+    "message": "গ্রুপ কথোপকথন"
+  },
+  "igParticipants": {
+    "message": "$1 অংশগ্রহণকারীরা",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "কথোপকথন সনাক্ত করা হয়েছে৷"
+  },
+  "igScanComplete": {
+    "message": "✓ স্ক্যান সম্পূর্ণ"
+  },
+  "igScanCounts": {
+    "message": "$1 বার্তা · $2 আপনার",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1 বার্তা",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 মুছে ফেলার জন্য প্রস্তুত",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "এই সীমার মধ্যে কিছুই না"
+  },
+  "igUnsendCount": {
+    "message": "$1 বার্তাগুলি পাঠান না",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ স্ক্যান বন্ধ হয়ে গেছে"
+  },
+  "igScanFailed": {
+    "message": "স্ক্যান ব্যর্থ হয়েছে"
+  },
+  "igFindingConversation": {
+    "message": "আপনার কথোপকথন খোঁজা হচ্ছে..."
+  },
+  "igScanningConversation": {
+    "message": "$1 স্ক্যান করা হচ্ছে...",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "স্ক্যান করা হচ্ছে · পৃষ্ঠা $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "$1 বার্তাগুলি পাঠাবেন না?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nআনুমানিক সময়: প্রায় $2 মিনিট (প্রতিটি বার্তার মধ্যে প্রায় 3.5 সেকেন্ড)।\n\nএটি পূর্বাবস্থায় ফেরানো যাবে না।",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram সংক্ষিপ্তভাবে আমাদের অবরুদ্ধ করেছে৷"
+  },
+  "igTabClosed": {
+    "message": "ইনস্টাগ্রাম ট্যাব বন্ধ। কথোপকথনটি আবার খুলুন এবং মুছে ফেলা আবার শুরু হবে।"
+  },
+  "igDeleteStats": {
+    "message": "$1 মুছে ফেলা হয়েছে · $2 ব্যর্থ হয়েছে৷",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "মেসেঞ্জার ক্লিনার - সমস্ত ফেসবুক বার্তা মুছুন"
+  },
+  "extensionShortName": {
+    "message": "মেসেঞ্জার ক্লিনার"
+  },
+  "extensionDescription": {
+    "message": "1 ক্লিকে আপনার ইনবক্স পরিষ্কার করতে Facebook মেসেঞ্জার কথোপকথনগুলি বাল্ক মুছুন এবং অবাঞ্ছিত বার্তাগুলি সরান৷"
+  },
+  "panelTitle": {
+    "message": "মেসেঞ্জার ক্লিনার"
+  },
+  "checkingTab": {
+    "message": "বর্তমান ট্যাব পরীক্ষা করা হচ্ছে..."
+  },
+  "refresh": {
+    "message": "রিফ্রেশ"
+  },
+  "openMessengerTitle": {
+    "message": "ফেসবুক মেসেঞ্জার খুলুন"
+  },
+  "openMessengerDescription": {
+    "message": "কথোপকথন পরিষ্কার করা শুরু করতে একটি মেসেঞ্জার ইনবক্সে স্যুইচ করুন।"
+  },
+  "openMessengerButton": {
+    "message": "মেসেঞ্জার খুলুন"
+  },
+  "ready": {
+    "message": "প্রস্তুত"
+  },
+  "chooseAction": {
+    "message": "নীচের একটি কর্ম চয়ন করুন"
+  },
+  "stop": {
+    "message": "থামো"
+  },
+  "inboxTools": {
+    "message": "ইনবক্স টুলস"
+  },
+  "bulkActions": {
+    "message": "বাল্ক কর্ম"
+  },
+  "speed": {
+    "message": "গতি"
+  },
+  "speedSafe": {
+    "message": "নিরাপদ"
+  },
+  "speedNormal": {
+    "message": "স্বাভাবিক"
+  },
+  "speedFast": {
+    "message": "দ্রুত"
+  },
+  "deleteAll": {
+    "message": "সব চ্যাট মুছুন"
+  },
+  "deleteAllDescription": {
+    "message": "স্থায়ীভাবে প্রতিটি দৃশ্যমান কথোপকথন সরান"
+  },
+  "archiveAll": {
+    "message": "সমস্ত চ্যাট সংরক্ষণাগার"
+  },
+  "archiveAllDescription": {
+    "message": "ইনবক্স কথোপকথন সংরক্ষণাগার মধ্যে সরান"
+  },
+  "restoreAll": {
+    "message": "আর্কাইভ করা চ্যাট পুনরুদ্ধার করুন"
+  },
+  "restoreAllDescription": {
+    "message": "কথোপকথন পুনরুদ্ধার করতে সংরক্ষণাগারভুক্ত চ্যাট খুলুন"
+  },
+  "keepTabVisible": {
+    "message": "মেসেঞ্জার ট্যাবটি দৃশ্যমান রাখুন।"
+  },
+  "pauseNotice": {
+    "message": "আপনি যখন দূরে চলে যান তখন পরিষ্কার করা নিরাপদে বিরতি দেয় এবং আপনি যখন ফিরে আসেন তখন আবার শুরু হয়।"
+  },
+  "localPrivacy": {
+    "message": "আপনার ব্রাউজারে স্থানীয়ভাবে চলে"
+  },
+  "noData": {
+    "message": "কোনো বার্তা ডেটা সংগ্রহ করা হয়নি"
+  },
+  "confirmDeleteTitle": {
+    "message": "প্রতিটি কথোপকথন মুছবেন?"
+  },
+  "confirmDeleteDescription": {
+    "message": "এটি পূর্বাবস্থায় ফেরানো যাবে না। Messenger স্থায়ীভাবে কথোপকথন এবং তাদের বার্তা ইতিহাস মুছে ফেলতে পারে।"
+  },
+  "confirmDeleteCheckbox": {
+    "message": "আমি বুঝি এই ক্রিয়াটি স্থায়ী"
+  },
+  "cancel": {
+    "message": "বাতিল করুন"
+  },
+  "deleteNow": {
+    "message": "এখন মুছে দিন"
+  },
+  "connectedToMessenger": {
+    "message": "মেসেঞ্জারের সাথে সংযুক্ত"
+  },
+  "loadingMessenger": {
+    "message": "মেসেঞ্জার লোড হচ্ছে..."
+  },
+  "notOnMessenger": {
+    "message": "মেসেঞ্জার সক্রিয় নয়"
+  },
+  "noActiveTab": {
+    "message": "কোনো সক্রিয় ট্যাব নেই"
+  },
+  "openArchivedTooltip": {
+    "message": "কথোপকথন পুনরুদ্ধার করতে সংরক্ষণাগারভুক্ত চ্যাট খুলুন"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "সংরক্ষণাগারভুক্ত চ্যাটগুলিতে সংরক্ষণাগার অনুপলব্ধ৷"
+  },
+  "working": {
+    "message": "কাজ করছে"
+  },
+  "paused": {
+    "message": "বিরতি দেওয়া হয়েছে"
+  },
+  "complete": {
+    "message": "সম্পূর্ণ"
+  },
+  "stopped": {
+    "message": "থেমে গেল"
+  },
+  "error": {
+    "message": "ত্রুটি"
+  },
+  "status": {
+    "message": "স্ট্যাটাস"
+  },
+  "startFailed": {
+    "message": "অপারেশন শুরু করা যায়নি।"
+  },
+  "starting": {
+    "message": "শুরু হচ্ছে..."
+  },
+  "freeBadge": {
+    "message": "বিনামূল্যে"
+  },
+  "unlimitedBadge": {
+    "message": "সীমাহীন"
+  },
+  "dailyFreeUsage": {
+    "message": "দৈনিক বিনামূল্যে ব্যবহার"
+  },
+  "getUnlimited": {
+    "message": "আনলিমিটেড পান"
+  },
+  "quotaExplanation": {
+    "message": "সমস্ত Facebook এবং Instagram ক্লিনআপ অ্যাকশন প্রতিদিন 10 এর সীমা ভাগ করে নেয়।"
+  },
+  "close": {
+    "message": "বন্ধ"
+  },
+  "freePlanLimit": {
+    "message": "বিনামূল্যে পরিকল্পনা সীমা"
+  },
+  "dailyLimitTitle": {
+    "message": "আপনার 10টি বিনামূল্যের কাজ ব্যবহার করা হয়"
+  },
+  "dailyLimitDescription": {
+    "message": "বিনামূল্যের প্ল্যানে প্রতিদিন 10টি পরিচ্ছন্নতা ক্রিয়া অন্তর্ভুক্ত রয়েছে। সীমাহীন পরিষ্কারের জন্য আপগ্রেড করুন।"
+  },
+  "upgradeTitle": {
+    "message": "আনলিমিটেড ক্লিনিং আনলক করুন"
+  },
+  "upgradeDescription": {
+    "message": "দৈনিক সীমা সরান এবং যখনই আপনি চান আপনার সামাজিক অ্যাকাউন্ট পরিষ্কার করুন।"
+  },
+  "unlimitedBenefit": {
+    "message": "সীমাহীন পরিচ্ছন্নতা কর্ম"
+  },
+  "allExtensionsBenefit": {
+    "message": "CleanMySocial বান্ডেলে অ্যাক্সেস করুন"
+  },
+  "lifetimeBenefit": {
+    "message": "এককালীন কেনাকাটা"
+  },
+  "getUnlimitedAccess": {
+    "message": "সীমাহীন অ্যাক্সেস পান"
+  },
+  "alreadyPurchased": {
+    "message": "ইতিমধ্যে কেনা?"
+  },
+  "licensePlaceholder": {
+    "message": "লাইসেন্স কী"
+  },
+  "unlock": {
+    "message": "আনলক করুন"
+  },
+  "checkingLicense": {
+    "message": "লাইসেন্স পরীক্ষা করা হচ্ছে..."
+  },
+  "licenseActivated": {
+    "message": "সীমাহীন অ্যাক্সেস সক্রিয় করা হয়েছে।"
+  },
+  "licenseInvalid": {
+    "message": "লাইসেন্স কী সক্রিয় নয়।"
+  },
+  "batchComplete": {
+    "message": "ব্যাচ সম্পূর্ণ"
+  },
+  "reviewTitle": {
+    "message": "মেসেঞ্জার ক্লিনার উপভোগ করছেন?"
+  },
+  "reviewDescription": {
+    "message": "একটি দ্রুত Chrome ওয়েব স্টোর পর্যালোচনা আরও বেশি লোককে এক্সটেনশনটি আবিষ্কার করতে সহায়তা করে৷"
+  },
+  "maybeLater": {
+    "message": "হয়তো পরে"
+  },
+  "leaveReview": {
+    "message": "একটি পর্যালোচনা ছেড়ে"
+  },
+  "panelSubtitle": {
+    "message": "প্রচুর পরিমাণে আপনার ফেসবুক চ্যাট পরিষ্কার করুন"
+  },
+  "connectMessenger": {
+    "message": "মেসেঞ্জার খুলুন"
+  },
+  "connectDescription": {
+    "message": "এই প্যানেলের পাশের ট্যাবে আপনার মেসেঞ্জার ইনবক্স খুলুন।"
+  },
+  "waiting": {
+    "message": "অপেক্ষা করছে"
+  },
+  "connected": {
+    "message": "সংযুক্ত"
+  },
+  "loading": {
+    "message": "লোড হচ্ছে"
+  },
+  "chooseCleanupAction": {
+    "message": "একটি কর্ম চয়ন করুন"
+  },
+  "actionDescription": {
+    "message": "আপনার কথোপকথনের সাথে মেসেঞ্জার ক্লিনার কী করবেন তা চয়ন করুন৷"
+  },
+  "processTitle": {
+    "message": "কথোপকথন প্রক্রিয়া করুন"
+  },
+  "inboxView": {
+    "message": "ইনবক্স"
+  },
+  "archivedView": {
+    "message": "সংরক্ষণাগারভুক্ত"
+  },
+  "igPrivacy": {
+    "message": "আপনার বার্তা আপনার ব্রাউজার এবং Instagram মধ্যে থাকে. কোনো অ্যাকাউন্ট ডেটা আপলোড করা হয় না।"
+  },
+  "igUnsendThese": {
+    "message": "এই বার্তাগুলি পাঠাবেন না?"
+  },
+  "igUnsend": {
+    "message": "পাঠান না"
+  }
 }

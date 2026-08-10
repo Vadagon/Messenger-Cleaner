@@ -1,0 +1,119 @@
+<header class="topbar">
+    <div class="brand-mark" aria-hidden="true"><img src="../../assets/icons/icon-48.png" alt=""></div>
+    <div><h1 data-i18n="extShortName">DM Cleaner</h1><p data-i18n="igPanelSubtitle">Bulk unsend your Instagram DMs</p></div>
+    <button id="accessBadge" class="free-badge" data-i18n="getUnlimited">GET UNLIMITED</button>
+  </header>
+
+  <main>
+    <section class="card step-card" id="signInCard">
+      <div class="step-title"><span class="step-number">1</span><h3 data-i18n="igSignIn">Sign in</h3><span id="signInBadge" class="step-badge waiting" data-i18n="waiting">Waiting</span></div>
+      <p id="signInText" class="step-copy" data-i18n="igSignInDescription">Sign in through the Instagram window next to this one.</p>
+      <button id="reloadButton" class="text-button" hidden data-i18n="igReload">Reload Instagram</button>
+    </section>
+
+    <section class="card step-card step-disabled" id="conversationCard">
+      <div class="step-title"><span class="step-number">2</span><h3 data-i18n="igConversation">Conversation</h3><span id="conversationBadge" class="step-badge waiting" data-i18n="igNoConversation">No conversation</span></div>
+      <p id="conversationText" class="step-copy" data-i18n="igSelectConversation">Select a conversation in the Instagram tab.</p>
+      <div id="conversationEmpty" hidden></div>
+      <div id="conversationInfo" class="person" hidden>
+        <div id="avatar" class="avatar"><img id="avatarImage" alt="" hidden><span id="avatarFallback">IG</span></div>
+        <div class="person-copy"><strong id="conversationHandle" data-i18n="igConversation">Conversation</strong><p id="conversationName" data-i18n="igReadyToScan">Ready to scan.</p></div>
+      </div>
+    </section>
+
+    <section class="card step-card step-disabled" id="scanCard">
+      <div class="step-title"><span class="step-number">3</span><h3 data-i18n="igChooseHow">Choose how to clean</h3><span id="scanBadge" class="step-badge" hidden data-i18n="ready">Ready</span></div>
+      <p class="step-copy" data-i18n="igScanDescription">Scan first to preview your messages, or start deleting immediately while older messages load.</p>
+      <div class="scan-choice">
+        <button id="inventoryLaunch" class="primary-button centered" disabled><span data-i18n="igScan">Scan</span></button>
+        <span class="choice-or" data-i18n="or">or</span>
+        <button id="livePurgeLaunch" class="danger-button" disabled data-i18n="igDeleteWithoutScanning">Delete without scanning</button>
+      </div>
+      <div id="heavyThreadOffer" class="large-scan-prompt" hidden>
+        <strong data-i18n="igManyMessagesTitle">Looks like you have a ton of messages.</strong>
+        <p data-i18n="igManyMessagesDescription">Would you like to start deleting now while the scan continues?</p>
+        <button id="acceptLivePurge" class="danger-button" data-i18n="igStartDeletingNow">Start deleting now</button>
+      </div>
+      <div id="inventoryMeter" class="progress-block" hidden>
+        <div class="progress-label"><span id="scanLabel" data-i18n="igScanning">Scanning…</span><strong id="scanPercent">0 msgs · 0 yours</strong></div>
+        <div class="track"><i id="scanBar"></i></div>
+        <div id="scanActions" class="compact-actions single" hidden><button id="inventoryAbort" disabled data-i18n="stop">Stop</button></div>
+      </div>
+      <div id="scanResult" class="result-grid" hidden>
+        <div><strong id="totalCount">0</strong><span data-i18n="igTotal">Total</span></div>
+        <div><strong id="mineCount">0</strong><span data-i18n="igYours">Yours</span></div>
+      </div>
+    </section>
+
+    <section class="card step-card step-disabled" id="deleteCard">
+      <div class="step-title"><span class="step-number">4</span><h3 data-i18n="igDelete">Delete</h3><span id="deleteBadge" class="step-badge" hidden data-i18n="ready">Ready</span></div>
+      <p class="step-copy" data-i18n="igDeleteDescription">About 3.5 seconds between each message deletion to reduce the risk of an Instagram block.</p>
+      <fieldset id="filters" disabled hidden>
+        <legend data-i18n="igWhatToDelete">What to delete</legend>
+        <label><input type="radio" name="range" value="all" checked><span data-i18n="igEverything">Everything</span><b id="allCount">0</b></label>
+        <label><input type="radio" name="range" value="30"><span data-i18n="igOlderMonth">Older than 1 month</span><b id="old30Count">0</b></label>
+        <label><input type="radio" name="range" value="180"><span data-i18n="igOlderSixMonths">Older than 6 months</span><b id="old180Count">0</b></label>
+        <label><input type="radio" name="range" value="365"><span data-i18n="igOlderYear">Older than 1 year</span><b id="old365Count">0</b></label>
+        <label><input type="radio" name="range" value="custom"><span data-i18n="igCustom">Custom</span><b id="customCount">0</b></label>
+      </fieldset>
+      <div id="customRange" class="date-range" hidden>
+        <label><span data-i18n="igFrom">From</span><input id="dateFrom" type="date"></label>
+        <label><span data-i18n="igTo">To</span><input id="dateTo" type="date"></label>
+      </div>
+      <label class="direction-option"><input id="oldestFirst" type="checkbox"><span><strong data-i18n="igStealthMode">Stealth mode</strong><small data-i18n="igOldestFirst">Deletes from oldest to newest.</small></span><i data-i18n-title="igStealthHelp" title="Deletes from oldest to newest. Your old messages go first, so the other person doesn't see your recent messages vanishing.">i</i></label>
+      <button id="deleteButton" class="danger-button" disabled data-i18n="igUnsendAll">Unsend all</button>
+      <div id="purgeMeter" class="progress-block" hidden>
+        <div class="progress-label"><span id="deleteLabel">Unsending…</span><strong id="deletePercent">0%</strong></div>
+        <div class="track pink"><i id="deleteBar"></i></div>
+        <p id="deleteStats">0 deleted · 0 failed</p>
+        <div id="deleteActions" class="compact-actions single" hidden><button id="purgeAbort" disabled data-i18n="stop">Stop</button></div>
+      </div>
+      <div id="quotaProgress" class="progress-block quota-progress" hidden>
+        <div class="progress-label"><span data-i18n="dailyFreeUsage">Daily free usage</span><strong id="quotaCount">0/10</strong></div>
+        <div class="track"><i id="quotaBar"></i></div>
+        <div class="quota-footer"><span data-i18n="quotaExplanation">Facebook and Instagram cleanup actions share 10 free uses per day.</span><button id="upgradeButton" data-i18n="getUnlimited">Get unlimited</button></div>
+      </div>
+    </section>
+
+    <footer class="panel-footer">
+      <p class="privacy-note"><span>◈</span> <span data-i18n="igPrivacy">Your messages stay between your browser and Instagram. No account data is uploaded.</span></p>
+      <div class="footer-meta">
+        <span id="extensionVersion" class="extension-version">v—</span>
+        <span aria-hidden="true">·</span>
+        <span>By <a href="https://cleanmysocial.verblike.com/" target="_blank" rel="noopener noreferrer">CleanMySocial</a></span>
+      </div>
+      <button id="igReviewEntry" class="footer-promo-link" data-i18n="footerReview">Enjoying DM Cleaner? Leave a review</button>
+      <button id="igCompanionOffer" class="footer-promotion" hidden>
+        <img src="../../assets/promotions/followers-tracker.png" alt="">
+        <span><small data-i18n="igPromoQuestion">Want to know who doesn’t follow you back?</small><strong data-i18n="igPromoName">Followers Tracker for Instagram</strong></span>
+      </button>
+    </footer>
+  </main>
+
+  <div id="dialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="warning-icon">!</div><h3 id="dialogTitle" data-i18n="igUnsendThese">Unsend these messages?</h3>
+      <p id="dialogText"></p><div><button id="cancelDialog" class="secondary-button" data-i18n="cancel">Cancel</button><button id="confirmDialog" class="danger-button" data-i18n="igUnsend">Unsend</button></div>
+    </div>
+  </div>
+  <div id="milestoneDialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="milestoneHeading">
+      <div class="review-icon">★</div>
+      <h3 id="milestoneHeading">Great job!</h3>
+      <p id="milestoneCopy">You’ve deleted 10 messages. Keep going!</p>
+      <p data-i18n="milestoneReviewAsk">Enjoying DM Cleaner? A quick review helps others find it.</p>
+      <div><button id="milestoneDismiss" class="secondary-button" data-i18n="maybeLater">Not now</button><button id="milestoneReview" class="primary-button centered" data-i18n="leaveReview">Leave a review</button></div>
+    </div>
+  </div>
+  <div id="upgradeDialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+      <div class="review-icon">∞</div>
+      <h3 id="upgradeTitle" data-i18n="upgradeTitle">Get unlimited cleanup</h3>
+      <p id="upgradeText" data-i18n="upgradeDescription">The free plan includes 10 successful Facebook or Instagram cleanup actions per day.</p>
+      <button id="purchaseButton" class="primary-button centered" data-i18n="getUnlimitedAccess">Get unlimited access</button>
+      <p class="license-caption" data-i18n="alreadyPurchased">Already purchased?</p>
+      <div class="license-row"><input id="licenseInput" type="text" data-i18n-placeholder="licensePlaceholder" placeholder="License key"><button id="unlockButton" class="secondary-button" data-i18n="unlock">Unlock</button></div>
+      <p id="licenseMessage" class="license-message"></p>
+      <button id="closeUpgrade" class="text-button" data-i18n="maybeLater">Not now</button>
+    </div>
+  </div>

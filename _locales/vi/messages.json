@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Xóa tất cả tin nhắn Facebook & Instagram" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Xóa hàng loạt chat Facebook Messenger và Instagram DM. Xóa tin nhắn không mong muốn và dọn cả hai hộp thư với 1 cú nhấp." }
+  "extName": {
+    "message": "Xóa tất cả tin nhắn Facebook & Instagram"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Xóa hàng loạt chat Facebook Messenger và Instagram DM. Xóa tin nhắn không mong muốn và dọn cả hai hộp thư với 1 cú nhấp."
+  },
+  "igPanelSubtitle": {
+    "message": "Hủy hàng loạt tin nhắn trực tiếp trên Instagram của bạn"
+  },
+  "igSignIn": {
+    "message": "Đăng nhập"
+  },
+  "igSignInDescription": {
+    "message": "Đăng nhập thông qua tab Instagram bên cạnh bảng này."
+  },
+  "igReload": {
+    "message": "Tải lại Instagram"
+  },
+  "igConversation": {
+    "message": "Cuộc trò chuyện"
+  },
+  "igNoConversation": {
+    "message": "Không có cuộc trò chuyện"
+  },
+  "igSelectConversation": {
+    "message": "Chọn một cuộc trò chuyện trong tab Instagram."
+  },
+  "igReadyToScan": {
+    "message": "Sẵn sàng để quét."
+  },
+  "igChooseHow": {
+    "message": "Chọn cách làm sạch"
+  },
+  "igScanDescription": {
+    "message": "Quét trước để xem trước tin nhắn của bạn hoặc bắt đầu xóa ngay lập tức trong khi tải tin nhắn cũ hơn."
+  },
+  "igScan": {
+    "message": "Quét"
+  },
+  "or": {
+    "message": "hoặc"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "Xóa mà không cần quét"
+  },
+  "igManyMessagesTitle": {
+    "message": "Có vẻ như bạn có rất nhiều tin nhắn."
+  },
+  "igManyMessagesDescription": {
+    "message": "Bạn có muốn bắt đầu xóa ngay bây giờ thay vì chờ quét toàn bộ không?"
+  },
+  "igStartDeletingNow": {
+    "message": "Bắt đầu xóa ngay bây giờ"
+  },
+  "igScanning": {
+    "message": "Đang quét…"
+  },
+  "igTotal": {
+    "message": "Tổng cộng"
+  },
+  "igYours": {
+    "message": "của bạn"
+  },
+  "igDelete": {
+    "message": "Xóa"
+  },
+  "igDeleteDescription": {
+    "message": "Khoảng 3,5 giây giữa mỗi lần xóa tin nhắn để giảm nguy cơ bị chặn trên Instagram."
+  },
+  "igWhatToDelete": {
+    "message": "Xóa cái gì"
+  },
+  "igEverything": {
+    "message": "Mọi thứ"
+  },
+  "igOlderMonth": {
+    "message": "Cách đây hơn 1 tháng"
+  },
+  "igOlderSixMonths": {
+    "message": "Lớn hơn 6 tháng"
+  },
+  "igOlderYear": {
+    "message": "Hơn 1 năm tuổi"
+  },
+  "igCustom": {
+    "message": "tùy chỉnh"
+  },
+  "igFrom": {
+    "message": "Từ"
+  },
+  "igTo": {
+    "message": "Đến"
+  },
+  "igStealthMode": {
+    "message": "Chế độ tàng hình"
+  },
+  "igOldestFirst": {
+    "message": "Xóa từ cũ nhất đến mới nhất."
+  },
+  "igStealthHelp": {
+    "message": "Xóa từ cũ nhất đến mới nhất. Tin nhắn cũ của bạn được ưu tiên trước để người khác không thấy tin nhắn gần đây của bạn biến mất."
+  },
+  "igUnsendAll": {
+    "message": "Hủy gửi tất cả"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "Bắt đầu xóa ngay lập tức?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner sẽ tải và xóa tin nhắn đã gửi của bạn từ mới nhất đến cũ nhất. Trước tiên, bạn sẽ không thấy bản xem trước hoàn chỉnh. Điều này không thể hoàn tác được."
+  },
+  "igScanningAndDeleting": {
+    "message": "Đang tải và xóa tin nhắn mới nhất…"
+  },
+  "igDailyLimitReached": {
+    "message": "Đã đạt đến giới hạn miễn phí hàng ngày"
+  },
+  "igUnsendComplete": {
+    "message": "✓ Hoàn tất hủy gửi"
+  },
+  "igCooldown": {
+    "message": "Instagram đang lùi lại, chậm lại và thử lại…"
+  },
+  "igStreamingProgress": {
+    "message": "Đã quét $1 · đã xóa $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "đang tải cũ hơn…"
+  },
+  "milestoneTitle": {
+    "message": "Làm tốt lắm!"
+  },
+  "milestoneMessage": {
+    "message": "Bạn đã xóa tin nhắn $1!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "Bạn thích DM Cleaner? Đánh giá nhanh sẽ giúp người khác tìm thấy nó."
+  },
+  "footerReview": {
+    "message": "Bạn thích DM Cleaner? Để lại đánh giá"
+  },
+  "igPromoQuestion": {
+    "message": "Bạn muốn biết ai không theo dõi bạn?"
+  },
+  "igPromoName": {
+    "message": "Trình theo dõi người theo dõi cho Instagram"
+  },
+  "fbPromoQuestion": {
+    "message": "Bạn cũng cần dọn dẹp danh sách bạn bè của mình?"
+  },
+  "fbPromoName": {
+    "message": "Công cụ xóa bạn bè hàng loạt cho Facebook"
+  },
+  "homePlatforms": {
+    "message": "Facebook & Instagram"
+  },
+  "homeEyebrow": {
+    "message": "MỘT NGƯỜI SẠCH · HAI HỘP THƯ"
+  },
+  "homeTitle": {
+    "message": "Chọn nơi để làm sạch"
+  },
+  "homeDescription": {
+    "message": "Mở hộp thư đến được hỗ trợ. Bảng điều khiển bên cạnh tự động chuyển sang quy trình làm việc phù hợp."
+  },
+  "homeFacebook": {
+    "message": "Facebook Messenger"
+  },
+  "homeFacebookDescription": {
+    "message": "Xóa, lưu trữ hoặc khôi phục cuộc hội thoại"
+  },
+  "homeInstagram": {
+    "message": "DM trên Instagram"
+  },
+  "homeInstagramDescription": {
+    "message": "Quét và hủy gửi tin nhắn bạn đã gửi"
+  },
+  "homePrivacy": {
+    "message": "Chạy cục bộ trong trình duyệt của bạn. Không có nội dung tin nhắn được thu thập."
+  },
+  "igSignedIn": {
+    "message": "Đã đăng nhập"
+  },
+  "igSignedInAs": {
+    "message": "Đã đăng nhập với tư cách người dùng Instagram $1.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "cuộc trò chuyện trên Instagram"
+  },
+  "igInstagramUser": {
+    "message": "người dùng Instagram"
+  },
+  "igGroupConversation": {
+    "message": "Cuộc trò chuyện nhóm"
+  },
+  "igParticipants": {
+    "message": "Người tham gia $1",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "Đã phát hiện cuộc trò chuyện"
+  },
+  "igScanComplete": {
+    "message": "✓ Quét hoàn tất"
+  },
+  "igScanCounts": {
+    "message": "Tin nhắn $1 · $2 của bạn",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "Tin nhắn $1",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 sẵn sàng xóa",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "Không có gì trong phạm vi này"
+  },
+  "igUnsendCount": {
+    "message": "Hủy gửi tin nhắn $1",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ Đã dừng quét"
+  },
+  "igScanFailed": {
+    "message": "Quét không thành công"
+  },
+  "igFindingConversation": {
+    "message": "Đang tìm cuộc trò chuyện của bạn…"
+  },
+  "igScanningConversation": {
+    "message": "Đang quét $1…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "Đang quét · trang $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "Hủy gửi tin nhắn $1?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nThời gian ước tính: khoảng $2 phút (khoảng 3,5 giây giữa mỗi tin nhắn).\n\nĐiều này không thể hoàn tác được.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram đã chặn chúng tôi trong thời gian ngắn"
+  },
+  "igTabClosed": {
+    "message": "Tab Instagram đã đóng. Mở lại cuộc trò chuyện và quá trình xóa sẽ tự tiếp tục."
+  },
+  "igDeleteStats": {
+    "message": "$1 đã xóa · $2 không thành công",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Messenger Cleaner – Xóa tất cả tin nhắn Facebook"
+  },
+  "extensionShortName": {
+    "message": "Trình dọn dẹp tin nhắn"
+  },
+  "extensionDescription": {
+    "message": "Xóa hàng loạt cuộc trò chuyện trên Facebook Messenger và xóa tin nhắn không mong muốn để dọn sạch hộp thư đến của bạn chỉ sau 1 cú nhấp chuột."
+  },
+  "panelTitle": {
+    "message": "Trình dọn dẹp tin nhắn"
+  },
+  "checkingTab": {
+    "message": "Đang kiểm tra tab hiện tại…"
+  },
+  "refresh": {
+    "message": "Làm mới"
+  },
+  "openMessengerTitle": {
+    "message": "Mở Facebook Messenger"
+  },
+  "openMessengerDescription": {
+    "message": "Chuyển sang hộp thư đến Messenger để bắt đầu dọn dẹp cuộc trò chuyện."
+  },
+  "openMessengerButton": {
+    "message": "Mở Messenger"
+  },
+  "ready": {
+    "message": "Sẵn sàng"
+  },
+  "chooseAction": {
+    "message": "Chọn một hành động dưới đây"
+  },
+  "stop": {
+    "message": "Dừng lại"
+  },
+  "inboxTools": {
+    "message": "CÔNG CỤ INBOX"
+  },
+  "bulkActions": {
+    "message": "Hành động hàng loạt"
+  },
+  "speed": {
+    "message": "Tốc độ"
+  },
+  "speedSafe": {
+    "message": "An toàn"
+  },
+  "speedNormal": {
+    "message": "Bình thường"
+  },
+  "speedFast": {
+    "message": "Nhanh"
+  },
+  "deleteAll": {
+    "message": "Xóa tất cả các cuộc trò chuyện"
+  },
+  "deleteAllDescription": {
+    "message": "Xóa vĩnh viễn mọi cuộc trò chuyện hiển thị"
+  },
+  "archiveAll": {
+    "message": "Lưu trữ tất cả các cuộc trò chuyện"
+  },
+  "archiveAllDescription": {
+    "message": "Di chuyển các cuộc hội thoại trong hộp thư đến vào kho lưu trữ"
+  },
+  "restoreAll": {
+    "message": "Khôi phục các cuộc trò chuyện đã lưu trữ"
+  },
+  "restoreAllDescription": {
+    "message": "Mở cuộc trò chuyện đã lưu trữ để khôi phục cuộc trò chuyện"
+  },
+  "keepTabVisible": {
+    "message": "Giữ tab Messenger hiển thị."
+  },
+  "pauseNotice": {
+    "message": "Quá trình dọn dẹp sẽ tạm dừng một cách an toàn khi bạn chuyển đi và tiếp tục lại khi bạn quay lại."
+  },
+  "localPrivacy": {
+    "message": "Chạy cục bộ trong trình duyệt của bạn"
+  },
+  "noData": {
+    "message": "Không có dữ liệu tin nhắn nào được thu thập"
+  },
+  "confirmDeleteTitle": {
+    "message": "Xóa mọi cuộc trò chuyện?"
+  },
+  "confirmDeleteDescription": {
+    "message": "Điều này không thể hoàn tác được. Messenger có thể xóa vĩnh viễn các cuộc trò chuyện và lịch sử tin nhắn của chúng."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "Tôi hiểu hành động này là vĩnh viễn"
+  },
+  "cancel": {
+    "message": "Hủy bỏ"
+  },
+  "deleteNow": {
+    "message": "Xóa ngay"
+  },
+  "connectedToMessenger": {
+    "message": "Đã kết nối với Messenger"
+  },
+  "loadingMessenger": {
+    "message": "Đang tải Messenger…"
+  },
+  "notOnMessenger": {
+    "message": "Messenger không hoạt động"
+  },
+  "noActiveTab": {
+    "message": "Không có tab hoạt động"
+  },
+  "openArchivedTooltip": {
+    "message": "Mở cuộc trò chuyện đã lưu trữ để khôi phục cuộc trò chuyện"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "Tính năng lưu trữ không khả dụng trên các cuộc trò chuyện đã lưu trữ"
+  },
+  "working": {
+    "message": "Đang làm việc"
+  },
+  "paused": {
+    "message": "Đã tạm dừng"
+  },
+  "complete": {
+    "message": "Hoàn thành"
+  },
+  "stopped": {
+    "message": "Đã dừng"
+  },
+  "error": {
+    "message": "Lỗi"
+  },
+  "status": {
+    "message": "Trạng thái"
+  },
+  "startFailed": {
+    "message": "Không thể bắt đầu hoạt động."
+  },
+  "starting": {
+    "message": "Bắt đầu…"
+  },
+  "freeBadge": {
+    "message": "MIỄN PHÍ"
+  },
+  "unlimitedBadge": {
+    "message": "KHÔNG GIỚI HẠN"
+  },
+  "dailyFreeUsage": {
+    "message": "Sử dụng miễn phí hàng ngày"
+  },
+  "getUnlimited": {
+    "message": "NHẬN KHÔNG GIỚI HẠN"
+  },
+  "quotaExplanation": {
+    "message": "Tất cả các hành động dọn dẹp trên Facebook và Instagram đều có chung giới hạn 10 lần mỗi ngày."
+  },
+  "close": {
+    "message": "Đóng"
+  },
+  "freePlanLimit": {
+    "message": "GIỚI HẠN GÓI MIỄN PHÍ"
+  },
+  "dailyLimitTitle": {
+    "message": "10 hành động miễn phí của bạn được sử dụng"
+  },
+  "dailyLimitDescription": {
+    "message": "Gói miễn phí bao gồm 10 hành động dọn dẹp bất kỳ mỗi ngày. Nâng cấp để làm sạch không giới hạn."
+  },
+  "upgradeTitle": {
+    "message": "Mở khóa làm sạch không giới hạn"
+  },
+  "upgradeDescription": {
+    "message": "Xóa giới hạn hàng ngày và xóa tài khoản xã hội của bạn bất cứ khi nào bạn muốn."
+  },
+  "unlimitedBenefit": {
+    "message": "Hành động dọn dẹp không giới hạn"
+  },
+  "allExtensionsBenefit": {
+    "message": "Truy cập vào gói CleanMySocial"
+  },
+  "lifetimeBenefit": {
+    "message": "Mua một lần"
+  },
+  "getUnlimitedAccess": {
+    "message": "Nhận quyền truy cập không giới hạn"
+  },
+  "alreadyPurchased": {
+    "message": "Đã mua chưa?"
+  },
+  "licensePlaceholder": {
+    "message": "Mã cấp phép"
+  },
+  "unlock": {
+    "message": "Mở khóa"
+  },
+  "checkingLicense": {
+    "message": "Đang kiểm tra giấy phép…"
+  },
+  "licenseActivated": {
+    "message": "Đã kích hoạt quyền truy cập không giới hạn."
+  },
+  "licenseInvalid": {
+    "message": "Mã cấp phép đó không hoạt động."
+  },
+  "batchComplete": {
+    "message": "HOÀN THÀNH HÀNG LOẠI"
+  },
+  "reviewTitle": {
+    "message": "Bạn thích Messenger Cleaner?"
+  },
+  "reviewDescription": {
+    "message": "Bài đánh giá nhanh về Cửa hàng Chrome trực tuyến sẽ giúp nhiều người khám phá tiện ích mở rộng hơn."
+  },
+  "maybeLater": {
+    "message": "Có lẽ sau này"
+  },
+  "leaveReview": {
+    "message": "Để lại đánh giá"
+  },
+  "panelSubtitle": {
+    "message": "Dọn dẹp hàng loạt cuộc trò chuyện trên Facebook của bạn"
+  },
+  "connectMessenger": {
+    "message": "Mở Messenger"
+  },
+  "connectDescription": {
+    "message": "Mở hộp thư đến Messenger của bạn trong tab bên cạnh bảng này."
+  },
+  "waiting": {
+    "message": "Đang chờ"
+  },
+  "connected": {
+    "message": "Đã kết nối"
+  },
+  "loading": {
+    "message": "Đang tải"
+  },
+  "chooseCleanupAction": {
+    "message": "Chọn một hành động"
+  },
+  "actionDescription": {
+    "message": "Chọn những gì Messenger Cleaner sẽ làm với cuộc trò chuyện của bạn."
+  },
+  "processTitle": {
+    "message": "Xử lý cuộc hội thoại"
+  },
+  "inboxView": {
+    "message": "Hộp thư đến"
+  },
+  "archivedView": {
+    "message": "Đã lưu trữ"
+  },
+  "igPrivacy": {
+    "message": "Tin nhắn của bạn nằm giữa trình duyệt và Instagram. Không có dữ liệu tài khoản được tải lên."
+  },
+  "igUnsendThese": {
+    "message": "Hủy gửi những tin nhắn này?"
+  },
+  "igUnsend": {
+    "message": "Hủy gửi"
+  }
 }

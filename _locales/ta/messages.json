@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Facebook மற்றும் Instagram அனைத்து செய்திகளையும் நீக்கு" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Facebook Messenger, Instagram DM-களை நீக்குங்கள். தேவையற்ற செய்திகளை அகற்றி இரு இன்பாக்ஸையும் 1 கிளிக்கில் சுத்தம் செய்யுங்கள்." }
+  "extName": {
+    "message": "Facebook மற்றும் Instagram அனைத்து செய்திகளையும் நீக்கு"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Facebook Messenger, Instagram DM-களை நீக்குங்கள். தேவையற்ற செய்திகளை அகற்றி இரு இன்பாக்ஸையும் 1 கிளிக்கில் சுத்தம் செய்யுங்கள்."
+  },
+  "igPanelSubtitle": {
+    "message": "உங்கள் இன்ஸ்டாகிராம் டிஎம்களை மொத்தமாக அனுப்பவும்"
+  },
+  "igSignIn": {
+    "message": "உள்நுழைக"
+  },
+  "igSignInDescription": {
+    "message": "இந்த பேனலுக்கு அடுத்துள்ள Instagram டேப் மூலம் உள்நுழையவும்."
+  },
+  "igReload": {
+    "message": "Instagram ஐ மீண்டும் ஏற்றவும்"
+  },
+  "igConversation": {
+    "message": "உரையாடல்"
+  },
+  "igNoConversation": {
+    "message": "உரையாடல் இல்லை"
+  },
+  "igSelectConversation": {
+    "message": "Instagram தாவலில் உரையாடலைத் தேர்ந்தெடுக்கவும்."
+  },
+  "igReadyToScan": {
+    "message": "ஸ்கேன் செய்ய தயார்."
+  },
+  "igChooseHow": {
+    "message": "எப்படி சுத்தம் செய்வது என்பதை தேர்வு செய்யவும்"
+  },
+  "igScanDescription": {
+    "message": "உங்கள் செய்திகளை முன்னோட்டமிட முதலில் ஸ்கேன் செய்யவும் அல்லது பழைய செய்திகள் ஏற்றப்படும் போது உடனடியாக நீக்கத் தொடங்கவும்."
+  },
+  "igScan": {
+    "message": "ஸ்கேன் செய்யவும்"
+  },
+  "or": {
+    "message": "அல்லது"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "ஸ்கேன் செய்யாமல் நீக்கு"
+  },
+  "igManyMessagesTitle": {
+    "message": "உங்களிடம் ஏராளமான செய்திகள் இருப்பது போல் தெரிகிறது."
+  },
+  "igManyMessagesDescription": {
+    "message": "முழு ஸ்கேன்க்காகக் காத்திருப்பதற்குப் பதிலாக இப்போது நீக்கத் தொடங்க விரும்புகிறீர்களா?"
+  },
+  "igStartDeletingNow": {
+    "message": "இப்போது நீக்கத் தொடங்குங்கள்"
+  },
+  "igScanning": {
+    "message": "ஸ்கேன் செய்கிறது…"
+  },
+  "igTotal": {
+    "message": "மொத்தம்"
+  },
+  "igYours": {
+    "message": "உங்களுடையது"
+  },
+  "igDelete": {
+    "message": "நீக்கு"
+  },
+  "igDeleteDescription": {
+    "message": "இன்ஸ்டாகிராம் பிளாக்கின் அபாயத்தைக் குறைக்க ஒவ்வொரு செய்தியை நீக்குவதற்கும் இடையே சுமார் 3.5 வினாடிகள்."
+  },
+  "igWhatToDelete": {
+    "message": "எதை நீக்க வேண்டும்"
+  },
+  "igEverything": {
+    "message": "எல்லாம்"
+  },
+  "igOlderMonth": {
+    "message": "1 மாதத்திற்கும் மேலானது"
+  },
+  "igOlderSixMonths": {
+    "message": "6 மாதங்களுக்கு மேல் பழையது"
+  },
+  "igOlderYear": {
+    "message": "1 வயதுக்கு மேற்பட்டவர்கள்"
+  },
+  "igCustom": {
+    "message": "தனிப்பயன்"
+  },
+  "igFrom": {
+    "message": "இருந்து"
+  },
+  "igTo": {
+    "message": "செய்ய"
+  },
+  "igStealthMode": {
+    "message": "திருட்டுத்தனமான முறை"
+  },
+  "igOldestFirst": {
+    "message": "பழையது முதல் புதியது வரை நீக்குகிறது."
+  },
+  "igStealthHelp": {
+    "message": "பழையது முதல் புதியது வரை நீக்குகிறது. உங்கள் பழைய செய்திகள் முதலில் செல்கின்றன, எனவே உங்கள் சமீபத்திய செய்திகள் மறைந்து போவதை மற்றவர் பார்க்கமாட்டார்."
+  },
+  "igUnsendAll": {
+    "message": "அனைத்தையும் அனுப்பு"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "உடனடியாக நீக்கத் தொடங்கவா?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner நீங்கள் அனுப்பிய செய்திகளை புதியது முதல் பழையது வரை ஏற்றி நீக்கும். நீங்கள் முதலில் முழுமையான முன்னோட்டத்தைப் பார்க்க மாட்டீர்கள். இதை செயல்தவிர்க்க முடியாது."
+  },
+  "igScanningAndDeleting": {
+    "message": "புதிய செய்திகளை ஏற்றுகிறது மற்றும் நீக்குகிறது…"
+  },
+  "igDailyLimitReached": {
+    "message": "தினசரி இலவச வரம்பை அடைந்துவிட்டது"
+  },
+  "igUnsendComplete": {
+    "message": "✓ அனுப்பப்படாதது முடிந்தது"
+  },
+  "igCooldown": {
+    "message": "இன்ஸ்டாகிராம் பின்னுக்குத் தள்ளப்படுகிறது, வேகத்தைக் குறைத்து மீண்டும் முயற்சிக்கிறது…"
+  },
+  "igStreamingProgress": {
+    "message": "$1 ஸ்கேன் செய்யப்பட்டது · $2 நீக்கப்பட்டது",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "பழையதை ஏற்றுகிறது…"
+  },
+  "milestoneTitle": {
+    "message": "பெரிய வேலை!"
+  },
+  "milestoneMessage": {
+    "message": "$1 செய்திகளை நீக்கிவிட்டீர்கள்!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "டிஎம் கிளீனரை அனுபவிக்கிறீர்களா? விரைவான மதிப்பாய்வு மற்றவர்கள் அதைக் கண்டறிய உதவுகிறது."
+  },
+  "footerReview": {
+    "message": "டிஎம் கிளீனரை அனுபவிக்கிறீர்களா? ஒரு மதிப்பாய்வை விடுங்கள்"
+  },
+  "igPromoQuestion": {
+    "message": "உங்களை யார் பின்தொடரவில்லை என்பதை அறிய வேண்டுமா?"
+  },
+  "igPromoName": {
+    "message": "இன்ஸ்டாகிராமிற்கான பின்தொடர்பவர்களின் கண்காணிப்பு"
+  },
+  "fbPromoQuestion": {
+    "message": "உங்கள் நண்பர்கள் பட்டியலையும் சுத்தம் செய்ய வேண்டுமா?"
+  },
+  "fbPromoName": {
+    "message": "பேஸ்புக்கிற்கான வெகுஜன நண்பர்களை நீக்குபவர்"
+  },
+  "homePlatforms": {
+    "message": "Facebook & Instagram"
+  },
+  "homeEyebrow": {
+    "message": "ஒரு கிளீனர் · இரண்டு இன்பாக்ஸ்கள்"
+  },
+  "homeTitle": {
+    "message": "எங்கு சுத்தம் செய்ய வேண்டும் என்பதை தேர்வு செய்யவும்"
+  },
+  "homeDescription": {
+    "message": "ஆதரிக்கப்படும் இன்பாக்ஸைத் திறக்கவும். பக்க பேனல் தானாகவே சரியான பணிப்பாய்வுக்கு மாறுகிறது."
+  },
+  "homeFacebook": {
+    "message": "பேஸ்புக் மெசஞ்சர்"
+  },
+  "homeFacebookDescription": {
+    "message": "உரையாடல்களை நீக்கவும், காப்பகப்படுத்தவும் அல்லது மீட்டமைக்கவும்"
+  },
+  "homeInstagram": {
+    "message": "Instagram DMகள்"
+  },
+  "homeInstagramDescription": {
+    "message": "நீங்கள் அனுப்பிய செய்திகளை ஸ்கேன் செய்து அனுப்ப வேண்டாம்"
+  },
+  "homePrivacy": {
+    "message": "உங்கள் உலாவியில் உள்ளூரில் இயங்கும். செய்தி உள்ளடக்கங்கள் எதுவும் சேகரிக்கப்படவில்லை."
+  },
+  "igSignedIn": {
+    "message": "உள்நுழைந்துள்ளீர்கள்"
+  },
+  "igSignedInAs": {
+    "message": "Instagram பயனராக $1 உள்நுழைந்துள்ளார்.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "Instagram உரையாடல்"
+  },
+  "igInstagramUser": {
+    "message": "Instagram பயனர்"
+  },
+  "igGroupConversation": {
+    "message": "குழு உரையாடல்"
+  },
+  "igParticipants": {
+    "message": "$1 பங்கேற்பாளர்கள்",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "உரையாடல் கண்டறியப்பட்டது"
+  },
+  "igScanComplete": {
+    "message": "✓ ஸ்கேன் முடிந்தது"
+  },
+  "igScanCounts": {
+    "message": "$1 msgs · $2 உங்களுடையது",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1 செய்திகள்",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "நீக்குவதற்கு $1 தயார்",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "இந்த வரம்பில் எதுவும் இல்லை"
+  },
+  "igUnsendCount": {
+    "message": "$1 செய்திகளை அனுப்ப வேண்டாம்",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ ஸ்கேன் நிறுத்தப்பட்டது"
+  },
+  "igScanFailed": {
+    "message": "ஸ்கேன் தோல்வியடைந்தது"
+  },
+  "igFindingConversation": {
+    "message": "உங்கள் உரையாடலைக் கண்டறிகிறது…"
+  },
+  "igScanningConversation": {
+    "message": "$1 ஐ ஸ்கேன் செய்கிறது…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "ஸ்கேன் செய்கிறது · பக்கம் $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "$1 செய்திகளை அனுப்ப வேண்டாமா?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nமதிப்பிடப்பட்ட நேரம்: சுமார் $2 நிமிடங்கள் (ஒவ்வொரு செய்திக்கும் இடையே சுமார் 3.5 வினாடிகள்).\n\nஇதை செயல்தவிர்க்க முடியாது.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram எங்களைச் சுருக்கமாகத் தடுத்தது"
+  },
+  "igTabClosed": {
+    "message": "Instagram தாவல் மூடப்பட்டது. உரையாடலை மீண்டும் திறக்கவும், நீக்குதல் தானாகவே தொடங்கும்."
+  },
+  "igDeleteStats": {
+    "message": "$1 நீக்கப்பட்டது · $2 தோல்வி",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "மெசஞ்சர் கிளீனர் - அனைத்து பேஸ்புக் செய்திகளையும் நீக்கவும்"
+  },
+  "extensionShortName": {
+    "message": "மெசஞ்சர் கிளீனர்"
+  },
+  "extensionDescription": {
+    "message": "1 கிளிக்கில் உங்கள் இன்பாக்ஸை சுத்தம் செய்ய Facebook Messenger உரையாடல்களை மொத்தமாக நீக்கவும் மற்றும் தேவையற்ற செய்திகளை அகற்றவும்."
+  },
+  "panelTitle": {
+    "message": "மெசஞ்சர் கிளீனர்"
+  },
+  "checkingTab": {
+    "message": "தற்போதைய தாவலைச் சரிபார்க்கிறது…"
+  },
+  "refresh": {
+    "message": "புதுப்பிக்கவும்"
+  },
+  "openMessengerTitle": {
+    "message": "பேஸ்புக் மெசஞ்சரைத் திறக்கவும்"
+  },
+  "openMessengerDescription": {
+    "message": "உரையாடல்களை சுத்தம் செய்ய மெசஞ்சர் இன்பாக்ஸுக்கு மாறவும்."
+  },
+  "openMessengerButton": {
+    "message": "மெசஞ்சரைத் திறக்கவும்"
+  },
+  "ready": {
+    "message": "தயார்"
+  },
+  "chooseAction": {
+    "message": "கீழே ஒரு செயலைத் தேர்ந்தெடுக்கவும்"
+  },
+  "stop": {
+    "message": "நிறுத்து"
+  },
+  "inboxTools": {
+    "message": "இன்பாக்ஸ் கருவிகள்"
+  },
+  "bulkActions": {
+    "message": "மொத்த செயல்கள்"
+  },
+  "speed": {
+    "message": "வேகம்"
+  },
+  "speedSafe": {
+    "message": "பாதுகாப்பானது"
+  },
+  "speedNormal": {
+    "message": "இயல்பானது"
+  },
+  "speedFast": {
+    "message": "வேகமாக"
+  },
+  "deleteAll": {
+    "message": "எல்லா அரட்டைகளையும் நீக்கு"
+  },
+  "deleteAllDescription": {
+    "message": "காணக்கூடிய ஒவ்வொரு உரையாடலையும் நிரந்தரமாக அகற்றவும்"
+  },
+  "archiveAll": {
+    "message": "அனைத்து அரட்டைகளையும் காப்பகப்படுத்தவும்"
+  },
+  "archiveAllDescription": {
+    "message": "இன்பாக்ஸ் உரையாடல்களை காப்பகத்திற்கு நகர்த்தவும்"
+  },
+  "restoreAll": {
+    "message": "காப்பகப்படுத்தப்பட்ட அரட்டைகளை மீட்டெடுக்கவும்"
+  },
+  "restoreAllDescription": {
+    "message": "உரையாடல்களை மீட்டெடுக்க காப்பகப்படுத்தப்பட்ட அரட்டைகளைத் திறக்கவும்"
+  },
+  "keepTabVisible": {
+    "message": "மெசஞ்சர் தாவலைத் தெரியும்படி வைக்கவும்."
+  },
+  "pauseNotice": {
+    "message": "நீங்கள் மாறும்போது சுத்தம் செய்வது பாதுகாப்பாக இடைநிறுத்தப்பட்டு நீங்கள் திரும்பும்போது மீண்டும் தொடங்கும்."
+  },
+  "localPrivacy": {
+    "message": "உங்கள் உலாவியில் உள்ளூரில் இயங்கும்"
+  },
+  "noData": {
+    "message": "செய்தி தரவு எதுவும் சேகரிக்கப்படவில்லை"
+  },
+  "confirmDeleteTitle": {
+    "message": "ஒவ்வொரு உரையாடலையும் நீக்கவா?"
+  },
+  "confirmDeleteDescription": {
+    "message": "இதை செயல்தவிர்க்க முடியாது. மெசஞ்சர் உரையாடல்களையும் அவற்றின் செய்தி வரலாற்றையும் நிரந்தரமாக நீக்கலாம்."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "இந்த நடவடிக்கை நிரந்தரமானது என்பதை நான் புரிந்துகொள்கிறேன்"
+  },
+  "cancel": {
+    "message": "ரத்து செய்"
+  },
+  "deleteNow": {
+    "message": "இப்போது நீக்கு"
+  },
+  "connectedToMessenger": {
+    "message": "மெசஞ்சருடன் இணைக்கப்பட்டது"
+  },
+  "loadingMessenger": {
+    "message": "மெசஞ்சரை ஏற்றுகிறது…"
+  },
+  "notOnMessenger": {
+    "message": "மெசஞ்சர் செயலில் இல்லை"
+  },
+  "noActiveTab": {
+    "message": "செயலில் உள்ள தாவல் இல்லை"
+  },
+  "openArchivedTooltip": {
+    "message": "உரையாடல்களை மீட்டெடுக்க காப்பகப்படுத்தப்பட்ட அரட்டைகளைத் திறக்கவும்"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "காப்பகப்படுத்தப்பட்ட அரட்டைகளில் காப்பகப்படுத்தல் இல்லை"
+  },
+  "working": {
+    "message": "வேலை"
+  },
+  "paused": {
+    "message": "இடைநிறுத்தப்பட்டது"
+  },
+  "complete": {
+    "message": "நிறைவு"
+  },
+  "stopped": {
+    "message": "நிறுத்தப்பட்டது"
+  },
+  "error": {
+    "message": "பிழை"
+  },
+  "status": {
+    "message": "நிலை"
+  },
+  "startFailed": {
+    "message": "செயல்பாட்டைத் தொடங்க முடியவில்லை."
+  },
+  "starting": {
+    "message": "தொடங்குகிறது…"
+  },
+  "freeBadge": {
+    "message": "இலவசம்"
+  },
+  "unlimitedBadge": {
+    "message": "வரம்பற்ற"
+  },
+  "dailyFreeUsage": {
+    "message": "தினசரி இலவச பயன்பாடு"
+  },
+  "getUnlimited": {
+    "message": "வரம்பற்றதைப் பெறுங்கள்"
+  },
+  "quotaExplanation": {
+    "message": "அனைத்து பேஸ்புக் மற்றும் இன்ஸ்டாகிராம் சுத்திகரிப்பு நடவடிக்கைகளும் ஒரு நாளைக்கு 10 என்ற வரம்பை பகிர்ந்து கொள்கின்றன."
+  },
+  "close": {
+    "message": "மூடு"
+  },
+  "freePlanLimit": {
+    "message": "இலவச திட்ட வரம்பு"
+  },
+  "dailyLimitTitle": {
+    "message": "உங்களின் 10 இலவச செயல்கள் பயன்படுத்தப்பட்டன"
+  },
+  "dailyLimitDescription": {
+    "message": "இலவச திட்டத்தில் ஒவ்வொரு நாளும் 10 தூய்மைப்படுத்தும் செயல்கள் அடங்கும். வரம்பற்ற சுத்தம் செய்ய மேம்படுத்தவும்."
+  },
+  "upgradeTitle": {
+    "message": "வரம்பற்ற சுத்தம் திறக்க"
+  },
+  "upgradeDescription": {
+    "message": "தினசரி வரம்பை அகற்றி, எப்போது வேண்டுமானாலும் உங்கள் சமூக கணக்குகளை சுத்தம் செய்யவும்."
+  },
+  "unlimitedBenefit": {
+    "message": "வரம்பற்ற துப்புரவு நடவடிக்கைகள்"
+  },
+  "allExtensionsBenefit": {
+    "message": "CleanMySocial தொகுப்புக்கான அணுகல்"
+  },
+  "lifetimeBenefit": {
+    "message": "ஒரு முறை வாங்குதல்"
+  },
+  "getUnlimitedAccess": {
+    "message": "வரம்பற்ற அணுகலைப் பெறுங்கள்"
+  },
+  "alreadyPurchased": {
+    "message": "ஏற்கனவே வாங்கப்பட்டதா?"
+  },
+  "licensePlaceholder": {
+    "message": "உரிம விசை"
+  },
+  "unlock": {
+    "message": "திறக்கவும்"
+  },
+  "checkingLicense": {
+    "message": "உரிமத்தைச் சரிபார்க்கிறது…"
+  },
+  "licenseActivated": {
+    "message": "வரம்பற்ற அணுகல் செயல்படுத்தப்பட்டது."
+  },
+  "licenseInvalid": {
+    "message": "அந்த உரிம விசை செயலில் இல்லை."
+  },
+  "batchComplete": {
+    "message": "BATCH முடிந்தது"
+  },
+  "reviewTitle": {
+    "message": "மெசஞ்சர் கிளீனரை அனுபவிக்கிறீர்களா?"
+  },
+  "reviewDescription": {
+    "message": "விரைவான Chrome இணைய அங்காடி மதிப்பாய்வு, நீட்டிப்பைக் கண்டறிய பலருக்கு உதவுகிறது."
+  },
+  "maybeLater": {
+    "message": "பின்னர் இருக்கலாம்"
+  },
+  "leaveReview": {
+    "message": "ஒரு மதிப்பாய்வை விடுங்கள்"
+  },
+  "panelSubtitle": {
+    "message": "உங்கள் பேஸ்புக் அரட்டைகளை மொத்தமாக சுத்தம் செய்யுங்கள்"
+  },
+  "connectMessenger": {
+    "message": "மெசஞ்சரைத் திறக்கவும்"
+  },
+  "connectDescription": {
+    "message": "இந்த பேனலுக்கு அருகில் உள்ள தாவலில் உங்கள் மெசஞ்சர் இன்பாக்ஸைத் திறக்கவும்."
+  },
+  "waiting": {
+    "message": "காத்திருக்கிறது"
+  },
+  "connected": {
+    "message": "இணைக்கப்பட்டது"
+  },
+  "loading": {
+    "message": "ஏற்றுகிறது"
+  },
+  "chooseCleanupAction": {
+    "message": "ஒரு செயலைத் தேர்ந்தெடுக்கவும்"
+  },
+  "actionDescription": {
+    "message": "உங்கள் உரையாடல்களில் மெசஞ்சர் கிளீனர் என்ன செய்ய வேண்டும் என்பதைத் தேர்வுசெய்யவும்."
+  },
+  "processTitle": {
+    "message": "உரையாடல்களை செயலாக்கவும்"
+  },
+  "inboxView": {
+    "message": "இன்பாக்ஸ்"
+  },
+  "archivedView": {
+    "message": "காப்பகப்படுத்தப்பட்டது"
+  },
+  "igPrivacy": {
+    "message": "உங்கள் செய்திகள் உங்கள் உலாவி மற்றும் Instagram இடையே இருக்கும். கணக்கு தரவு பதிவேற்றப்படவில்லை."
+  },
+  "igUnsendThese": {
+    "message": "இந்தச் செய்திகளை அனுப்புவதை நிறுத்தவா?"
+  },
+  "igUnsend": {
+    "message": "அனுப்பாதது"
+  }
 }

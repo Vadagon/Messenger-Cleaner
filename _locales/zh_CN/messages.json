@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "删除 Facebook 和 Instagram 的所有消息" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "批量删除 Facebook Messenger 对话和 Instagram 私信。删除不需要的消息，一键清理两个收件箱。" }
+  "extName": {
+    "message": "删除 Facebook 和 Instagram 的所有消息"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "批量删除 Facebook Messenger 对话和 Instagram 私信。删除不需要的消息，一键清理两个收件箱。"
+  },
+  "igPanelSubtitle": {
+    "message": "批量取消发送您的 Instagram 私信"
+  },
+  "igSignIn": {
+    "message": "登录"
+  },
+  "igSignInDescription": {
+    "message": "通过此面板旁边的 Instagram 选项卡登录。"
+  },
+  "igReload": {
+    "message": "重新加载 Instagram"
+  },
+  "igConversation": {
+    "message": "对话"
+  },
+  "igNoConversation": {
+    "message": "没有对话"
+  },
+  "igSelectConversation": {
+    "message": "在 Instagram 选项卡中选择一个对话。"
+  },
+  "igReadyToScan": {
+    "message": "准备扫描。"
+  },
+  "igChooseHow": {
+    "message": "选择清洁方式"
+  },
+  "igScanDescription": {
+    "message": "首先扫描以预览邮件，或者在加载旧邮件时立即开始删除。"
+  },
+  "igScan": {
+    "message": "扫描"
+  },
+  "or": {
+    "message": "或"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "不扫描直接删除"
+  },
+  "igManyMessagesTitle": {
+    "message": "看起来你有很多消息。"
+  },
+  "igManyMessagesDescription": {
+    "message": "您想立即开始删除而不是等待完整扫描吗？"
+  },
+  "igStartDeletingNow": {
+    "message": "立即开始删除"
+  },
+  "igScanning": {
+    "message": "正在扫描..."
+  },
+  "igTotal": {
+    "message": "总计"
+  },
+  "igYours": {
+    "message": "你的"
+  },
+  "igDelete": {
+    "message": "删除"
+  },
+  "igDeleteDescription": {
+    "message": "每次删除消息之间的间隔约为 3.5 秒，以降低 Instagram 被屏蔽的风险。"
+  },
+  "igWhatToDelete": {
+    "message": "要删除什么"
+  },
+  "igEverything": {
+    "message": "一切"
+  },
+  "igOlderMonth": {
+    "message": "1个月以上"
+  },
+  "igOlderSixMonths": {
+    "message": "6个月以上"
+  },
+  "igOlderYear": {
+    "message": "1岁以上"
+  },
+  "igCustom": {
+    "message": "定制"
+  },
+  "igFrom": {
+    "message": "来自"
+  },
+  "igTo": {
+    "message": "至"
+  },
+  "igStealthMode": {
+    "message": "隐身模式"
+  },
+  "igOldestFirst": {
+    "message": "从最旧到最新删除。"
+  },
+  "igStealthHelp": {
+    "message": "从最旧到最新删除。您的旧消息会先发送，这样其他人就不会看到您最近的消息消失了。"
+  },
+  "igUnsendAll": {
+    "message": "全部取消发送"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "立即开始删除？"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner 将按照最新到最旧的顺序加载和删除您发送的消息。您首先不会看到完整的预览。此操作无法撤消。"
+  },
+  "igScanningAndDeleting": {
+    "message": "正在加载和删除最新消息..."
+  },
+  "igDailyLimitReached": {
+    "message": "每日免费限额已达"
+  },
+  "igUnsendComplete": {
+    "message": "✓ 取消发送完成"
+  },
+  "igCooldown": {
+    "message": "Instagram 正在反击、放慢速度并重试……"
+  },
+  "igStreamingProgress": {
+    "message": "已扫描 $1 · 已删除 $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "加载较旧的…"
+  },
+  "milestoneTitle": {
+    "message": "干得好！"
+  },
+  "milestoneMessage": {
+    "message": "您已删除 $1 消息！",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "喜欢 DM Cleaner 吗？快速查看可以帮助其他人找到它。"
+  },
+  "footerReview": {
+    "message": "喜欢 DM Cleaner 吗？发表评论"
+  },
+  "igPromoQuestion": {
+    "message": "想知道谁不关注你吗？"
+  },
+  "igPromoName": {
+    "message": "Instagram 粉丝追踪器"
+  },
+  "fbPromoQuestion": {
+    "message": "还需要清理您的好友列表吗？"
+  },
+  "fbPromoName": {
+    "message": "Facebook 的群发好友删除器"
+  },
+  "homePlatforms": {
+    "message": "脸书和Instagram"
+  },
+  "homeEyebrow": {
+    "message": "一名清洁工·两个收件箱"
+  },
+  "homeTitle": {
+    "message": "选择要清洁的地方"
+  },
+  "homeDescription": {
+    "message": "打开支持的收件箱。侧面板自动切换到正确的工作流程。"
+  },
+  "homeFacebook": {
+    "message": "脸书信使"
+  },
+  "homeFacebookDescription": {
+    "message": "删除、存档或恢复对话"
+  },
+  "homeInstagram": {
+    "message": "Instagram 私信"
+  },
+  "homeInstagramDescription": {
+    "message": "扫描并取消发送您发送的消息"
+  },
+  "homePrivacy": {
+    "message": "在您的浏览器中本地运行。不收集任何消息内容。"
+  },
+  "igSignedIn": {
+    "message": "已登录"
+  },
+  "igSignedInAs": {
+    "message": "以 Instagram 用户 $1 身份登录。",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "Instagram 对话"
+  },
+  "igInstagramUser": {
+    "message": "Instagram 用户"
+  },
+  "igGroupConversation": {
+    "message": "小组对话"
+  },
+  "igParticipants": {
+    "message": "$1 参与者",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "检测到对话"
+  },
+  "igScanComplete": {
+    "message": "✓ 扫描完成"
+  },
+  "igScanCounts": {
+    "message": "$1 消息 · $2 你的",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1消息",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 准备删除",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "没有在此范围内"
+  },
+  "igUnsendCount": {
+    "message": "取消发送 $1 消息",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ 扫描停止"
+  },
+  "igScanFailed": {
+    "message": "扫描失败"
+  },
+  "igFindingConversation": {
+    "message": "寻找你们的对话..."
+  },
+  "igScanningConversation": {
+    "message": "正在扫描 $1...",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "扫描·页面 $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "取消发送 $1 消息？",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\n预计时间：约 $2 分钟（每条消息之间约 3.5 秒）。\n\n此操作无法撤消。",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram 短暂屏蔽了我们"
+  },
+  "igTabClosed": {
+    "message": "Instagram 标签已关闭。重新打开对话，删除会自行恢复。"
+  },
+  "igDeleteStats": {
+    "message": "$1 已删除 · $2 失败",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Messenger Cleaner – 删除所有 Facebook 消息"
+  },
+  "extensionShortName": {
+    "message": "信使清洁工"
+  },
+  "extensionDescription": {
+    "message": "批量删除 Facebook Messenger 对话并删除不需要的消息，一键清理您的收件箱。"
+  },
+  "panelTitle": {
+    "message": "信使清洁工"
+  },
+  "checkingTab": {
+    "message": "检查当前选项卡..."
+  },
+  "refresh": {
+    "message": "刷新"
+  },
+  "openMessengerTitle": {
+    "message": "打开 Facebook Messenger"
+  },
+  "openMessengerDescription": {
+    "message": "切换到 Messenger 收件箱以开始清理对话。"
+  },
+  "openMessengerButton": {
+    "message": "打开 Messenger"
+  },
+  "ready": {
+    "message": "准备好了"
+  },
+  "chooseAction": {
+    "message": "选择下面的一个操作"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "inboxTools": {
+    "message": "收件箱工具"
+  },
+  "bulkActions": {
+    "message": "批量操作"
+  },
+  "speed": {
+    "message": "速度"
+  },
+  "speedSafe": {
+    "message": "安全"
+  },
+  "speedNormal": {
+    "message": "正常"
+  },
+  "speedFast": {
+    "message": "快"
+  },
+  "deleteAll": {
+    "message": "删除所有聊天记录"
+  },
+  "deleteAllDescription": {
+    "message": "永久删除所有可见对话"
+  },
+  "archiveAll": {
+    "message": "存档所有聊天记录"
+  },
+  "archiveAllDescription": {
+    "message": "将收件箱对话移至存档"
+  },
+  "restoreAll": {
+    "message": "恢复存档的聊天记录"
+  },
+  "restoreAllDescription": {
+    "message": "打开存档的聊天记录以恢复对话"
+  },
+  "keepTabVisible": {
+    "message": "保持“Messenger”选项卡可见。"
+  },
+  "pauseNotice": {
+    "message": "当您离开时，清洁工作会安全暂停，并在您返回时继续进行。"
+  },
+  "localPrivacy": {
+    "message": "在您的浏览器中本地运行"
+  },
+  "noData": {
+    "message": "未收集消息数据"
+  },
+  "confirmDeleteTitle": {
+    "message": "删除所有对话？"
+  },
+  "confirmDeleteDescription": {
+    "message": "此操作无法撤消。 Messenger 可能会永久删除对话及其消息历史记录。"
+  },
+  "confirmDeleteCheckbox": {
+    "message": "我了解此操作是永久性的"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "deleteNow": {
+    "message": "立即删除"
+  },
+  "connectedToMessenger": {
+    "message": "已连接至 Messenger"
+  },
+  "loadingMessenger": {
+    "message": "正在加载 Messenger..."
+  },
+  "notOnMessenger": {
+    "message": "Messenger 未激活"
+  },
+  "noActiveTab": {
+    "message": "没有活动选项卡"
+  },
+  "openArchivedTooltip": {
+    "message": "打开存档的聊天记录以恢复对话"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "存档聊天无法存档"
+  },
+  "working": {
+    "message": "工作"
+  },
+  "paused": {
+    "message": "已暂停"
+  },
+  "complete": {
+    "message": "完成"
+  },
+  "stopped": {
+    "message": "已停止"
+  },
+  "error": {
+    "message": "错误"
+  },
+  "status": {
+    "message": "状态"
+  },
+  "startFailed": {
+    "message": "无法启动操作。"
+  },
+  "starting": {
+    "message": "开始…"
+  },
+  "freeBadge": {
+    "message": "免费"
+  },
+  "unlimitedBadge": {
+    "message": "无限"
+  },
+  "dailyFreeUsage": {
+    "message": "每日免费使用"
+  },
+  "getUnlimited": {
+    "message": "获得无限"
+  },
+  "quotaExplanation": {
+    "message": "所有 Facebook 和 Instagram 清理操作每天的限额均为 10 次。"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "freePlanLimit": {
+    "message": "免费计划限制"
+  },
+  "dailyLimitTitle": {
+    "message": "您的 10 个免费操作已使用"
+  },
+  "dailyLimitDescription": {
+    "message": "免费计划包括每天任意 10 次清理操作。升级后可无限次清洁。"
+  },
+  "upgradeTitle": {
+    "message": "解锁无限清洁"
+  },
+  "upgradeDescription": {
+    "message": "删除每日限制并随时清理您的社交帐户。"
+  },
+  "unlimitedBenefit": {
+    "message": "无限的清理动作"
+  },
+  "allExtensionsBenefit": {
+    "message": "访问 CleanMySocial 捆绑包"
+  },
+  "lifetimeBenefit": {
+    "message": "一次性购买"
+  },
+  "getUnlimitedAccess": {
+    "message": "获得无限制的访问权限"
+  },
+  "alreadyPurchased": {
+    "message": "已经购买了？"
+  },
+  "licensePlaceholder": {
+    "message": "许可证密钥"
+  },
+  "unlock": {
+    "message": "解锁"
+  },
+  "checkingLicense": {
+    "message": "正在检查许可证..."
+  },
+  "licenseActivated": {
+    "message": "已激活无限制访问。"
+  },
+  "licenseInvalid": {
+    "message": "该许可证密钥未激活。"
+  },
+  "batchComplete": {
+    "message": "批次完成"
+  },
+  "reviewTitle": {
+    "message": "喜欢 Messenger Cleaner 吗？"
+  },
+  "reviewDescription": {
+    "message": "Chrome 网上应用店的快速评论可以帮助更多人发现该扩展程序。"
+  },
+  "maybeLater": {
+    "message": "也许稍后"
+  },
+  "leaveReview": {
+    "message": "发表评论"
+  },
+  "panelSubtitle": {
+    "message": "批量清理您的 Facebook 聊天记录"
+  },
+  "connectMessenger": {
+    "message": "打开 Messenger"
+  },
+  "connectDescription": {
+    "message": "在此面板旁边的选项卡中打开您的 Messenger 收件箱。"
+  },
+  "waiting": {
+    "message": "等待"
+  },
+  "connected": {
+    "message": "已连接"
+  },
+  "loading": {
+    "message": "加载中"
+  },
+  "chooseCleanupAction": {
+    "message": "选择一个动作"
+  },
+  "actionDescription": {
+    "message": "选择 Messenger Cleaner 应如何处理您的对话。"
+  },
+  "processTitle": {
+    "message": "处理对话"
+  },
+  "inboxView": {
+    "message": "收件箱"
+  },
+  "archivedView": {
+    "message": "已存档"
+  },
+  "igPrivacy": {
+    "message": "您的消息保留在浏览器和 Instagram 之间。没有上传帐户数据。"
+  },
+  "igUnsendThese": {
+    "message": "取消发送这些消息？"
+  },
+  "igUnsend": {
+    "message": "取消发送"
+  }
 }

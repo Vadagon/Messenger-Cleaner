@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Alle Nachrichten für Facebook & Instagram löschen" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Facebook Messenger-Chats und Instagram-DMs löschen. Unerwünschte Nachrichten entfernen und beide Posteingänge mit 1 Klick reinigen." }
+  "extName": {
+    "message": "Alle Nachrichten für Facebook & Instagram löschen"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Facebook Messenger-Chats und Instagram-DMs löschen. Unerwünschte Nachrichten entfernen und beide Posteingänge mit 1 Klick reinigen."
+  },
+  "igPanelSubtitle": {
+    "message": "Senden Sie Ihre Instagram-DMs in großen Mengen zurück"
+  },
+  "igSignIn": {
+    "message": "Melden Sie sich an"
+  },
+  "igSignInDescription": {
+    "message": "Melden Sie sich über die Registerkarte „Instagram“ neben diesem Bereich an."
+  },
+  "igReload": {
+    "message": "Instagram neu laden"
+  },
+  "igConversation": {
+    "message": "Gespräch"
+  },
+  "igNoConversation": {
+    "message": "Kein Gespräch"
+  },
+  "igSelectConversation": {
+    "message": "Wählen Sie auf der Registerkarte „Instagram“ eine Konversation aus."
+  },
+  "igReadyToScan": {
+    "message": "Bereit zum Scannen."
+  },
+  "igChooseHow": {
+    "message": "Wählen Sie, wie gereinigt werden soll"
+  },
+  "igScanDescription": {
+    "message": "Scannen Sie zuerst, um eine Vorschau Ihrer Nachrichten anzuzeigen, oder beginnen Sie sofort mit dem Löschen, während ältere Nachrichten geladen werden."
+  },
+  "igScan": {
+    "message": "Scannen"
+  },
+  "or": {
+    "message": "oder"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "Ohne Scannen löschen"
+  },
+  "igManyMessagesTitle": {
+    "message": "Sieht aus, als hätten Sie eine Menge Nachrichten."
+  },
+  "igManyMessagesDescription": {
+    "message": "Möchten Sie jetzt mit dem Löschen beginnen, anstatt auf den vollständigen Scan zu warten?"
+  },
+  "igStartDeletingNow": {
+    "message": "Beginnen Sie jetzt mit dem Löschen"
+  },
+  "igScanning": {
+    "message": "Scannen…"
+  },
+  "igTotal": {
+    "message": "Insgesamt"
+  },
+  "igYours": {
+    "message": "Deins"
+  },
+  "igDelete": {
+    "message": "Löschen"
+  },
+  "igDeleteDescription": {
+    "message": "Etwa 3,5 Sekunden zwischen dem Löschen jeder Nachricht, um das Risiko einer Instagram-Blockierung zu verringern."
+  },
+  "igWhatToDelete": {
+    "message": "Was soll gelöscht werden?"
+  },
+  "igEverything": {
+    "message": "Alles"
+  },
+  "igOlderMonth": {
+    "message": "Älter als 1 Monat"
+  },
+  "igOlderSixMonths": {
+    "message": "Älter als 6 Monate"
+  },
+  "igOlderYear": {
+    "message": "Älter als 1 Jahr"
+  },
+  "igCustom": {
+    "message": "Benutzerdefiniert"
+  },
+  "igFrom": {
+    "message": "Von"
+  },
+  "igTo": {
+    "message": "Zu"
+  },
+  "igStealthMode": {
+    "message": "Stealth-Modus"
+  },
+  "igOldestFirst": {
+    "message": "Löscht vom ältesten zum neuesten."
+  },
+  "igStealthHelp": {
+    "message": "Löscht vom ältesten zum neuesten. Ihre alten Nachrichten werden zuerst angezeigt, sodass die andere Person nicht sieht, dass Ihre letzten Nachrichten verschwinden."
+  },
+  "igUnsendAll": {
+    "message": "Alles zurückziehen"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "Sofort mit dem Löschen beginnen?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner lädt und löscht Ihre gesendeten Nachrichten von der neuesten zur ältesten. Es wird zunächst keine vollständige Vorschau angezeigt. Dies kann nicht rückgängig gemacht werden."
+  },
+  "igScanningAndDeleting": {
+    "message": "Neueste Nachrichten werden geladen und gelöscht…"
+  },
+  "igDailyLimitReached": {
+    "message": "Tägliches Gratislimit erreicht"
+  },
+  "igUnsendComplete": {
+    "message": "✓ Unsenden abgeschlossen"
+  },
+  "igCooldown": {
+    "message": "Instagram wehrt sich, wird langsamer und versucht es noch einmal ..."
+  },
+  "igStreamingProgress": {
+    "message": "Gescanntes $1 · gelöschtes $2",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "Lädt ältere…"
+  },
+  "milestoneTitle": {
+    "message": "Tolle Arbeit!"
+  },
+  "milestoneMessage": {
+    "message": "Sie haben $1-Nachrichten gelöscht!",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "Genießen Sie DM Cleaner? Eine kurze Rezension hilft anderen, es zu finden."
+  },
+  "footerReview": {
+    "message": "Genießen Sie DM Cleaner? Hinterlassen Sie eine Bewertung"
+  },
+  "igPromoQuestion": {
+    "message": "Möchten Sie wissen, wer Ihnen nicht folgt?"
+  },
+  "igPromoName": {
+    "message": "Follower-Tracker für Instagram"
+  },
+  "fbPromoQuestion": {
+    "message": "Müssen Sie auch Ihre Freundesliste aufräumen?"
+  },
+  "fbPromoName": {
+    "message": "Massenfreunde-Entferner für Facebook"
+  },
+  "homePlatforms": {
+    "message": "Facebook und Instagram"
+  },
+  "homeEyebrow": {
+    "message": "EIN REINIGER · ZWEI EINGÄNGE"
+  },
+  "homeTitle": {
+    "message": "Wählen Sie, wo gereinigt werden soll"
+  },
+  "homeDescription": {
+    "message": "Öffnen Sie einen unterstützten Posteingang. Das Seitenpanel wechselt automatisch zum richtigen Workflow."
+  },
+  "homeFacebook": {
+    "message": "Facebook Messenger"
+  },
+  "homeFacebookDescription": {
+    "message": "Konversationen löschen, archivieren oder wiederherstellen"
+  },
+  "homeInstagram": {
+    "message": "Instagram-DMs"
+  },
+  "homeInstagramDescription": {
+    "message": "Scannen Sie die von Ihnen gesendeten Nachrichten und senden Sie sie zurück"
+  },
+  "homePrivacy": {
+    "message": "Läuft lokal in Ihrem Browser. Es werden keine Nachrichteninhalte erfasst."
+  },
+  "igSignedIn": {
+    "message": "Angemeldet"
+  },
+  "igSignedInAs": {
+    "message": "Angemeldet als Instagram-Benutzer $1.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "Instagram-Gespräch"
+  },
+  "igInstagramUser": {
+    "message": "Instagram-Benutzer"
+  },
+  "igGroupConversation": {
+    "message": "Gruppengespräch"
+  },
+  "igParticipants": {
+    "message": "$1-Teilnehmer",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "Konversation erkannt"
+  },
+  "igScanComplete": {
+    "message": "✓ Scan abgeschlossen"
+  },
+  "igScanCounts": {
+    "message": "$1 msgs · $2 Ihr",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "$1-Nachrichten",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 bereit zum Löschen",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "Nichts in diesem Bereich"
+  },
+  "igUnsendCount": {
+    "message": "Senden Sie $1-Nachrichten zurück",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ Scan gestoppt"
+  },
+  "igScanFailed": {
+    "message": "Der Scan ist fehlgeschlagen"
+  },
+  "igFindingConversation": {
+    "message": "Finden Sie Ihr Gespräch ..."
+  },
+  "igScanningConversation": {
+    "message": "Scannen von $1…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "Scannen · Seite $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "$1-Nachrichten nicht senden?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nGeschätzte Zeit: ca. $2 Minuten (ca. 3,5 Sekunden zwischen den einzelnen Nachrichten).\n\nDies kann nicht rückgängig gemacht werden.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram hat uns kurzzeitig blockiert"
+  },
+  "igTabClosed": {
+    "message": "Instagram-Tab geschlossen. Öffnen Sie die Konversation erneut und der Löschvorgang wird von selbst fortgesetzt."
+  },
+  "igDeleteStats": {
+    "message": "$1 gelöscht · $2 fehlgeschlagen",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Messenger Cleaner – Alle Facebook-Nachrichten löschen"
+  },
+  "extensionShortName": {
+    "message": "Messenger-Reiniger"
+  },
+  "extensionDescription": {
+    "message": "Löschen Sie Facebook Messenger-Konversationen in großen Mengen und entfernen Sie unerwünschte Nachrichten, um Ihren Posteingang mit einem Klick zu bereinigen."
+  },
+  "panelTitle": {
+    "message": "Messenger-Reiniger"
+  },
+  "checkingTab": {
+    "message": "Aktuelle Registerkarte wird überprüft…"
+  },
+  "refresh": {
+    "message": "Aktualisieren"
+  },
+  "openMessengerTitle": {
+    "message": "Öffnen Sie den Facebook Messenger"
+  },
+  "openMessengerDescription": {
+    "message": "Wechseln Sie zu einem Messenger-Posteingang, um mit der Bereinigung von Konversationen zu beginnen."
+  },
+  "openMessengerButton": {
+    "message": "Öffnen Sie den Messenger"
+  },
+  "ready": {
+    "message": "Bereit"
+  },
+  "chooseAction": {
+    "message": "Wählen Sie unten eine Aktion aus"
+  },
+  "stop": {
+    "message": "Stopp"
+  },
+  "inboxTools": {
+    "message": "INBOX-TOOLS"
+  },
+  "bulkActions": {
+    "message": "Massenaktionen"
+  },
+  "speed": {
+    "message": "Geschwindigkeit"
+  },
+  "speedSafe": {
+    "message": "Sicher"
+  },
+  "speedNormal": {
+    "message": "Normal"
+  },
+  "speedFast": {
+    "message": "Schnell"
+  },
+  "deleteAll": {
+    "message": "Alle Chats löschen"
+  },
+  "deleteAllDescription": {
+    "message": "Entfernen Sie dauerhaft alle sichtbaren Konversationen"
+  },
+  "archiveAll": {
+    "message": "Archivieren Sie alle Chats"
+  },
+  "archiveAllDescription": {
+    "message": "Verschieben Sie Posteingangskonversationen in das Archiv"
+  },
+  "restoreAll": {
+    "message": "Archivierte Chats wiederherstellen"
+  },
+  "restoreAllDescription": {
+    "message": "Öffnen Sie archivierte Chats, um Konversationen wiederherzustellen"
+  },
+  "keepTabVisible": {
+    "message": "Lassen Sie die Registerkarte „Messenger“ sichtbar."
+  },
+  "pauseNotice": {
+    "message": "Die Reinigung wird beim Abschalten sicher unterbrochen und bei Ihrer Rückkehr fortgesetzt."
+  },
+  "localPrivacy": {
+    "message": "Läuft lokal in Ihrem Browser"
+  },
+  "noData": {
+    "message": "Es werden keine Nachrichtendaten erfasst"
+  },
+  "confirmDeleteTitle": {
+    "message": "Jede Konversation löschen?"
+  },
+  "confirmDeleteDescription": {
+    "message": "Dies kann nicht rückgängig gemacht werden. Messenger entfernt die Konversationen und ihren Nachrichtenverlauf möglicherweise dauerhaft."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "Ich verstehe, dass diese Aktion dauerhaft ist"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "deleteNow": {
+    "message": "Jetzt löschen"
+  },
+  "connectedToMessenger": {
+    "message": "Mit Messenger verbunden"
+  },
+  "loadingMessenger": {
+    "message": "Messenger wird geladen…"
+  },
+  "notOnMessenger": {
+    "message": "Messenger ist nicht aktiv"
+  },
+  "noActiveTab": {
+    "message": "Keine aktive Registerkarte"
+  },
+  "openArchivedTooltip": {
+    "message": "Öffnen Sie archivierte Chats, um Konversationen wiederherzustellen"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "Die Archivierung ist für archivierte Chats nicht verfügbar"
+  },
+  "working": {
+    "message": "Arbeiten"
+  },
+  "paused": {
+    "message": "Angehalten"
+  },
+  "complete": {
+    "message": "Komplett"
+  },
+  "stopped": {
+    "message": "Angehalten"
+  },
+  "error": {
+    "message": "Fehler"
+  },
+  "status": {
+    "message": "Status"
+  },
+  "startFailed": {
+    "message": "Der Vorgang konnte nicht gestartet werden."
+  },
+  "starting": {
+    "message": "Beginnend mit …"
+  },
+  "freeBadge": {
+    "message": "KOSTENLOS"
+  },
+  "unlimitedBadge": {
+    "message": "UNBEGRENZT"
+  },
+  "dailyFreeUsage": {
+    "message": "Tägliche kostenlose Nutzung"
+  },
+  "getUnlimited": {
+    "message": "ERHALTEN SIE UNBEGRENZT"
+  },
+  "quotaExplanation": {
+    "message": "Für alle Facebook- und Instagram-Aufräumaktionen gilt ein gemeinsames Limit von 10 pro Tag."
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "freePlanLimit": {
+    "message": "KOSTENLOSES PLAN-LIMIT"
+  },
+  "dailyLimitTitle": {
+    "message": "Deine 10 Gratisaktionen werden genutzt"
+  },
+  "dailyLimitDescription": {
+    "message": "Der kostenlose Plan beinhaltet 10 beliebige Aufräumaktionen pro Tag. Upgrade für unbegrenzte Reinigung."
+  },
+  "upgradeTitle": {
+    "message": "Schalten Sie unbegrenzte Reinigung frei"
+  },
+  "upgradeDescription": {
+    "message": "Entfernen Sie das Tageslimit und bereinigen Sie Ihre sozialen Konten, wann immer Sie möchten."
+  },
+  "unlimitedBenefit": {
+    "message": "Unbegrenzte Aufräumaktionen"
+  },
+  "allExtensionsBenefit": {
+    "message": "Zugriff auf das CleanMySocial-Paket"
+  },
+  "lifetimeBenefit": {
+    "message": "Einmaliger Kauf"
+  },
+  "getUnlimitedAccess": {
+    "message": "Erhalten Sie unbegrenzten Zugang"
+  },
+  "alreadyPurchased": {
+    "message": "Bereits gekauft?"
+  },
+  "licensePlaceholder": {
+    "message": "Lizenzschlüssel"
+  },
+  "unlock": {
+    "message": "Entsperren"
+  },
+  "checkingLicense": {
+    "message": "Lizenz prüfen…"
+  },
+  "licenseActivated": {
+    "message": "Unbegrenzter Zugang aktiviert."
+  },
+  "licenseInvalid": {
+    "message": "Dieser Lizenzschlüssel ist nicht aktiv."
+  },
+  "batchComplete": {
+    "message": "CHARGE ABGESCHLOSSEN"
+  },
+  "reviewTitle": {
+    "message": "Gefällt Ihnen Messenger Cleaner?"
+  },
+  "reviewDescription": {
+    "message": "Eine kurze Überprüfung des Chrome Web Store hilft mehr Menschen, die Erweiterung zu entdecken."
+  },
+  "maybeLater": {
+    "message": "Vielleicht später"
+  },
+  "leaveReview": {
+    "message": "Hinterlassen Sie eine Bewertung"
+  },
+  "panelSubtitle": {
+    "message": "Bereinigen Sie Ihre Facebook-Chats in großen Mengen"
+  },
+  "connectMessenger": {
+    "message": "Öffnen Sie den Messenger"
+  },
+  "connectDescription": {
+    "message": "Öffnen Sie Ihren Messenger-Posteingang in der Registerkarte neben diesem Bereich."
+  },
+  "waiting": {
+    "message": "Warten"
+  },
+  "connected": {
+    "message": "Verbunden"
+  },
+  "loading": {
+    "message": "Laden"
+  },
+  "chooseCleanupAction": {
+    "message": "Wählen Sie eine Aktion"
+  },
+  "actionDescription": {
+    "message": "Wählen Sie aus, was Messenger Cleaner mit Ihren Gesprächen tun soll."
+  },
+  "processTitle": {
+    "message": "Gespräche verarbeiten"
+  },
+  "inboxView": {
+    "message": "Posteingang"
+  },
+  "archivedView": {
+    "message": "Archiviert"
+  },
+  "igPrivacy": {
+    "message": "Ihre Nachrichten bleiben zwischen Ihrem Browser und Instagram. Es werden keine Kontodaten hochgeladen."
+  },
+  "igUnsendThese": {
+    "message": "Diese Nachrichten nicht senden?"
+  },
+  "igUnsend": {
+    "message": "Nicht senden"
+  }
 }

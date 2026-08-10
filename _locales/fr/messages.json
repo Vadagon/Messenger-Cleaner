@@ -1,5 +1,528 @@
 {
-  "extName": { "message": "Supprimer tous les messages Facebook et Instagram" },
-  "extShortName": { "message": "DM Cleaner" },
-  "extDescription": { "message": "Supprimez les chats Facebook Messenger et DM Instagram. Retirez les messages indésirables et nettoyez les deux boîtes en 1 clic." }
+  "extName": {
+    "message": "Supprimer tous les messages Facebook et Instagram"
+  },
+  "extShortName": {
+    "message": "DM Cleaner"
+  },
+  "extDescription": {
+    "message": "Supprimez les chats Facebook Messenger et DM Instagram. Retirez les messages indésirables et nettoyez les deux boîtes en 1 clic."
+  },
+  "igPanelSubtitle": {
+    "message": "Annuler l'envoi groupé de vos DM Instagram"
+  },
+  "igSignIn": {
+    "message": "Connectez-vous"
+  },
+  "igSignInDescription": {
+    "message": "Connectez-vous via l'onglet Instagram à côté de ce panneau."
+  },
+  "igReload": {
+    "message": "Recharger Instagram"
+  },
+  "igConversation": {
+    "message": "Conversation"
+  },
+  "igNoConversation": {
+    "message": "Aucune conversation"
+  },
+  "igSelectConversation": {
+    "message": "Sélectionnez une conversation dans l'onglet Instagram."
+  },
+  "igReadyToScan": {
+    "message": "Prêt à numériser."
+  },
+  "igChooseHow": {
+    "message": "Choisissez comment nettoyer"
+  },
+  "igScanDescription": {
+    "message": "Scannez d'abord pour prévisualiser vos messages ou commencez à les supprimer immédiatement pendant le chargement des anciens messages."
+  },
+  "igScan": {
+    "message": "Numériser"
+  },
+  "or": {
+    "message": "ou"
+  },
+  "igDeleteWithoutScanning": {
+    "message": "Supprimer sans numériser"
+  },
+  "igManyMessagesTitle": {
+    "message": "On dirait que vous avez une tonne de messages."
+  },
+  "igManyMessagesDescription": {
+    "message": "Souhaitez-vous commencer la suppression maintenant au lieu d’attendre l’analyse complète ?"
+  },
+  "igStartDeletingNow": {
+    "message": "Commencez à supprimer maintenant"
+  },
+  "igScanning": {
+    "message": "Numérisation…"
+  },
+  "igTotal": {
+    "message": "Total"
+  },
+  "igYours": {
+    "message": "Le vôtre"
+  },
+  "igDelete": {
+    "message": "Supprimer"
+  },
+  "igDeleteDescription": {
+    "message": "Environ 3,5 secondes entre chaque suppression de message pour réduire le risque de blocage d'Instagram."
+  },
+  "igWhatToDelete": {
+    "message": "Que supprimer"
+  },
+  "igEverything": {
+    "message": "Tout"
+  },
+  "igOlderMonth": {
+    "message": "Plus d'un mois"
+  },
+  "igOlderSixMonths": {
+    "message": "Plus de 6 mois"
+  },
+  "igOlderYear": {
+    "message": "Plus de 1 an"
+  },
+  "igCustom": {
+    "message": "Personnalisé"
+  },
+  "igFrom": {
+    "message": "De"
+  },
+  "igTo": {
+    "message": "À"
+  },
+  "igStealthMode": {
+    "message": "Mode furtif"
+  },
+  "igOldestFirst": {
+    "message": "Supprime du plus ancien au plus récent."
+  },
+  "igStealthHelp": {
+    "message": "Supprime du plus ancien au plus récent. Vos anciens messages sont envoyés en premier, afin que l'autre personne ne voie pas vos messages récents disparaître."
+  },
+  "igUnsendAll": {
+    "message": "Tout annuler"
+  },
+  "igDeleteWithoutScanningConfirm": {
+    "message": "Commencer à supprimer immédiatement ?"
+  },
+  "igDeleteWithoutScanningWarning": {
+    "message": "DM Cleaner chargera et supprimera vos messages envoyés du plus récent au plus ancien. Vous ne verrez pas d’abord un aperçu complet. Cela ne peut pas être annulé."
+  },
+  "igScanningAndDeleting": {
+    "message": "Chargement et suppression des messages les plus récents…"
+  },
+  "igDailyLimitReached": {
+    "message": "Limite quotidienne gratuite atteinte"
+  },
+  "igUnsendComplete": {
+    "message": "✓ Annuler l'envoi terminé"
+  },
+  "igCooldown": {
+    "message": "Instagram repousse, ralentit et réessaye…"
+  },
+  "igStreamingProgress": {
+    "message": "$1 scanné · $2 supprimé",
+    "description": "$1 = sent messages scanned, $2 = messages deleted"
+  },
+  "igLoadingOlder": {
+    "message": "chargement des anciens…"
+  },
+  "milestoneTitle": {
+    "message": "Super travail !"
+  },
+  "milestoneMessage": {
+    "message": "Vous avez supprimé les messages $1 !",
+    "description": "$1 = milestone count"
+  },
+  "milestoneReviewAsk": {
+    "message": "Vous appréciez DM Cleaner ? Un examen rapide aide les autres à le trouver."
+  },
+  "footerReview": {
+    "message": "Vous appréciez DM Cleaner ? Laisser un avis"
+  },
+  "igPromoQuestion": {
+    "message": "Vous voulez savoir qui ne vous suit pas ?"
+  },
+  "igPromoName": {
+    "message": "Suivi des abonnés pour Instagram"
+  },
+  "fbPromoQuestion": {
+    "message": "Besoin également de nettoyer votre liste d'amis ?"
+  },
+  "fbPromoName": {
+    "message": "Suppresseur d'amis de masse pour Facebook"
+  },
+  "homePlatforms": {
+    "message": "Facebook et Instagram"
+  },
+  "homeEyebrow": {
+    "message": "UN NETTOYEUR · DEUX BOÎTES DE RÉCEPTION"
+  },
+  "homeTitle": {
+    "message": "Choisissez où nettoyer"
+  },
+  "homeDescription": {
+    "message": "Ouvrez une boîte de réception prise en charge. Le panneau latéral passe automatiquement au bon flux de travail."
+  },
+  "homeFacebook": {
+    "message": "Facebook Messenger"
+  },
+  "homeFacebookDescription": {
+    "message": "Supprimer, archiver ou restaurer des conversations"
+  },
+  "homeInstagram": {
+    "message": "DM Instagram"
+  },
+  "homeInstagramDescription": {
+    "message": "Analyser et annuler l'envoi des messages que vous avez envoyés"
+  },
+  "homePrivacy": {
+    "message": "S'exécute localement dans votre navigateur. Aucun contenu de message n'est collecté."
+  },
+  "igSignedIn": {
+    "message": "Connecté"
+  },
+  "igSignedInAs": {
+    "message": "Connecté en tant qu'utilisateur Instagram $1.",
+    "description": "$1 = Instagram user ID"
+  },
+  "igInstagramConversation": {
+    "message": "Conversation sur Instagram"
+  },
+  "igInstagramUser": {
+    "message": "Utilisateur d'Instagram"
+  },
+  "igGroupConversation": {
+    "message": "Conversation de groupe"
+  },
+  "igParticipants": {
+    "message": "Participant à $1",
+    "description": "$1 = participant count"
+  },
+  "igConversationDetected": {
+    "message": "Conversation détectée"
+  },
+  "igScanComplete": {
+    "message": "✓ Analyse terminée"
+  },
+  "igScanCounts": {
+    "message": "Messages $1 · $2 vôtre",
+    "description": "$1 = all messages, $2 = messages sent by user"
+  },
+  "igMessageCount": {
+    "message": "Messages $1",
+    "description": "$1 = message count"
+  },
+  "igReadyCount": {
+    "message": "$1 prêt à supprimer",
+    "description": "$1 = message count"
+  },
+  "igNothingInRange": {
+    "message": "Rien dans cette gamme"
+  },
+  "igUnsendCount": {
+    "message": "Annuler l'envoi des messages $1",
+    "description": "$1 = message count"
+  },
+  "igScanStopped": {
+    "message": "⏹ Analyse arrêtée"
+  },
+  "igScanFailed": {
+    "message": "Échec de l'analyse"
+  },
+  "igFindingConversation": {
+    "message": "Trouver votre conversation…"
+  },
+  "igScanningConversation": {
+    "message": "Numérisation de $1…",
+    "description": "$1 = conversation label"
+  },
+  "igScanningPage": {
+    "message": "Numérisation · page $1",
+    "description": "$1 = page number"
+  },
+  "igConfirmUnsendTitle": {
+    "message": "Annuler l'envoi des messages $1 ?",
+    "description": "$1 = message count"
+  },
+  "igConfirmUnsendText": {
+    "message": "$1\n\nTemps estimé : environ $2 minutes (environ 3,5 secondes entre chaque message).\n\nCela ne peut pas être annulé.",
+    "description": "$1 = conversation label, $2 = estimated minutes"
+  },
+  "igRateLimited": {
+    "message": "⚠ Instagram nous a brièvement bloqué"
+  },
+  "igTabClosed": {
+    "message": "Onglet Instagram fermé. Rouvrez la conversation et la suppression reprend d'elle-même."
+  },
+  "igDeleteStats": {
+    "message": "$1 supprimé · $2 a échoué",
+    "description": "$1 = deleted count, $2 = failed count"
+  },
+  "extensionName": {
+    "message": "Messenger Cleaner – Supprimer tous les messages Facebook"
+  },
+  "extensionShortName": {
+    "message": "Nettoyeur de messager"
+  },
+  "extensionDescription": {
+    "message": "Supprimez en masse les conversations Facebook Messenger et supprimez les messages indésirables pour nettoyer votre boîte de réception en 1 clic."
+  },
+  "panelTitle": {
+    "message": "Nettoyeur de messager"
+  },
+  "checkingTab": {
+    "message": "Vérification de l'onglet actuel…"
+  },
+  "refresh": {
+    "message": "Actualiser"
+  },
+  "openMessengerTitle": {
+    "message": "Ouvrez Facebook Messenger"
+  },
+  "openMessengerDescription": {
+    "message": "Passez à une boîte de réception Messenger pour commencer à nettoyer les conversations."
+  },
+  "openMessengerButton": {
+    "message": "Ouvrir Messenger"
+  },
+  "ready": {
+    "message": "Prêt"
+  },
+  "chooseAction": {
+    "message": "Choisissez une action ci-dessous"
+  },
+  "stop": {
+    "message": "Arrêter"
+  },
+  "inboxTools": {
+    "message": "OUTILS DE LA BOÎTE DE RÉCEPTION"
+  },
+  "bulkActions": {
+    "message": "Actions groupées"
+  },
+  "speed": {
+    "message": "Vitesse"
+  },
+  "speedSafe": {
+    "message": "Coffre-fort"
+  },
+  "speedNormal": {
+    "message": "Normale"
+  },
+  "speedFast": {
+    "message": "Rapide"
+  },
+  "deleteAll": {
+    "message": "Supprimer toutes les discussions"
+  },
+  "deleteAllDescription": {
+    "message": "Supprimer définitivement toutes les conversations visibles"
+  },
+  "archiveAll": {
+    "message": "Archiver toutes les discussions"
+  },
+  "archiveAllDescription": {
+    "message": "Déplacer les conversations de la boîte de réception dans les archives"
+  },
+  "restoreAll": {
+    "message": "Restaurer les discussions archivées"
+  },
+  "restoreAllDescription": {
+    "message": "Ouvrez les discussions archivées pour restaurer les conversations"
+  },
+  "keepTabVisible": {
+    "message": "Gardez l'onglet Messenger visible."
+  },
+  "pauseNotice": {
+    "message": "Le nettoyage s'arrête en toute sécurité lorsque vous vous éloignez et reprend à votre retour."
+  },
+  "localPrivacy": {
+    "message": "S'exécute localement dans votre navigateur"
+  },
+  "noData": {
+    "message": "Aucune donnée de message collectée"
+  },
+  "confirmDeleteTitle": {
+    "message": "Supprimer toutes les conversations ?"
+  },
+  "confirmDeleteDescription": {
+    "message": "Cela ne peut pas être annulé. Messenger peut supprimer définitivement les conversations et leur historique de messages."
+  },
+  "confirmDeleteCheckbox": {
+    "message": "Je comprends que cette action est permanente"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "deleteNow": {
+    "message": "Supprimer maintenant"
+  },
+  "connectedToMessenger": {
+    "message": "Connecté à Messenger"
+  },
+  "loadingMessenger": {
+    "message": "Chargement de Messenger…"
+  },
+  "notOnMessenger": {
+    "message": "Messenger n'est pas actif"
+  },
+  "noActiveTab": {
+    "message": "Aucun onglet actif"
+  },
+  "openArchivedTooltip": {
+    "message": "Ouvrez les discussions archivées pour restaurer les conversations"
+  },
+  "archiveUnavailableTooltip": {
+    "message": "L'archivage n'est pas disponible sur les discussions archivées"
+  },
+  "working": {
+    "message": "Travailler"
+  },
+  "paused": {
+    "message": "En pause"
+  },
+  "complete": {
+    "message": "Terminé"
+  },
+  "stopped": {
+    "message": "Arrêté"
+  },
+  "error": {
+    "message": "Erreur"
+  },
+  "status": {
+    "message": "Statut"
+  },
+  "startFailed": {
+    "message": "Impossible de démarrer l'opération."
+  },
+  "starting": {
+    "message": "Commencer…"
+  },
+  "freeBadge": {
+    "message": "GRATUIT"
+  },
+  "unlimitedBadge": {
+    "message": "ILLIMITÉ"
+  },
+  "dailyFreeUsage": {
+    "message": "Utilisation gratuite quotidienne"
+  },
+  "getUnlimited": {
+    "message": "OBTENEZ UN ILLIMITÉ"
+  },
+  "quotaExplanation": {
+    "message": "Toutes les actions de nettoyage sur Facebook et Instagram partagent une limite de 10 par jour."
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "freePlanLimit": {
+    "message": "LIMITE DU FORFAIT GRATUIT"
+  },
+  "dailyLimitTitle": {
+    "message": "Vos 10 actions gratuites sont utilisées"
+  },
+  "dailyLimitDescription": {
+    "message": "Le plan gratuit comprend 10 actions de nettoyage chaque jour. Mise à niveau pour un nettoyage illimité."
+  },
+  "upgradeTitle": {
+    "message": "Débloquez un nettoyage illimité"
+  },
+  "upgradeDescription": {
+    "message": "Supprimez la limite quotidienne et nettoyez vos comptes sociaux quand vous le souhaitez."
+  },
+  "unlimitedBenefit": {
+    "message": "Actions de nettoyage illimitées"
+  },
+  "allExtensionsBenefit": {
+    "message": "Accès au forfait CleanMySocial"
+  },
+  "lifetimeBenefit": {
+    "message": "Achat unique"
+  },
+  "getUnlimitedAccess": {
+    "message": "Obtenez un accès illimité"
+  },
+  "alreadyPurchased": {
+    "message": "Déjà acheté ?"
+  },
+  "licensePlaceholder": {
+    "message": "Clé de licence"
+  },
+  "unlock": {
+    "message": "Déverrouiller"
+  },
+  "checkingLicense": {
+    "message": "Vérification de la licence…"
+  },
+  "licenseActivated": {
+    "message": "Accès illimité activé."
+  },
+  "licenseInvalid": {
+    "message": "Cette clé de licence n'est pas active."
+  },
+  "batchComplete": {
+    "message": "LOT COMPLET"
+  },
+  "reviewTitle": {
+    "message": "Vous appréciez Messenger Cleaner ?"
+  },
+  "reviewDescription": {
+    "message": "Un examen rapide du Chrome Web Store aide davantage de personnes à découvrir l'extension."
+  },
+  "maybeLater": {
+    "message": "Peut-être plus tard"
+  },
+  "leaveReview": {
+    "message": "Laisser un avis"
+  },
+  "panelSubtitle": {
+    "message": "Nettoyez en masse vos discussions Facebook"
+  },
+  "connectMessenger": {
+    "message": "Ouvrir Messenger"
+  },
+  "connectDescription": {
+    "message": "Ouvrez votre boîte de réception Messenger dans l'onglet à côté de ce panneau."
+  },
+  "waiting": {
+    "message": "En attente"
+  },
+  "connected": {
+    "message": "Connecté"
+  },
+  "loading": {
+    "message": "Chargement"
+  },
+  "chooseCleanupAction": {
+    "message": "Choisissez une action"
+  },
+  "actionDescription": {
+    "message": "Choisissez ce que Messenger Cleaner doit faire avec vos conversations."
+  },
+  "processTitle": {
+    "message": "Traiter les conversations"
+  },
+  "inboxView": {
+    "message": "Boîte de réception"
+  },
+  "archivedView": {
+    "message": "Archivé"
+  },
+  "igPrivacy": {
+    "message": "Vos messages restent entre votre navigateur et Instagram. Aucune donnée de compte n'est téléchargée."
+  },
+  "igUnsendThese": {
+    "message": "Annuler l'envoi de ces messages ?"
+  },
+  "igUnsend": {
+    "message": "Annuler l'envoi"
+  }
 }

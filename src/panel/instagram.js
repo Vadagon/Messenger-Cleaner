@@ -1,85 +1,133 @@
-const $ = id => document.getElementById(id);
-const send = type => chrome.runtime.sendMessage(typeof type === 'string' ? { type } : type);
-let state = { status: null, scan: null, filtered: [], running: null };
-const REVIEW_OPENED_KEY = 'dm-cleaner-review-opened';
-const REVIEW_DISMISSED_JOB_KEY = 'dm-cleaner-review-dismissed-job';
-let reviewCheckInFlight = false;
-let pendingReviewJobId = null;
+const byId = elementKey => document.getElementById(elementKey);
+const dispatchPanelRequest = type => chrome.runtime.sendMessage(typeof type === 'string' ? { type } : type);
+let workflowState = { status: null, scan: null, filtered: [], running: null };
+const REVIEW_STATE_KEY = 'cms.feedback.reviewClicked';
+const LEGACY_REVIEW_STATE_KEY = 'dm-cleaner-review-opened';
+const MILESTONES = [10, 50, 100, 500, 1000];
+const celebratedMilestones = new Set();
+const celebrationQueue = [];
+let celebrationOpen = false;
+let pendingDeleteMode = 'scanned';
+let heavyThreadOfferShown = false;
 let accessState = { unlimited: false, used: 0, limit: 10, remaining: 10 };
 let licensePoll = null;
 let refreshSequence = 0;
 
-$('extensionVersion').textContent = `v${chrome.runtime.getManifest().version}`;
+byId('extensionVersion').textContent = `v${chrome.runtime.getManifest().version}`;
 
-async function refreshAccess(force = false, licenseKey) {
-  const response = await send({ type: force ? 'CHECK_LICENSE' : 'GET_ACCESS_STATE', licenseKey }).catch(() => null);
+function i18nInstagramText(key, substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || key;
+}
+
+function installLocaleText() {
+  document.documentElement.lang = chrome.i18n.getUILanguage().split('-')[0];
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const message = i18nInstagramText(element.dataset.i18n);
+    if (message) element.textContent = message;
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(element => {
+    const message = i18nInstagramText(element.dataset.i18nTitle);
+    if (message) element.title = message;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+    const message = i18nInstagramText(element.dataset.i18nPlaceholder);
+    if (message) element.placeholder = message;
+  });
+}
+
+async function synchronizeEntitlement(force = false, licenseKey) {
+  const response = await dispatchPanelRequest({ type: force ? 'cms.entitlement.license.verify' : 'cms.entitlement.state.read', licenseKey }).catch(() => null);
   if (response?.ok && response.access) accessState = response.access;
-  renderAccess();
+  paintEntitlementMeter();
   return accessState;
 }
 
-function renderAccess() {
+function paintEntitlementMeter() {
   const limit = accessState.limit || 10;
   const used = Math.max(0, Math.min(limit, accessState.used || 0));
-  $('accessBadge').textContent = accessState.unlimited ? 'UNLIMITED' : 'GET UNLIMITED';
-  $('accessBadge').classList.toggle('unlimited', accessState.unlimited);
-  $('accessBadge').disabled = accessState.unlimited;
-  $('quotaCount').textContent = `${used}/${limit}`;
-  $('quotaBar').style.width = `${Math.round(used / limit * 100)}%`;
-  $('quotaProgress').hidden = accessState.unlimited || state.running !== 'delete';
+  byId('accessBadge').textContent = accessState.unlimited ? i18nInstagramText('unlimitedBadge') : i18nInstagramText('getUnlimited');
+  byId('accessBadge').classList.toggle('unlimited', accessState.unlimited);
+  byId('accessBadge').disabled = accessState.unlimited;
+  byId('quotaCount').textContent = `${used}/${limit}`;
+  byId('quotaBar').style.width = `${Math.round(used / limit * 100)}%`;
+  byId('quotaProgress').hidden = accessState.unlimited || workflowState.running !== 'ig-purge-pass';
 }
 
-function openUpgrade(limitReached = false) {
+function presentUpgradeOffer(limitReached = false) {
   if (accessState.unlimited) return;
-  $('upgradeTitle').textContent = limitReached ? 'Your 10 free actions are used' : 'Get unlimited cleanup';
-  $('upgradeText').textContent = limitReached
-    ? 'You have used today’s 10 free Facebook or Instagram cleanup actions. Upgrade to continue.'
-    : 'The free plan includes 10 successful Facebook or Instagram cleanup actions per day.';
-  $('licenseMessage').textContent = '';
-  $('upgradeDialog').hidden = false;
+  byId('upgradeTitle').textContent = limitReached ? i18nInstagramText('dailyLimitTitle') : i18nInstagramText('upgradeTitle');
+  byId('upgradeText').textContent = limitReached
+    ? i18nInstagramText('dailyLimitDescription')
+    : i18nInstagramText('upgradeDescription');
+  byId('licenseMessage').textContent = '';
+  byId('upgradeDialog').hidden = false;
 }
 
-function startLicensePolling() {
+function monitorInstagramLicense() {
   if (licensePoll) return;
   licensePoll = setInterval(async () => {
-    const access = await refreshAccess(true);
+    const access = await synchronizeEntitlement(true);
     if (access.unlimited) {
       clearInterval(licensePoll);
       licensePoll = null;
-      $('upgradeDialog').hidden = true;
+      byId('upgradeDialog').hidden = true;
     }
   }, 4000);
 }
 
-async function maybeAskForReview(result) {
-  if (reviewCheckInFlight || !result?.done || (result.deleted || 0) < 1) return;
-  const jobId = result.jobId || (result.deletedItemIds || []).join(',');
+function enqueueMilestone(jobId, deleted) {
   if (!jobId) return;
-  reviewCheckInFlight = true;
-  try {
-    const stored = await chrome.storage.local.get([REVIEW_OPENED_KEY, REVIEW_DISMISSED_JOB_KEY]);
-    if (stored[REVIEW_OPENED_KEY] || stored[REVIEW_DISMISSED_JOB_KEY] === jobId) return;
-    pendingReviewJobId = jobId;
-    $('reviewDialog').hidden = false;
-  } finally {
-    reviewCheckInFlight = false;
+  for (const milestone of MILESTONES) {
+    const key = `${jobId}:${milestone}`;
+    if (deleted >= milestone && !celebratedMilestones.has(key)) {
+      celebratedMilestones.add(key);
+      celebrationQueue.push(milestone);
+    }
   }
+  presentMilestoneQueue();
+}
+
+function presentMilestoneQueue() {
+  if (celebrationOpen || !celebrationQueue.length) return;
+  const milestone = celebrationQueue.shift();
+  celebrationOpen = true;
+  byId('milestoneHeading').textContent = i18nInstagramText('milestoneTitle');
+  byId('milestoneCopy').textContent = i18nInstagramText('milestoneMessage', [String(milestone)]);
+  byId('milestoneDialog').hidden = false;
+}
+
+async function rememberReviewClick() {
+  await chrome.storage.local.set({ [REVIEW_STATE_KEY]: true });
+  await chrome.storage.local.remove(LEGACY_REVIEW_STATE_KEY);
+  byId('igReviewEntry').hidden = true;
+  byId('igCompanionOffer').hidden = false;
+}
+
+async function paintCompanionOffer() {
+  const stored = await chrome.storage.local.get([REVIEW_STATE_KEY, LEGACY_REVIEW_STATE_KEY]);
+  const opened = Boolean(stored[REVIEW_STATE_KEY] || stored[LEGACY_REVIEW_STATE_KEY]);
+  if (!stored[REVIEW_STATE_KEY] && opened) {
+    await chrome.storage.local.set({ [REVIEW_STATE_KEY]: true });
+    await chrome.storage.local.remove(LEGACY_REVIEW_STATE_KEY);
+  }
+  byId('igReviewEntry').hidden = opened;
+  byId('igCompanionOffer').hidden = !opened;
 }
 
 function setStep(cardId, mode) {
-  const card = $(cardId);
+  const card = byId(cardId);
   card.classList.remove('step-disabled', 'step-active', 'step-done');
   card.classList.add(`step-${mode}`);
 }
 
-function initials(label) {
+function deriveAvatarInitials(label) {
   return label.replace('@', '').split(/[\s_.-]+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || 'IG';
 }
 
-function setAvatar(url, fallbackLabel) {
-  const image = $('avatarImage');
-  const fallback = $('avatarFallback');
-  fallback.textContent = initials(fallbackLabel || 'IG');
+function paintAvatar(url, fallbackLabel) {
+  const image = byId('avatarImage');
+  const fallback = byId('avatarFallback');
+  fallback.textContent = deriveAvatarInitials(fallbackLabel || 'IG');
   fallback.hidden = false;
   image.hidden = true;
   image.onload = null;
@@ -99,134 +147,138 @@ function setAvatar(url, fallbackLabel) {
   image.src = url;
 }
 
-function setConnection(status) {
+function paintInstagramConnection(status) {
   const visibleConversation = status.conversation;
-  // Preserve the previously rendered route long enough for setConversation()
+  // Preserve the previously rendered dispatchInstagramCommand long enough for paintThreadSelection()
   // to determine whether Chrome moved to a different tab/URL.
-  state.status = { ...status, conversation: state.status?.conversation || null };
-  state.running = status.job?.status === 'running' ? status.job.type : null;
+  workflowState.status = { ...status, conversation: workflowState.status?.conversation || null };
+  workflowState.running = status.job?.status === 'running' ? status.job.type : null;
   if (status.loggedIn) {
     setStep('signInCard', 'done');
-    $('signInBadge').className = 'step-badge ok';
-    $('signInBadge').textContent = 'Signed in';
-    $('signInText').textContent = `Signed in as Instagram user ${status.userId}.`;
+    byId('signInBadge').className = 'step-badge ok';
+    byId('signInBadge').textContent = i18nInstagramText('igSignedIn');
+    byId('signInText').textContent = i18nInstagramText('igSignedInAs', [String(status.userId)]);
   } else {
     setStep('signInCard', 'active');
-    $('signInBadge').className = 'step-badge waiting';
-    $('signInBadge').textContent = 'Waiting';
-    $('signInText').textContent = 'Sign in through the Instagram window next to this one.';
+    byId('signInBadge').className = 'step-badge waiting';
+    byId('signInBadge').textContent = i18nInstagramText('waiting');
+    byId('signInText').textContent = i18nInstagramText('igSignInDescription');
   }
-  $('reloadButton').hidden = !status.loggedIn || status.headersReady;
+  byId('reloadButton').hidden = !status.loggedIn || status.headersReady;
   // The visible Instagram tab is the source of truth. A saved/running job must
   // never make a conversation appear selected after the user navigates away.
-  setConversation(visibleConversation);
+  paintThreadSelection(visibleConversation);
 }
 
-function clearConversationWorkflow() {
-  state.scan = null;
-  state.filtered = [];
-  $('scanResult').hidden = true;
-  $('scanProgress').hidden = true;
-  $('scanActions').hidden = true;
-  $('scanStop').disabled = true;
-  $('scanBadge').hidden = true;
-  $('filters').hidden = true;
-  $('filters').disabled = true;
-  $('customRange').hidden = true;
-  $('deleteProgress').hidden = true;
-  $('deleteActions').hidden = true;
-  $('deleteStop').disabled = true;
-  $('deleteBadge').hidden = true;
-  $('deleteButton').textContent = 'Unsend all';
-  $('deleteButton').disabled = true;
-  $('oldestFirst').disabled = true;
+function resetThreadWorkflow() {
+  workflowState.scan = null;
+  workflowState.filtered = [];
+  byId('scanResult').hidden = true;
+  byId('inventoryMeter').hidden = true;
+  byId('scanActions').hidden = true;
+  byId('inventoryAbort').disabled = true;
+  byId('scanBadge').hidden = true;
+  byId('heavyThreadOffer').hidden = true;
+  heavyThreadOfferShown = false;
+  byId('filters').hidden = true;
+  byId('filters').disabled = true;
+  byId('customRange').hidden = true;
+  byId('purgeMeter').hidden = true;
+  byId('deleteActions').hidden = true;
+  byId('purgeAbort').disabled = true;
+  byId('deleteBadge').hidden = true;
+  byId('deleteButton').textContent = i18nInstagramText('igUnsendAll');
+  byId('deleteButton').disabled = true;
+  byId('oldestFirst').disabled = true;
   setStep('scanCard', 'disabled');
   setStep('deleteCard', 'disabled');
 }
 
-function setConversation(conversation) {
-  const previousRawId = state.status?.conversation?.rawId || null;
+function paintThreadSelection(conversation) {
+  const previousRawId = workflowState.status?.conversation?.rawId || null;
   const nextRawId = conversation?.rawId || null;
   const conversationChanged = previousRawId !== nextRawId;
-  if (!conversation || (conversationChanged && state.scan?.rawId !== nextRawId)) {
-    if (state.running === 'scan') send('scanStop').catch(() => {});
-    if (state.running === 'delete') send('deleteStop').catch(() => {});
-    state.running = null;
-    clearConversationWorkflow();
+  if (!conversation || (conversationChanged && workflowState.scan?.rawId !== nextRawId)) {
+    if (workflowState.running === 'ig-inventory-pass') dispatchPanelRequest('cms.instagram.inventory.stop').catch(() => {});
+    if (workflowState.running === 'ig-purge-pass') dispatchPanelRequest('cms.instagram.purge.stop').catch(() => {});
+    workflowState.running = null;
+    resetThreadWorkflow();
   }
-  if (state.status) state.status.conversation = conversation;
-  $('conversationEmpty').hidden = Boolean(conversation);
-  $('conversationInfo').hidden = !conversation;
+  if (workflowState.status) workflowState.status.conversation = conversation;
+  byId('conversationEmpty').hidden = Boolean(conversation);
+  byId('conversationInfo').hidden = !conversation;
+  byId('conversationText').classList.toggle('selection-callout', !conversation && Boolean(workflowState.status?.loggedIn));
   if (conversation) {
-    $('conversationHandle').textContent = 'Instagram conversation';
-    $('conversationName').textContent = 'Ready to scan.';
-    setAvatar(null, 'DM');
-    $('conversationBadge').className = 'step-badge ok';
-    $('conversationBadge').textContent = 'Conversation detected';
-    $('conversationText').textContent = 'Ready to scan.';
+    byId('conversationHandle').textContent = i18nInstagramText('igInstagramConversation');
+    byId('conversationName').textContent = i18nInstagramText('igReadyToScan');
+    paintAvatar(null, 'DM');
+    byId('conversationBadge').className = 'step-badge ok';
+    byId('conversationBadge').textContent = i18nInstagramText('igConversationDetected');
+    byId('conversationText').textContent = i18nInstagramText('igReadyToScan');
     setStep('conversationCard', 'done');
-    if (!state.scan && state.running !== 'delete') {
-      $('oldestFirst').disabled = true;
+    if (!workflowState.scan && workflowState.running !== 'ig-purge-pass') {
+      byId('oldestFirst').disabled = true;
       setStep('scanCard', 'active');
     }
   } else {
-    $('conversationBadge').className = 'step-badge waiting';
-    $('conversationBadge').textContent = 'No conversation';
-    $('conversationText').textContent = 'Open a DM in the Instagram window (click a thread).';
-    setStep('conversationCard', state.status?.loggedIn ? 'active' : 'disabled');
+    byId('conversationBadge').className = 'step-badge waiting';
+    byId('conversationBadge').textContent = i18nInstagramText('igNoConversation');
+    byId('conversationText').textContent = i18nInstagramText('igSelectConversation');
+    setStep('conversationCard', workflowState.status?.loggedIn ? 'active' : 'disabled');
     setStep('scanCard', 'disabled');
     setStep('deleteCard', 'disabled');
   }
-  const status = state.status;
-  $('scanButton').disabled = !(status?.loggedIn && status?.headersReady && conversation);
+  const status = workflowState.status;
+  byId('inventoryLaunch').disabled = !(status?.loggedIn && status?.headersReady && conversation);
+  byId('livePurgeLaunch').disabled = byId('inventoryLaunch').disabled;
 }
 
-async function refresh() {
+async function synchronizeInstagramPanel() {
   const sequence = ++refreshSequence;
-  const active = await send('GET_ACTIVE_TAB').catch(() => null);
+  const active = await dispatchPanelRequest('cms.context.active.read').catch(() => null);
   if (sequence !== refreshSequence) return;
   if (active?.tab?.platform !== 'instagram') {
     location.replace(active?.tab?.platform === 'facebook' ? 'facebook.html' : 'home.html');
     return;
   }
-  const status = await send('status');
+  const status = await dispatchPanelRequest('cms.instagram.session.read');
   if (sequence !== refreshSequence) return;
-  if (status.error) return showError(status.error);
-  setConnection(status);
+  if (status.error) return paintPanelError(status.error);
+  paintInstagramConnection(status);
   const jobMatchesVisibleConversation = status.conversation?.rawId && status.conversation.rawId === status.job?.rawId;
-  if (jobMatchesVisibleConversation && status.job?.type === 'scan') restoreScan(status.job);
-  else if (jobMatchesVisibleConversation && status.job?.type === 'delete') restoreDelete(status.job);
+  if (jobMatchesVisibleConversation && status.job?.type === 'ig-inventory-pass') restoreInventoryJob(status.job);
+  else if (jobMatchesVisibleConversation && status.job?.type === 'ig-purge-pass') restorePurgeJob(status.job);
 }
 
-function showError(message) {
+function paintPanelError(message) {
   setStep('signInCard', 'active');
-  $('signInBadge').className = 'step-badge waiting';
-  $('signInBadge').textContent = 'Error';
-  $('signInText').textContent = message;
+  byId('signInBadge').className = 'step-badge waiting';
+  byId('signInBadge').textContent = i18nInstagramText('error');
+  byId('signInText').textContent = message;
 }
 
-function renderConversation(data) {
-  $('conversationEmpty').hidden = true;
-  $('conversationInfo').hidden = false;
+function paintThreadIdentity(data) {
+  byId('conversationEmpty').hidden = true;
+  byId('conversationInfo').hidden = false;
   const users = Array.isArray(data.users) ? data.users : [];
   const user = users[0] || null;
   if (!data.group && user) {
     const handle = user.username ? `@${user.username}` : data.label;
-    $('conversationHandle').textContent = handle || 'Instagram conversation';
-    $('conversationName').textContent = user.fullName || 'Instagram user';
-    setAvatar(user.avatar, user.fullName || user.username || data.label);
+    byId('conversationHandle').textContent = handle || i18nInstagramText('igInstagramConversation');
+    byId('conversationName').textContent = user.fullName || i18nInstagramText('igInstagramUser');
+    paintAvatar(user.avatar, user.fullName || user.username || data.label);
   } else {
-    $('conversationHandle').textContent = data.label || 'Group conversation';
-    $('conversationName').textContent = users.length ? `${users.length} participants` : 'Group conversation';
-    setAvatar(user?.avatar, data.label || 'Group');
+    byId('conversationHandle').textContent = data.label || i18nInstagramText('igGroupConversation');
+    byId('conversationName').textContent = users.length ? i18nInstagramText('igParticipants', [String(users.length)]) : i18nInstagramText('igGroupConversation');
+    paintAvatar(user?.avatar, data.label || 'Group');
   }
-  $('conversationBadge').className = 'step-badge ok';
-  $('conversationBadge').textContent = 'Conversation detected';
-  $('conversationText').textContent = 'Ready to scan.';
+  byId('conversationBadge').className = 'step-badge ok';
+  byId('conversationBadge').textContent = i18nInstagramText('igConversationDetected');
+  byId('conversationText').textContent = i18nInstagramText('igReadyToScan');
   setStep('conversationCard', 'done');
 }
 
-function counts(messages) {
+function bucketMessagesByAge(messages) {
   const now = Date.now();
   const age = days => messages.filter(message => {
     const ms = message.timestamp > 1e14 ? message.timestamp / 1000 : message.timestamp;
@@ -235,280 +287,351 @@ function counts(messages) {
   return { all: messages.length, 30: age(30), 180: age(180), 365: age(365) };
 }
 
-function messageTime(message) {
+function normalizeMessageTime(message) {
   return message.timestamp > 1e14 ? message.timestamp / 1000 : message.timestamp;
 }
 
-function dateValue(ms) {
+function formatDateInput(ms) {
   if (!ms) return '';
   const date = new Date(ms);
   const offset = date.getTimezoneOffset() * 60000;
   return new Date(ms - offset).toISOString().slice(0, 10);
 }
 
-function applyScan(result) {
+function applyInventoryResult(result) {
   if (!result?.messages) return;
-  state.scan = { threadId: result.threadId, rawId: result.rawId || state.status?.conversation?.rawId || null,
+  workflowState.scan = { threadId: result.threadId, rawId: result.rawId || workflowState.status?.conversation?.rawId || null,
     label: result.label, group: Boolean(result.group), users: result.users || [], messages: result.messages };
-  renderConversation(result);
-  $('scanProgress').hidden = false;
-  $('scanStop').disabled = true;
-  $('scanActions').hidden = true;
-  $('scanLabel').textContent = '✓ Scan complete';
-  $('scanPercent').textContent = `${result.total || 0} msgs · ${result.messages.length} yours`;
-  $('scanBar').style.width = '100%';
-  state.running = null;
-  $('scanResult').style.display = 'grid';
-  $('scanResult').hidden = false;
-  $('mineCount').textContent = result.messages.length;
-  $('totalCount').textContent = result.total || 0;
-  const values = counts(result.messages);
-  $('allCount').textContent = values.all; $('old30Count').textContent = values[30];
-  $('old180Count').textContent = values[180]; $('old365Count').textContent = values[365];
-  const times = result.messages.map(messageTime).filter(Boolean);
+  paintThreadIdentity(result);
+  byId('inventoryMeter').hidden = false;
+  byId('inventoryAbort').disabled = true;
+  byId('scanActions').hidden = true;
+  byId('scanLabel').textContent = i18nInstagramText('igScanComplete');
+  byId('scanPercent').textContent = i18nInstagramText('igScanCounts', [String(result.total || 0), String(result.messages.length)]);
+  byId('scanBar').style.width = '100%';
+  workflowState.running = null;
+  byId('scanResult').style.display = 'grid';
+  byId('scanResult').hidden = false;
+  byId('mineCount').textContent = result.messages.length;
+  byId('totalCount').textContent = result.total || 0;
+  const values = bucketMessagesByAge(result.messages);
+  byId('allCount').textContent = values.all; byId('old30Count').textContent = values[30];
+  byId('old180Count').textContent = values[180]; byId('old365Count').textContent = values[365];
+  const times = result.messages.map(normalizeMessageTime).filter(Boolean);
   if (times.length) {
-    const min = dateValue(Math.min(...times));
-    const max = dateValue(Math.max(...times));
-    $('dateFrom').min = min; $('dateFrom').max = max;
-    $('dateTo').min = min; $('dateTo').max = max;
-    if (!$('dateFrom').value) $('dateFrom').value = min;
-    if (!$('dateTo').value) $('dateTo').value = max;
+    const min = formatDateInput(Math.min(...times));
+    const max = formatDateInput(Math.max(...times));
+    byId('dateFrom').min = min; byId('dateFrom').max = max;
+    byId('dateTo').min = min; byId('dateTo').max = max;
+    if (!byId('dateFrom').value) byId('dateFrom').value = min;
+    if (!byId('dateTo').value) byId('dateTo').value = max;
   }
-  $('filters').disabled = result.messages.length === 0;
-  $('filters').hidden = result.messages.length === 0;
-  $('scanBadge').hidden = false;
-  $('scanBadge').className = 'step-badge ok';
-  $('scanBadge').textContent = `${result.messages.length} message${result.messages.length === 1 ? '' : 's'}`;
+  byId('filters').disabled = result.messages.length === 0;
+  byId('filters').hidden = result.messages.length === 0;
+  byId('scanBadge').hidden = false;
+  byId('scanBadge').className = 'step-badge ok';
+  byId('scanBadge').textContent = i18nInstagramText('igMessageCount', [String(result.messages.length)]);
   setStep('scanCard', 'done');
   setStep('deleteCard', result.messages.length ? 'active' : 'disabled');
-  $('oldestFirst').disabled = result.messages.length === 0;
-  $('deleteBadge').hidden = result.messages.length === 0;
-  $('deleteBadge').className = 'step-badge';
-  $('deleteBadge').textContent = `${result.messages.length} ready to delete`;
-  chooseFilter();
+  byId('oldestFirst').disabled = result.messages.length === 0;
+  byId('deleteBadge').hidden = result.messages.length === 0;
+  byId('deleteBadge').className = 'step-badge';
+  byId('deleteBadge').textContent = i18nInstagramText('igReadyCount', [String(result.messages.length)]);
+  rebuildDeletionSelection();
 }
 
-function chooseFilter() {
-  if (!state.scan) return;
+function rebuildDeletionSelection() {
+  if (!workflowState.scan) return;
   const selected = document.querySelector('input[name=range]:checked').value;
-  $('customRange').hidden = selected !== 'custom';
+  byId('customRange').hidden = selected !== 'custom';
   const days = selected === 'all' || selected === 'custom' ? null : Number(selected);
   const boundary = days ? Date.now() - days * 86400000 : 0;
-  state.filtered = state.scan.messages.filter(message => {
-    const timestamp = messageTime(message);
+  workflowState.filtered = workflowState.scan.messages.filter(message => {
+    const timestamp = normalizeMessageTime(message);
     if (selected === 'all') return true;
     if (selected === 'custom') {
-      const from = $('dateFrom').value ? new Date(`${$('dateFrom').value}T00:00:00`).getTime() : -Infinity;
-      const to = $('dateTo').value ? new Date(`${$('dateTo').value}T23:59:59.999`).getTime() : Infinity;
+      const from = byId('dateFrom').value ? new Date(`${byId('dateFrom').value}T00:00:00`).getTime() : -Infinity;
+      const to = byId('dateTo').value ? new Date(`${byId('dateTo').value}T23:59:59.999`).getTime() : Infinity;
       return timestamp && timestamp >= from && timestamp <= to;
     }
     return timestamp && timestamp < boundary;
   });
-  $('customCount').textContent = selected === 'custom' ? state.filtered.length : counts(state.scan.messages).all;
-  $('deleteButton').textContent = state.filtered.length === 0
-    ? 'Nothing in this range'
-    : selected === 'all' ? 'Unsend all' : `Unsend ${state.filtered.length} message${state.filtered.length === 1 ? '' : 's'}`;
-  $('deleteButton').disabled = state.filtered.length === 0;
+  byId('customCount').textContent = selected === 'custom' ? workflowState.filtered.length : bucketMessagesByAge(workflowState.scan.messages).all;
+  byId('deleteButton').textContent = workflowState.filtered.length === 0
+    ? i18nInstagramText('igNothingInRange')
+    : selected === 'all' ? i18nInstagramText('igUnsendAll') : i18nInstagramText('igUnsendCount', [String(workflowState.filtered.length)]);
+  byId('deleteButton').disabled = workflowState.filtered.length === 0;
 }
 
-function restoreScan(job) {
-  if (job.label) renderConversation(job);
+function restoreInventoryJob(job) {
+  if (job.label) paintThreadIdentity(job);
   if (job.status === 'running') {
-    state.running = 'scan';
-    $('scanButton').disabled = true;
-    $('scanStop').disabled = false;
-    $('scanActions').hidden = false;
-    $('scanProgress').hidden = false;
-    updateScanProgress({ phase: job.progress?.pages ? 'scanning' : 'resolving', ...(job.progress || {}) });
+    workflowState.running = 'ig-inventory-pass';
+    byId('inventoryLaunch').disabled = true;
+    byId('inventoryAbort').disabled = false;
+    byId('scanActions').hidden = false;
+    byId('inventoryMeter').hidden = false;
+    paintInventoryProgress({ phase: job.progress?.pages ? 'scanning' : 'resolving', ...(job.progress || {}) });
     return;
   }
   if (job.result?.messages) {
-    applyScan({ ...job.result, threadId: job.threadId, label: job.label, users: job.users, group: job.group });
-    if (job.status === 'stopped') { $('scanLabel').textContent = '⏹ Scan stopped'; $('scanBar').style.width = `${Math.min(95, 20 + (job.result.pages || 0) * 4)}%`; }
-    if (job.status === 'error') { $('scanLabel').textContent = job.error || 'Scan failed'; }
+    applyInventoryResult({ ...job.result, threadId: job.threadId, label: job.label, users: job.users, group: job.group });
+    if (job.status === 'stopped') { byId('scanLabel').textContent = i18nInstagramText('igScanStopped'); byId('scanBar').style.width = `${Math.min(95, 20 + (job.result.pages || 0) * 4)}%`; }
+    if (job.status === 'error') { byId('scanLabel').textContent = job.error || i18nInstagramText('igScanFailed'); }
   }
 }
 
-async function startScan() {
-  const scannedRawId = state.status?.conversation?.rawId || null;
-  $('scanButton').disabled = true; $('scanProgress').hidden = false; $('scanResult').hidden = true;
-  $('scanStop').disabled = false;
-  $('scanActions').hidden = false;
-  state.running = 'scan';
-  $('scanLabel').textContent = 'Finding your conversation…';
-  const result = await send('scan');
-  $('scanButton').disabled = false;
-  $('scanStop').disabled = true;
-  $('scanActions').hidden = true;
-  state.running = null;
-  if (!scannedRawId || state.status?.conversation?.rawId !== scannedRawId) return;
+async function launchInventoryPass() {
+  const scannedRawId = workflowState.status?.conversation?.rawId || null;
+  byId('inventoryLaunch').disabled = true; byId('inventoryMeter').hidden = false; byId('scanResult').hidden = true;
+  byId('inventoryAbort').disabled = false;
+  byId('scanActions').hidden = false;
+  workflowState.running = 'ig-inventory-pass';
+  byId('scanLabel').textContent = i18nInstagramText('igFindingConversation');
+  const result = await dispatchPanelRequest('ig-inventory-pass');
+  byId('inventoryLaunch').disabled = false;
+  byId('inventoryAbort').disabled = true;
+  byId('scanActions').hidden = true;
+  workflowState.running = null;
+  if (!scannedRawId || workflowState.status?.conversation?.rawId !== scannedRawId) return;
   if (result.error && !result.messages?.length) {
-    $('scanProgress').hidden = false;
-    $('scanLabel').textContent = result.error;
-    $('scanPercent').textContent = '';
-    $('scanBar').style.width = '100%';
+    byId('inventoryMeter').hidden = false;
+    byId('scanLabel').textContent = result.error;
+    byId('scanPercent').textContent = '';
+    byId('scanBar').style.width = '100%';
     return;
   }
-  applyScan(result);
-  if (result.error) $('scanLabel').textContent = result.error;
-  else if (result.stopped) $('scanLabel').textContent = '⏹ Scan stopped';
+  applyInventoryResult(result);
+  if (result.error) byId('scanLabel').textContent = result.error;
+  else if (result.stopped) byId('scanLabel').textContent = i18nInstagramText('igScanStopped');
 }
 
-function updateScanProgress(message) {
+function paintInventoryProgress(message) {
   if (message.phase === 'resolving') {
-    $('scanLabel').textContent = 'Finding your conversation…';
-    $('scanPercent').textContent = '';
-    $('scanBar').style.width = '12%';
+    byId('scanLabel').textContent = i18nInstagramText('igFindingConversation');
+    byId('scanPercent').textContent = '';
+    byId('scanBar').style.width = '12%';
     return;
   }
-  if (message.phase === 'resolved') { renderConversation(message); $('scanLabel').textContent = `Scanning ${message.label}…`; return; }
-  $('scanLabel').textContent = `Scanning · page ${message.pages}`;
-  $('scanPercent').textContent = `${message.total || 0} msgs · ${message.mine || 0} yours`;
-  $('scanBar').style.width = `${Math.min(92, 8 + message.pages * 2)}%`;
+  if (message.phase === 'resolved') { paintThreadIdentity(message); byId('scanLabel').textContent = i18nInstagramText('igScanningConversation', [message.label]); return; }
+  byId('scanLabel').textContent = i18nInstagramText('igScanningPage', [String(message.pages)]);
+  byId('scanPercent').textContent = i18nInstagramText('igScanCounts', [String(message.total || 0), String(message.mine || 0)]);
+  byId('scanBar').style.width = `${Math.min(92, 8 + message.pages * 2)}%`;
+  if ((message.total || 0) > 300 && !heavyThreadOfferShown) {
+    heavyThreadOfferShown = true;
+    byId('heavyThreadOffer').hidden = false;
+  }
 }
 
-function askDelete() {
-  const count = state.filtered.length;
+function confirmKnownQueuePurge() {
+  pendingDeleteMode = 'scanned';
+  const count = workflowState.filtered.length;
   const minutes = Math.ceil(count * 3.5 / 60);
-  $('dialogTitle').textContent = `Unsend ${count} message${count === 1 ? '' : 's'}?`;
-  $('dialogText').textContent = `${state.scan.label || 'Conversation'}\n\nEstimated time: ~${minutes} minute${minutes === 1 ? '' : 's'} (about 3.5 seconds between each message).\n\nThis can't be undone.`;
-  $('confirmDialog').textContent = `Unsend ${count} message${count === 1 ? '' : 's'}`;
-  $('dialog').hidden = false;
+  byId('dialogTitle').textContent = i18nInstagramText('igConfirmUnsendTitle', [String(count)]);
+  byId('dialogText').textContent = i18nInstagramText('igConfirmUnsendText', [workflowState.scan.label || i18nInstagramText('igConversation'), String(minutes)]);
+  byId('confirmDialog').textContent = i18nInstagramText('igUnsendCount', [String(count)]);
+  byId('dialog').hidden = false;
 }
 
-async function confirmDelete() {
-  const access = await refreshAccess();
+function confirmStreamingPurge() {
+  pendingDeleteMode = 'streaming';
+  byId('dialogTitle').textContent = i18nInstagramText('igDeleteWithoutScanningConfirm');
+  byId('dialogText').textContent = i18nInstagramText('igDeleteWithoutScanningWarning');
+  byId('confirmDialog').textContent = i18nInstagramText('igStartDeletingNow');
+  byId('dialog').hidden = false;
+}
+
+async function launchStreamingPurge() {
+  const access = await synchronizeEntitlement();
   if (!access.unlimited && access.remaining <= 0) {
-    $('dialog').hidden = true;
-    openUpgrade(true);
+    byId('dialog').hidden = true;
+    presentUpgradeOffer(true);
     return;
   }
-  const deletedRawId = state.status?.conversation?.rawId || null;
-  $('dialog').hidden = true;
-  $('deleteButton').disabled = true; $('deleteProgress').hidden = false;
-  $('deleteStop').disabled = false;
-  $('deleteActions').hidden = false;
-  $('filters').disabled = true;
-  $('oldestFirst').disabled = true;
-  state.running = 'delete';
-  renderAccess();
-  const result = await send({ type: 'delete', threadId: state.scan.threadId, messages: state.filtered, oldestFirst: $('oldestFirst').checked });
-  $('deleteStop').disabled = true;
-  $('deleteActions').hidden = true;
-  $('filters').disabled = false;
-  $('oldestFirst').disabled = false;
-  state.running = null;
-  renderAccess();
-  if (!deletedRawId || state.status?.conversation?.rawId !== deletedRawId) return;
-  if (result.error) { $('deleteLabel').textContent = result.error; return; }
-  $('deleteLabel').textContent = result.limitReached ? 'Daily free limit reached' : result.stopped ? 'Stopped' : result.rateLimited ? '⚠ Instagram briefly blocked us' : '✓ Unsend complete';
-  if (result.limitReached) openUpgrade(true);
-  if (Array.isArray(result.deletedItemIds) && state.scan) {
-    const deleted = new Set(result.deletedItemIds);
-    state.scan.messages = state.scan.messages.filter(message => !deleted.has(message.itemId));
-    applyScan({ ...state.scan, total: Number($('totalCount').textContent) || 0 });
+  byId('dialog').hidden = true;
+  byId('inventoryLaunch').disabled = true;
+  byId('livePurgeLaunch').disabled = true;
+  byId('heavyThreadOffer').hidden = true;
+  byId('purgeMeter').hidden = false;
+  byId('purgeAbort').disabled = false;
+  byId('deleteActions').hidden = false;
+  byId('deleteLabel').textContent = i18nInstagramText('igScanningAndDeleting');
+  byId('deletePercent').textContent = '';
+  byId('deleteBar').style.width = '12%';
+  setStep('scanCard', 'done');
+  setStep('deleteCard', 'active');
+  workflowState.running = 'ig-purge-pass';
+  paintEntitlementMeter();
+  const result = await dispatchPanelRequest('cms.instagram.purge.streaming.start');
+  workflowState.running = null;
+  byId('purgeAbort').disabled = true;
+  byId('deleteActions').hidden = true;
+  if (result.error) byId('deleteLabel').textContent = result.error;
+  else if (result.limitReached) byId('deleteLabel').textContent = i18nInstagramText('igDailyLimitReached');
+  else if (result.stopped) byId('deleteLabel').textContent = i18nInstagramText('stopped');
+  else byId('deleteLabel').textContent = i18nInstagramText('igUnsendComplete');
+  if (result.limitReached) presentUpgradeOffer(true);
+  enqueueMilestone(result.jobId, result.deleted || 0);
+  await synchronizeInstagramPanel();
+}
+
+async function launchKnownQueuePurge() {
+  if (pendingDeleteMode === 'streaming') return launchStreamingPurge();
+  const access = await synchronizeEntitlement();
+  if (!access.unlimited && access.remaining <= 0) {
+    byId('dialog').hidden = true;
+    presentUpgradeOffer(true);
+    return;
   }
-  $('deleteButton').disabled = state.filtered.length === 0;
-  await maybeAskForReview(result);
+  const deletedRawId = workflowState.status?.conversation?.rawId || null;
+  byId('dialog').hidden = true;
+  byId('deleteButton').disabled = true; byId('purgeMeter').hidden = false;
+  byId('purgeAbort').disabled = false;
+  byId('deleteActions').hidden = false;
+  byId('filters').disabled = true;
+  byId('oldestFirst').disabled = true;
+  workflowState.running = 'ig-purge-pass';
+  paintEntitlementMeter();
+  const result = await dispatchPanelRequest({ type: 'ig-purge-pass', threadId: workflowState.scan.threadId, messages: workflowState.filtered, oldestFirst: byId('oldestFirst').checked });
+  byId('purgeAbort').disabled = true;
+  byId('deleteActions').hidden = true;
+  byId('filters').disabled = false;
+  byId('oldestFirst').disabled = false;
+  workflowState.running = null;
+  paintEntitlementMeter();
+  if (!deletedRawId || workflowState.status?.conversation?.rawId !== deletedRawId) return;
+  if (result.error) { byId('deleteLabel').textContent = result.error; return; }
+  byId('deleteLabel').textContent = result.limitReached ? i18nInstagramText('igDailyLimitReached') : result.stopped ? i18nInstagramText('stopped') : result.rateLimited ? i18nInstagramText('igRateLimited') : i18nInstagramText('igUnsendComplete');
+  if (result.limitReached) presentUpgradeOffer(true);
+  if (Array.isArray(result.deletedItemIds) && workflowState.scan) {
+    const deleted = new Set(result.deletedItemIds);
+    workflowState.scan.messages = workflowState.scan.messages.filter(message => !deleted.has(message.itemId));
+    applyInventoryResult({ ...workflowState.scan, total: Number(byId('totalCount').textContent) || 0 });
+  }
+  byId('deleteButton').disabled = workflowState.filtered.length === 0;
+  enqueueMilestone(result.jobId, result.deleted || 0);
 }
 
-function updateDeleteProgress(message) {
-  const percent = message.total ? Math.round(message.current / message.total * 100) : 0;
-  $('deleteProgress').hidden = false;
-  $('deleteStop').disabled = false;
-  $('deleteActions').hidden = false;
-  $('deleteLabel').textContent = message.needsTab
-    ? 'Instagram tab closed. Reopen the conversation and deletion resumes on its own.'
-    : message.cooldown ? 'Instagram is pushing back, slowing down and retrying...' : `Unsending · ${message.current || 0}/${message.total || 0}`;
-  $('deletePercent').textContent = `${percent}%`;
-  $('deleteBar').style.width = `${percent}%`;
-  $('deleteStats').textContent = `${message.deleted || 0} deleted · ${message.failed || 0} failed`;
-  renderAccess();
-  if (message.limitReached) openUpgrade(true);
+function paintPurgeProgress(message) {
+  const percent = message.total ? Math.round(message.current / message.total * 100) : null;
+  byId('purgeMeter').hidden = false;
+  byId('purgeAbort').disabled = false;
+  byId('deleteActions').hidden = false;
+  byId('deleteLabel').textContent = message.needsTab
+    ? i18nInstagramText('igTabClosed')
+    : message.cooldown ? i18nInstagramText('igCooldown') : message.streaming ? i18nInstagramText('igStreamingProgress', [String(message.scanned || 0), String(message.deleted || 0)]) : `Unsending · ${message.current || 0}/${message.total || 0}`;
+  byId('deletePercent').textContent = percent === null ? i18nInstagramText('igLoadingOlder') : `${percent}%`;
+  byId('deleteBar').style.width = percent === null ? `${Math.min(90, 12 + (message.pages || 0) * 4)}%` : `${percent}%`;
+  byId('deleteStats').textContent = i18nInstagramText('igDeleteStats', [String(message.deleted || 0), String(message.failed || 0)]);
+  enqueueMilestone(message.jobId, message.deleted || 0);
+  paintEntitlementMeter();
+  if (message.limitReached) presentUpgradeOffer(true);
 }
 
-function restoreDelete(job) {
+function restorePurgeJob(job) {
   if (!job.progress) return;
   if (job.parentScan?.result?.messages) {
     const removed = new Set(job.result?.deletedItemIds || []);
     const messages = job.parentScan.result.messages.filter(message => !removed.has(message.itemId));
-    applyScan({ ...job.parentScan.result, messages, threadId: job.parentScan.threadId, rawId: job.parentScan.rawId,
+    applyInventoryResult({ ...job.parentScan.result, messages, threadId: job.parentScan.threadId, rawId: job.parentScan.rawId,
       label: job.parentScan.label, users: job.parentScan.users, group: job.parentScan.group });
   } else {
-    state.scan = { threadId: job.threadId, messages: job.messages || [], label: job.label || 'Conversation' };
+    workflowState.scan = { threadId: job.threadId, messages: job.messages || [], label: job.label || 'Conversation' };
+    if (job.streaming) {
+      setStep('scanCard', 'done');
+      setStep('deleteCard', 'active');
+      byId('inventoryLaunch').disabled = true;
+      byId('livePurgeLaunch').disabled = true;
+    }
   }
-  updateDeleteProgress(job.progress);
-  $('deleteStop').disabled = job.status !== 'running';
-  $('deleteActions').hidden = job.status !== 'running';
-  $('filters').disabled = job.status === 'running';
-  $('oldestFirst').disabled = job.status === 'running';
+  paintPurgeProgress(job.progress);
+  byId('purgeAbort').disabled = job.status !== 'running';
+  byId('deleteActions').hidden = job.status !== 'running';
+  byId('filters').disabled = job.status === 'running';
+  byId('oldestFirst').disabled = job.status === 'running';
   if (job.status !== 'running') {
-    state.running = null;
-    $('deleteLabel').textContent = job.status === 'done' ? '✓ Unsend complete' : job.error || 'Stopped';
-    if (job.status === 'done') maybeAskForReview({ ...job.result, jobId: job.jobId, done: true });
+    workflowState.running = null;
+    byId('deleteLabel').textContent = job.status === 'done' ? i18nInstagramText('igUnsendComplete') : job.error || i18nInstagramText('stopped');
+    enqueueMilestone(job.jobId, job.result?.deleted || job.progress?.deleted || 0);
   }
 }
 
-$('scanButton').addEventListener('click', startScan);
-$('reloadButton').addEventListener('click', async () => { await send('reloadInstagram'); $('reloadButton').disabled = true; setTimeout(refresh, 1800); });
-$('filters').addEventListener('change', chooseFilter);
-$('dateFrom').addEventListener('input', chooseFilter);
-$('dateTo').addEventListener('input', chooseFilter);
-$('deleteButton').addEventListener('click', askDelete);
-$('cancelDialog').addEventListener('click', () => { $('dialog').hidden = true; });
-$('confirmDialog').addEventListener('click', confirmDelete);
-$('scanStop').addEventListener('click', async () => { $('scanStop').disabled = true; await send('scanStop'); });
-$('deleteStop').addEventListener('click', async () => { $('deleteStop').disabled = true; await send('deleteStop'); });
-$('reviewLater').addEventListener('click', async () => {
-  $('reviewDialog').hidden = true;
-  if (pendingReviewJobId) {
-    await chrome.storage.local.set({ [REVIEW_DISMISSED_JOB_KEY]: pendingReviewJobId });
-    pendingReviewJobId = null;
+byId('inventoryLaunch').addEventListener('click', launchInventoryPass);
+byId('livePurgeLaunch').addEventListener('click', confirmStreamingPurge);
+byId('acceptLivePurge').addEventListener('click', async () => {
+  await dispatchPanelRequest('cms.instagram.inventory.stop');
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const status = await dispatchPanelRequest('cms.instagram.session.read').catch(() => null);
+    if (status?.job?.status !== 'running') break;
+    await new Promise(resolve => setTimeout(resolve, 150));
   }
+  confirmStreamingPurge();
 });
-$('reviewOpen').addEventListener('click', async () => {
-  $('reviewDialog').hidden = true;
-  pendingReviewJobId = null;
-  await chrome.storage.local.set({ [REVIEW_OPENED_KEY]: true });
-  await send('OPEN_REVIEW');
+byId('reloadButton').addEventListener('click', async () => { await dispatchPanelRequest('cms.instagram.tab.reload'); byId('reloadButton').disabled = true; setTimeout(synchronizeInstagramPanel, 1800); });
+byId('filters').addEventListener('change', rebuildDeletionSelection);
+byId('dateFrom').addEventListener('input', rebuildDeletionSelection);
+byId('dateTo').addEventListener('input', rebuildDeletionSelection);
+byId('deleteButton').addEventListener('click', confirmKnownQueuePurge);
+byId('cancelDialog').addEventListener('click', () => { byId('dialog').hidden = true; });
+byId('confirmDialog').addEventListener('click', launchKnownQueuePurge);
+byId('inventoryAbort').addEventListener('click', async () => { byId('inventoryAbort').disabled = true; await dispatchPanelRequest('cms.instagram.inventory.stop'); });
+byId('purgeAbort').addEventListener('click', async () => { byId('purgeAbort').disabled = true; await dispatchPanelRequest('cms.instagram.purge.stop'); });
+byId('milestoneDismiss').addEventListener('click', async () => {
+  byId('milestoneDialog').hidden = true;
+  celebrationOpen = false;
+  presentMilestoneQueue();
 });
-$('accessBadge').addEventListener('click', () => openUpgrade(false));
-$('upgradeButton').addEventListener('click', () => openUpgrade(false));
-$('closeUpgrade').addEventListener('click', () => { $('upgradeDialog').hidden = true; });
-$('purchaseButton').addEventListener('click', async () => { await send('OPEN_PURCHASE'); startLicensePolling(); });
-$('unlockButton').addEventListener('click', async () => {
-  const key = $('licenseInput').value.trim();
+byId('milestoneReview').addEventListener('click', async () => {
+  byId('milestoneDialog').hidden = true;
+  celebrationOpen = false;
+  await rememberReviewClick();
+  await dispatchPanelRequest({ type: 'cms.feedback.review.open', platform: 'instagram' });
+  presentMilestoneQueue();
+});
+byId('igReviewEntry').addEventListener('click', async () => {
+  await rememberReviewClick();
+  await dispatchPanelRequest({ type: 'cms.feedback.review.open', platform: 'instagram' });
+});
+byId('igCompanionOffer').addEventListener('click', () => dispatchPanelRequest({ type: 'cms.companion.open', platform: 'instagram' }));
+byId('accessBadge').addEventListener('click', () => presentUpgradeOffer(false));
+byId('upgradeButton').addEventListener('click', () => presentUpgradeOffer(false));
+byId('closeUpgrade').addEventListener('click', () => { byId('upgradeDialog').hidden = true; });
+byId('purchaseButton').addEventListener('click', async () => { await dispatchPanelRequest('cms.commerce.checkout.open'); monitorInstagramLicense(); });
+byId('unlockButton').addEventListener('click', async () => {
+  const key = byId('licenseInput').value.trim();
   if (!key) return;
-  $('unlockButton').disabled = true;
-  $('licenseMessage').textContent = 'Checking license…';
-  const access = await refreshAccess(true, key);
-  $('unlockButton').disabled = false;
-  $('licenseMessage').textContent = access.unlimited ? 'Unlimited access activated.' : 'That license key is not active.';
-  if (access.unlimited) setTimeout(() => { $('upgradeDialog').hidden = true; }, 700);
+  byId('unlockButton').disabled = true;
+  byId('licenseMessage').textContent = i18nInstagramText('checkingLicense');
+  const access = await synchronizeEntitlement(true, key);
+  byId('unlockButton').disabled = false;
+  byId('licenseMessage').textContent = access.unlimited ? i18nInstagramText('licenseActivated') : i18nInstagramText('licenseInvalid');
+  if (access.unlimited) setTimeout(() => { byId('upgradeDialog').hidden = true; }, 700);
 });
 chrome.runtime.onMessage.addListener(message => {
-  if (message.type === 'ACTIVE_TAB_CHANGED') {
+  if (message.type === 'cms.context.active.changed') {
     if (!message.tab?.active) return;
     if (message.tab.platform !== 'instagram') {
       location.replace(message.tab.platform === 'facebook' ? 'facebook.html' : 'home.html');
     } else {
-      refresh();
+      synchronizeInstagramPanel();
     }
     return;
   }
   // Progress from a job that was just stopped may arrive one event late. Do
   // not let it repopulate steps after the visible tab has already moved away.
-  if (message.type === 'scanProgress' && state.running === 'scan') updateScanProgress(message);
-  if (message.type === 'deleteProgress' && state.running === 'delete') updateDeleteProgress(message);
-  if (message.type === 'conversationChanged') setConversation(message.conversation);
-  if (message.type === 'ACCESS_STATE_CHANGED' && message.access) {
+  if (message.type === 'cms.instagram.inventory.progress' && workflowState.running === 'ig-inventory-pass') paintInventoryProgress(message);
+  if (message.type === 'cms.instagram.purge.progress' && workflowState.running === 'ig-purge-pass') paintPurgeProgress(message);
+  if (message.type === 'cms.instagram.thread.changed') paintThreadSelection(message.conversation);
+  if (message.type === 'cms.entitlement.state.changed' && message.access) {
     accessState = message.access;
-    renderAccess();
-    if (!accessState.unlimited && accessState.used >= accessState.limit) openUpgrade(true);
+    paintEntitlementMeter();
+    if (!accessState.unlimited && accessState.used >= accessState.limit) presentUpgradeOffer(true);
   }
 });
-refresh();
-refreshAccess();
+installLocaleText();
+paintCompanionOffer();
+synchronizeInstagramPanel();
+synchronizeEntitlement();
 // A cheap fallback for Chrome versions that don't reliably deliver tab events
 // to an already-open side panel.
-setInterval(refresh, 2000);
+setInterval(synchronizeInstagramPanel, 2000);

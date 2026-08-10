@@ -2,115 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DM Cleaner</title>
   <link rel="stylesheet" href="instagram.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-mark" aria-hidden="true"><img src="../../assets/icons/icon-48.png" alt=""></div>
-    <div><h1>DM Cleaner</h1><p>Bulk unsend your Instagram DMs</p></div>
-    <button id="accessBadge" class="free-badge">GET UNLIMITED</button>
-  </header>
-
-  <main>
-    <section class="card step-card" id="signInCard">
-      <div class="step-title"><span class="step-number">1</span><h3>Sign in</h3><span id="signInBadge" class="step-badge waiting">Waiting</span></div>
-      <p id="signInText" class="step-copy">Sign in through the Instagram window next to this one.</p>
-      <button id="reloadButton" class="text-button" hidden>Reload Instagram</button>
-    </section>
-
-    <section class="card step-card step-disabled" id="conversationCard">
-      <div class="step-title"><span class="step-number">2</span><h3>Conversation</h3><span id="conversationBadge" class="step-badge waiting">No conversation</span></div>
-      <p id="conversationText" class="step-copy">Open a DM in the Instagram window (click a thread).</p>
-      <div id="conversationEmpty" hidden></div>
-      <div id="conversationInfo" class="person" hidden>
-        <div id="avatar" class="avatar"><img id="avatarImage" alt="" hidden><span id="avatarFallback">IG</span></div>
-        <div class="person-copy"><strong id="conversationHandle">Conversation</strong><p id="conversationName">Ready to scan.</p></div>
-      </div>
-    </section>
-
-    <section class="card step-card step-disabled" id="scanCard">
-      <div class="step-title"><span class="step-number">3</span><h3>Scan the conversation</h3><span id="scanBadge" class="step-badge" hidden>Ready</span></div>
-      <p class="step-copy">Counts the messages you've sent.</p>
-      <button id="scanButton" class="primary-button centered" disabled><span>Scan</span></button>
-      <div id="scanProgress" class="progress-block" hidden>
-        <div class="progress-label"><span id="scanLabel">Scanning…</span><strong id="scanPercent">0 msgs · 0 yours</strong></div>
-        <div class="track"><i id="scanBar"></i></div>
-        <div id="scanActions" class="compact-actions single" hidden><button id="scanStop" disabled>Stop</button></div>
-      </div>
-      <div id="scanResult" class="result-grid" hidden>
-        <div><strong id="totalCount">0</strong><span>Total</span></div>
-        <div><strong id="mineCount">0</strong><span>Yours</span></div>
-      </div>
-    </section>
-
-    <section class="card step-card step-disabled" id="deleteCard">
-      <div class="step-title"><span class="step-number">4</span><h3>Delete</h3><span id="deleteBadge" class="step-badge" hidden>Ready</span></div>
-      <p class="step-copy">About 3.5 seconds before each message deletion, to avoid getting blocked by Instagram.</p>
-      <fieldset id="filters" disabled hidden>
-        <legend>What to delete</legend>
-        <label><input type="radio" name="range" value="all" checked><span>Everything</span><b id="allCount">0</b></label>
-        <label><input type="radio" name="range" value="30"><span>Older than 1 month</span><b id="old30Count">0</b></label>
-        <label><input type="radio" name="range" value="180"><span>Older than 6 months</span><b id="old180Count">0</b></label>
-        <label><input type="radio" name="range" value="365"><span>Older than 1 year</span><b id="old365Count">0</b></label>
-        <label><input type="radio" name="range" value="custom"><span>Custom</span><b id="customCount">0</b></label>
-      </fieldset>
-      <div id="customRange" class="date-range" hidden>
-        <label>From<input id="dateFrom" type="date"></label>
-        <label>To<input id="dateTo" type="date"></label>
-      </div>
-      <label class="direction-option"><input id="oldestFirst" type="checkbox"><span><strong>Stealth mode</strong><small>Deletes from oldest to newest.</small></span><i title="Deletes from oldest to newest. Your old messages go first, so the other person doesn't see your recent messages vanishing.">i</i></label>
-      <button id="deleteButton" class="danger-button" disabled>Unsend all</button>
-      <div id="deleteProgress" class="progress-block" hidden>
-        <div class="progress-label"><span id="deleteLabel">Unsending…</span><strong id="deletePercent">0%</strong></div>
-        <div class="track pink"><i id="deleteBar"></i></div>
-        <p id="deleteStats">0 deleted · 0 failed</p>
-        <div id="deleteActions" class="compact-actions single" hidden><button id="deleteStop" disabled>Stop</button></div>
-      </div>
-      <div id="quotaProgress" class="progress-block quota-progress" hidden>
-        <div class="progress-label"><span>Daily free usage</span><strong id="quotaCount">0/10</strong></div>
-        <div class="track"><i id="quotaBar"></i></div>
-        <div class="quota-footer"><span>Facebook and Instagram cleanup actions share 10 free uses per day.</span><button id="upgradeButton">Get unlimited</button></div>
-      </div>
-    </section>
-
-    <footer class="panel-footer">
-      <p class="privacy-note"><span>◈</span> Your messages stay between your browser and Instagram. No account data is uploaded.</p>
-      <div class="footer-meta">
-        <span id="extensionVersion" class="extension-version">v—</span>
-        <span aria-hidden="true">·</span>
-        <span>By <a href="https://cleanmysocial.verblike.com/" target="_blank" rel="noopener noreferrer">CleanMySocial</a></span>
-      </div>
-    </footer>
-  </main>
-
-  <div id="dialog" class="dialog-backdrop" hidden>
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-      <div class="warning-icon">!</div><h3 id="dialogTitle">Unsend these messages?</h3>
-      <p id="dialogText"></p><div><button id="cancelDialog" class="secondary-button">Cancel</button><button id="confirmDialog" class="danger-button">Unsend</button></div>
-    </div>
-  </div>
-  <div id="reviewDialog" class="dialog-backdrop" hidden>
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
-      <div class="review-icon">★</div>
-      <h3 id="reviewTitle">Your messages are cleaned!</h3>
-      <p>You’ve successfully cleaned your Instagram messages. If DM Cleaner helped you, please leave a quick review—it helps others discover the extension.</p>
-      <div><button id="reviewLater" class="secondary-button">Not now</button><button id="reviewOpen" class="primary-button centered">Leave a review</button></div>
-    </div>
-  </div>
-  <div id="upgradeDialog" class="dialog-backdrop" hidden>
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
-      <div class="review-icon">∞</div>
-      <h3 id="upgradeTitle">Get unlimited cleanup</h3>
-      <p id="upgradeText">The free plan includes 10 successful Facebook or Instagram cleanup actions per day.</p>
-      <button id="purchaseButton" class="primary-button centered">Get unlimited access</button>
-      <p class="license-caption">Already purchased? Enter your license key.</p>
-      <div class="license-row"><input id="licenseInput" type="text" placeholder="License key"><button id="unlockButton" class="secondary-button">Unlock</button></div>
-      <p id="licenseMessage" class="license-message"></p>
-      <button id="closeUpgrade" class="text-button">Not now</button>
-    </div>
-  </div>
-  <script src="instagram.js"></script>
+  <div id="react-root"></div>
+  <script type="module" src="instagram.js"></script>
 </body>
 </html>

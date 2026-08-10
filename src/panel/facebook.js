@@ -34,8 +34,8 @@ const ui = {
   licenseInput: document.querySelector('#licenseInput'),
   unlockButton: document.querySelector('#unlockButton'),
   licenseMessage: document.querySelector('#licenseMessage'),
-  reviewDialog: document.querySelector('#reviewDialog'),
-  reviewButton: document.querySelector('#reviewButton'),
+  fbReviewEntry: document.querySelector('#fbReviewEntry'),
+  fbCompanionOffer: document.querySelector('#fbCompanionOffer'),
   extensionVersion: document.querySelector('#extensionVersion')
 };
 
@@ -45,47 +45,62 @@ let activeOperation = null;
 let refreshGeneration = 0;
 let accessState = { unlimited: false, used: 0, limit: 10, remaining: 10 };
 let licensePoll = null;
-let reviewPromptedForBatch = false;
-let reviewCheckInFlight = false;
-const REVIEW_OPENED_KEY = 'messenger-cleaner-review-opened';
+const REVIEW_STATE_KEY = 'cms.feedback.reviewClicked';
+const LEGACY_REVIEW_STATE_KEY = 'dm-cleaner-review-opened';
+const FACEBOOK_PREFS_KEY = 'cms.facebook.preferences';
+const LEGACY_FACEBOOK_PREFS_KEY = 'settings';
 
-function t(key, substitutions) {
+function i18nText(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || key;
 }
 
-function localize() {
+function applyLocaleCatalog() {
   document.documentElement.lang = chrome.i18n.getUILanguage().split('-')[0];
   document.querySelectorAll('[data-i18n]').forEach(element => {
-    const message = t(element.dataset.i18n);
+    const message = i18nText(element.dataset.i18n);
     if (message) element.textContent = message;
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(element => {
-    const message = t(element.dataset.i18nAria);
+    const message = i18nText(element.dataset.i18nAria);
     if (message) element.setAttribute('aria-label', message);
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-    const message = t(element.dataset.i18nPlaceholder);
+    const message = i18nText(element.dataset.i18nPlaceholder);
     if (message) element.setAttribute('placeholder', message);
   });
 }
 
-function setStep(element, mode) {
+function paintStepState(element, mode) {
   element.classList.remove('step-disabled', 'step-active', 'step-done');
   element.classList.add(`step-${mode}`);
 }
 
 function operationName(operation) {
-  return ({ delete: t('deleteAll'), archive: t('archiveAll'), unarchive: t('restoreAll') })[operation] || t('ready');
+  return ({ delete: i18nText('deleteAll'), archive: i18nText('archiveAll'), unarchive: i18nText('restoreAll') })[operation] || i18nText('ready');
 }
 
-async function loadSettings() {
-  const { settings } = await chrome.storage.local.get('settings');
-  ui.speedSelect.value = settings?.speed || 'normal';
+async function hydrateFacebookPreferences() {
+  const stored = await chrome.storage.local.get([FACEBOOK_PREFS_KEY, LEGACY_FACEBOOK_PREFS_KEY]);
+  const preferences = stored[FACEBOOK_PREFS_KEY] || stored[LEGACY_FACEBOOK_PREFS_KEY] || {};
+  ui.speedSelect.value = preferences.speed || 'normal';
+  if (!stored[FACEBOOK_PREFS_KEY] && stored[LEGACY_FACEBOOK_PREFS_KEY]) {
+    await chrome.storage.local.set({ [FACEBOOK_PREFS_KEY]: preferences });
+    await chrome.storage.local.remove(LEGACY_FACEBOOK_PREFS_KEY);
+  }
 }
 
-async function refresh() {
+async function dispatchMessengerCommand(payload, legacyType) {
+  try {
+    const response = await chrome.tabs.sendMessage(activeTab.id, payload);
+    if (response !== undefined) return response;
+  } catch (_) {}
+  if (!legacyType) return null;
+  return chrome.tabs.sendMessage(activeTab.id, { ...payload, type: legacyType }).catch(() => null);
+}
+
+async function synchronizeFacebookPanel() {
   const generation = ++refreshGeneration;
-  const response = await chrome.runtime.sendMessage({ type: 'GET_ACTIVE_TAB' }).catch(() => null);
+  const response = await chrome.runtime.sendMessage({ type: 'cms.context.active.read' }).catch(() => null);
   if (generation !== refreshGeneration) return;
   activeTab = response?.tab || null;
   page = null;
@@ -96,73 +111,69 @@ async function refresh() {
   }
 
   if (activeTab?.supported) {
-    try {
-      page = await chrome.tabs.sendMessage(activeTab.id, { type: 'GET_PAGE_STATE' });
-    } catch {
-      page = null;
-    }
+    page = await dispatchMessengerCommand({ type: 'cms.facebook.page.read' }, 'GET_PAGE_STATE');
   }
   if (generation !== refreshGeneration) return;
-  render();
+  paintFacebookPanel();
 }
 
-async function refreshAccess(force = false, licenseKey) {
-  const type = force ? 'CHECK_LICENSE' : 'GET_ACCESS_STATE';
+async function synchronizeFacebookEntitlement(force = false, licenseKey) {
+  const type = force ? 'cms.entitlement.license.verify' : 'cms.entitlement.state.read';
   const response = await chrome.runtime.sendMessage({ type, licenseKey }).catch(() => null);
   if (response?.ok && response.access) {
     accessState = response.access;
-    renderAccess();
+    paintFacebookMeter();
   }
   return accessState;
 }
 
-function render() {
-  renderAccess();
+function paintFacebookPanel() {
+  paintFacebookMeter();
   const supported = Boolean(activeTab?.supported);
   ui.unsupportedView.hidden = supported;
   ui.controlsView.hidden = !supported;
   ui.contextDot.classList.toggle('online', supported && Boolean(page));
   ui.contextTitle.textContent = supported
-    ? (page ? t('connectedToMessenger') : t('loadingMessenger'))
-    : t('notOnMessenger');
-  ui.contextUrl.textContent = activeTab?.url ? compactUrl(activeTab.url) : t('noActiveTab');
+    ? (page ? i18nText('connectedToMessenger') : i18nText('loadingMessenger'))
+    : i18nText('notOnMessenger');
+  ui.contextUrl.textContent = activeTab?.url ? shortenTabAddress(activeTab.url) : i18nText('noActiveTab');
 
   if (supported && page) {
-    setStep(ui.connectCard, 'done');
+    paintStepState(ui.connectCard, 'done');
     ui.connectBadge.className = 'step-badge ok';
-    ui.connectBadge.textContent = t('connected');
-    setStep(ui.actionStep, 'active');
+    ui.connectBadge.textContent = i18nText('connected');
+    paintStepState(ui.actionStep, 'active');
     ui.actionBadge.className = 'step-badge';
-    ui.actionBadge.textContent = page.archived ? t('archivedView') : t('inboxView');
+    ui.actionBadge.textContent = page.archived ? i18nText('archivedView') : i18nText('inboxView');
   } else {
-    setStep(ui.connectCard, 'active');
+    paintStepState(ui.connectCard, 'active');
     ui.connectBadge.className = 'step-badge waiting';
-    ui.connectBadge.textContent = supported ? t('loading') : t('waiting');
-    if (ui.actionStep) setStep(ui.actionStep, 'disabled');
-    if (ui.runStep) setStep(ui.runStep, 'disabled');
+    ui.connectBadge.textContent = supported ? i18nText('loading') : i18nText('waiting');
+    if (ui.actionStep) paintStepState(ui.actionStep, 'disabled');
+    if (ui.runStep) paintStepState(ui.runStep, 'disabled');
   }
 
   if (!supported || !page) return;
   const operation = page?.operation || activeOperation;
   activeOperation = operation;
-  renderOperation(operation);
+  paintOperationState(operation);
 
   const running = Boolean(operation?.running);
   const archived = Boolean(page?.archived);
   for (const button of ui.actionButtons) {
     const op = button.dataset.operation;
     button.disabled = running || (op === 'archive' && archived) || (op === 'unarchive' && !archived) || !page;
-    if (op === 'unarchive') button.title = archived ? '' : t('openArchivedTooltip');
-    if (op === 'archive') button.title = archived ? t('archiveUnavailableTooltip') : '';
+    if (op === 'unarchive') button.title = archived ? '' : i18nText('openArchivedTooltip');
+    if (op === 'archive') button.title = archived ? i18nText('archiveUnavailableTooltip') : '';
   }
   if (running) {
-    setStep(ui.actionStep, 'done');
+    paintStepState(ui.actionStep, 'done');
     ui.actionBadge.className = 'step-badge ok';
     ui.actionBadge.textContent = operationName(operation.operation);
   }
 }
 
-function renderOperation(operation) {
+function paintOperationState(operation) {
   const terminal = ['done', 'stopped', 'error', 'limit'].includes(operation?.status);
   const busy = Boolean(operation?.running && !terminal);
   const meteredOperationRunning = busy && ['delete', 'archive', 'unarchive'].includes(operation?.operation);
@@ -174,53 +185,55 @@ function renderOperation(operation) {
   ui.quotaCard.hidden = accessState.unlimited || !meteredOperationRunning;
 
   if (!operation || operation.status === 'ready') {
-    setStep(ui.runStep, 'disabled');
+    paintStepState(ui.runStep, 'disabled');
     ui.runBadge.className = 'step-badge waiting';
-    ui.runBadge.textContent = t('waiting');
-    ui.statusKicker.textContent = t('ready');
-    ui.statusMessage.textContent = t('chooseAction');
+    ui.runBadge.textContent = i18nText('waiting');
+    ui.statusKicker.textContent = i18nText('ready');
+    ui.statusMessage.textContent = i18nText('chooseAction');
     return;
   }
   if (operation.status === 'done') {
-    setStep(ui.runStep, 'done');
+    paintStepState(ui.runStep, 'done');
     ui.runBadge.className = 'step-badge ok';
-    ui.runBadge.textContent = t('complete');
+    ui.runBadge.textContent = i18nText('complete');
   } else {
-    setStep(ui.runStep, 'active');
+    paintStepState(ui.runStep, 'active');
     ui.runBadge.className = operation.status === 'running' ? 'step-badge' : 'step-badge waiting';
     ui.runBadge.textContent = ({
-      running: t('working'), paused: t('paused'), stopped: t('stopped'),
-      error: t('error'), limit: t('freePlanLimit')
-    })[operation.status] || t('working');
+      running: i18nText('working'), paused: i18nText('paused'), stopped: i18nText('stopped'),
+      error: i18nText('error'), limit: i18nText('freePlanLimit')
+    })[operation.status] || i18nText('working');
   }
   ui.statusKicker.textContent = ({
-    running: t('working'), paused: t('paused'), done: t('complete'),
-    stopped: t('stopped'), error: t('error'), limit: t('freePlanLimit')
-  })[operation.status] || t('status');
-  ui.statusMessage.textContent = operation.message || t('working');
-  if (operation.status === 'limit') openUpgrade(true);
-  if (operation.status === 'done') maybeAskForReview(operation);
+    running: i18nText('working'), paused: i18nText('paused'), done: i18nText('complete'),
+    stopped: i18nText('stopped'), error: i18nText('error'), limit: i18nText('freePlanLimit')
+  })[operation.status] || i18nText('status');
+  ui.statusMessage.textContent = operation.message || i18nText('working');
+  if (operation.status === 'limit') presentFacebookUpgrade(true);
 }
 
-async function maybeAskForReview(operation) {
-  if (reviewCheckInFlight || reviewPromptedForBatch || operation.processed < 1) return;
-  reviewCheckInFlight = true;
-  try {
-    const stored = await chrome.storage.local.get(REVIEW_OPENED_KEY);
-    if (stored[REVIEW_OPENED_KEY]) return;
-    reviewPromptedForBatch = true;
-    setTimeout(() => {
-      if (!ui.upgradeDialog.open && !ui.reviewDialog.open) ui.reviewDialog.showModal();
-    }, 450);
-  } finally {
-    reviewCheckInFlight = false;
+async function paintFacebookCompanionOffer() {
+  const stored = await chrome.storage.local.get([REVIEW_STATE_KEY, LEGACY_REVIEW_STATE_KEY]);
+  const opened = Boolean(stored[REVIEW_STATE_KEY] || stored[LEGACY_REVIEW_STATE_KEY]);
+  if (!stored[REVIEW_STATE_KEY] && opened) {
+    await chrome.storage.local.set({ [REVIEW_STATE_KEY]: true });
+    await chrome.storage.local.remove(LEGACY_REVIEW_STATE_KEY);
   }
+  ui.fbReviewEntry.hidden = opened;
+  ui.fbCompanionOffer.hidden = !opened;
 }
 
-function renderAccess() {
+async function openFacebookReview() {
+  await chrome.storage.local.set({ [REVIEW_STATE_KEY]: true });
+  await chrome.storage.local.remove(LEGACY_REVIEW_STATE_KEY);
+  await paintFacebookCompanionOffer();
+  await chrome.runtime.sendMessage({ type: 'cms.feedback.review.open', platform: 'facebook' });
+}
+
+function paintFacebookMeter() {
   const limit = accessState.limit || 10;
   const used = Math.min(limit, Math.max(0, accessState.used || 0));
-  ui.accessBadge.textContent = accessState.unlimited ? t('unlimitedBadge') : t('getUnlimited');
+  ui.accessBadge.textContent = accessState.unlimited ? i18nText('unlimitedBadge') : i18nText('getUnlimited');
   ui.accessBadge.classList.toggle('unlimited', accessState.unlimited);
   ui.accessBadge.disabled = accessState.unlimited;
   const operation = page?.operation || activeOperation;
@@ -233,30 +246,30 @@ function renderAccess() {
   ui.quotaCard.classList.toggle('limit', used >= limit);
 }
 
-function openUpgrade(limitReached = false) {
+function presentFacebookUpgrade(limitReached = false) {
   if (accessState.unlimited) return;
-  ui.upgradeTitle.textContent = limitReached ? t('dailyLimitTitle') : t('upgradeTitle');
-  ui.upgradeDescription.textContent = limitReached ? t('dailyLimitDescription') : t('upgradeDescription');
+  ui.upgradeTitle.textContent = limitReached ? i18nText('dailyLimitTitle') : i18nText('upgradeTitle');
+  ui.upgradeDescription.textContent = limitReached ? i18nText('dailyLimitDescription') : i18nText('upgradeDescription');
   ui.licenseMessage.textContent = '';
   ui.licenseMessage.className = 'license-message';
   if (!ui.upgradeDialog.open) ui.upgradeDialog.showModal();
 }
 
-function startLicensePolling() {
+function monitorFacebookLicense() {
   if (licensePoll) return;
   licensePoll = setInterval(async () => {
-    const access = await refreshAccess(true);
+    const access = await synchronizeFacebookEntitlement(true);
     if (access.unlimited) {
       clearInterval(licensePoll);
       licensePoll = null;
-      ui.licenseMessage.textContent = t('licenseActivated');
+      ui.licenseMessage.textContent = i18nText('licenseActivated');
       ui.licenseMessage.className = 'license-message success';
       setTimeout(() => ui.upgradeDialog.open && ui.upgradeDialog.close(), 700);
     }
   }, 4000);
 }
 
-function compactUrl(url) {
+function shortenTabAddress(url) {
   try {
     const parsed = new URL(url);
     return `${parsed.hostname}${parsed.pathname}`;
@@ -265,12 +278,12 @@ function compactUrl(url) {
   }
 }
 
-async function startOperation(operation) {
+async function launchFacebookOperation(operation) {
   if (!activeTab?.supported || !page) return;
   if (['delete', 'archive', 'unarchive'].includes(operation)) {
-    const access = await refreshAccess();
+    const access = await synchronizeFacebookEntitlement();
     if (!access.unlimited && access.remaining <= 0) {
-      openUpgrade(true);
+      presentFacebookUpgrade(true);
       return;
     }
   }
@@ -284,96 +297,92 @@ async function startOperation(operation) {
     if (result !== 'confirm') return;
   }
 
-  reviewPromptedForBatch = false;
-
-  const response = await chrome.tabs.sendMessage(activeTab.id, {
-    type: 'START_OPERATION',
+  const response = await dispatchMessengerCommand({
+    type: 'cms.facebook.operation.start',
     operation,
     speed: ui.speedSelect.value
-  }).catch(error => ({ ok: false, error: error.message }));
+  }, 'START_OPERATION') || { ok: false, error: i18nText('startFailed') };
 
   if (!response?.ok) {
-    activeOperation = { status: 'error', message: response?.error || t('startFailed'), running: false };
-    renderOperation(activeOperation);
+    activeOperation = { status: 'error', message: response?.error || i18nText('startFailed'), running: false };
+    paintOperationState(activeOperation);
     return;
   }
-  activeOperation = { running: true, operation, processed: 0, status: 'running', message: t('starting') };
-  render();
+  activeOperation = { running: true, operation, processed: 0, status: 'running', message: i18nText('starting') };
+  paintFacebookPanel();
 }
 
-ui.actionButtons.forEach(button => button.addEventListener('click', () => startOperation(button.dataset.operation)));
-ui.openMessengerButton.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'OPEN_MESSENGER' }));
-ui.refreshButton.addEventListener('click', refresh);
-ui.accessBadge.addEventListener('click', () => openUpgrade(false));
-ui.upgradeButton.addEventListener('click', () => openUpgrade(false));
+ui.actionButtons.forEach(button => button.addEventListener('click', () => launchFacebookOperation(button.dataset.operation)));
+ui.openMessengerButton.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'cms.navigation.messenger.open' }));
+ui.refreshButton.addEventListener('click', synchronizeFacebookPanel);
+ui.accessBadge.addEventListener('click', () => presentFacebookUpgrade(false));
+ui.upgradeButton.addEventListener('click', () => presentFacebookUpgrade(false));
 ui.purchaseButton.addEventListener('click', async () => {
-  await chrome.runtime.sendMessage({ type: 'OPEN_PURCHASE' });
-  startLicensePolling();
+  await chrome.runtime.sendMessage({ type: 'cms.commerce.checkout.open' });
+  monitorFacebookLicense();
 });
-ui.reviewButton.addEventListener('click', async () => {
-  await chrome.storage.local.set({ [REVIEW_OPENED_KEY]: true });
-  await chrome.runtime.sendMessage({ type: 'OPEN_REVIEW' });
-  ui.reviewDialog.close();
-});
+ui.fbReviewEntry.addEventListener('click', openFacebookReview);
+ui.fbCompanionOffer.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'cms.companion.open', platform: 'facebook' }));
 ui.unlockButton.addEventListener('click', async () => {
   const key = ui.licenseInput.value.trim();
   if (!key) return;
   ui.unlockButton.disabled = true;
-  ui.licenseMessage.textContent = t('checkingLicense');
+  ui.licenseMessage.textContent = i18nText('checkingLicense');
   ui.licenseMessage.className = 'license-message';
-  const access = await refreshAccess(true, key);
+  const access = await synchronizeFacebookEntitlement(true, key);
   ui.unlockButton.disabled = false;
   if (access.unlimited) {
-    ui.licenseMessage.textContent = t('licenseActivated');
+    ui.licenseMessage.textContent = i18nText('licenseActivated');
     ui.licenseMessage.className = 'license-message success';
     setTimeout(() => ui.upgradeDialog.open && ui.upgradeDialog.close(), 700);
   } else {
-    ui.licenseMessage.textContent = t('licenseInvalid');
+    ui.licenseMessage.textContent = i18nText('licenseInvalid');
     ui.licenseMessage.className = 'license-message error';
   }
 });
 ui.stopButton.addEventListener('click', async () => {
   if (!activeTab?.id) return;
-  await chrome.tabs.sendMessage(activeTab.id, { type: 'STOP_OPERATION' }).catch(() => {});
+  await dispatchMessengerCommand({ type: 'cms.facebook.operation.stop' }, 'STOP_OPERATION');
 });
 ui.confirmCheckbox.addEventListener('change', () => {
   ui.confirmDeleteButton.disabled = !ui.confirmCheckbox.checked;
 });
 ui.speedSelect.addEventListener('change', async () => {
-  await chrome.storage.local.set({ settings: { speed: ui.speedSelect.value } });
+  await chrome.storage.local.set({ [FACEBOOK_PREFS_KEY]: { speed: ui.speedSelect.value } });
 });
 
 chrome.runtime.onMessage.addListener(message => {
-  if (message.type === 'ACTIVE_TAB_CHANGED') {
+  if (message.type === 'cms.context.active.changed') {
     if (!message.tab?.active) return;
     if (message.tab.platform !== 'facebook') {
       location.replace(message.tab.platform === 'instagram' ? 'instagram.html' : 'home.html');
     } else {
-      refresh();
+      synchronizeFacebookPanel();
     }
     return;
   }
-  if (message.type === 'PAGE_STATE' && message.tabId === activeTab?.id) {
+  if (message.type === 'cms.facebook.page.state' && message.tabId === activeTab?.id) {
     page = message;
     activeOperation = message.operation;
-    render();
+    paintFacebookPanel();
     return;
   }
-  if (message.type === 'OPERATION_STATE' && message.tabId === activeTab?.id) {
+  if (message.type === 'cms.facebook.operation.state' && message.tabId === activeTab?.id) {
     activeOperation = message;
     if (page) page.operation = message;
-    render();
+    paintFacebookPanel();
     return;
   }
-  if (message.type === 'ACCESS_STATE_CHANGED' && message.access) {
+  if (message.type === 'cms.entitlement.state.changed' && message.access) {
     accessState = message.access;
-    renderAccess();
-    if (!accessState.unlimited && accessState.used >= accessState.limit) openUpgrade(true);
+    paintFacebookMeter();
+    if (!accessState.unlimited && accessState.used >= accessState.limit) presentFacebookUpgrade(true);
   }
 });
 
-localize();
+applyLocaleCatalog();
 ui.extensionVersion.textContent = `v${chrome.runtime.getManifest().version}`;
-loadSettings();
-refreshAccess();
-refresh();
+paintFacebookCompanionOffer();
+hydrateFacebookPreferences();
+synchronizeFacebookEntitlement();
+synchronizeFacebookPanel();
