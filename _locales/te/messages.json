@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram రోజుకు 100 ఉచిత సందేశ తొలగింపులను అందిస్తుంది." },
+  "fbQuotaExplanation": { "message": "Facebook రోజుకు 20 ఉచిత సంభాషణ చర్యలను అందిస్తుంది." },
+  "fbMilestoneMessage": { "message": "మీరు $1 సంభాషణలను తొలగించారు!" },
   "extName": {
     "message": "Facebook మరియు Instagram అన్ని సందేశాలను తొలగించండి"
   },

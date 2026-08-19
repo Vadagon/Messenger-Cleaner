@@ -66,12 +66,15 @@
         <div class="progress-label"><span id="deleteLabel">Unsending…</span><strong id="deletePercent">0%</strong></div>
         <div class="track pink"><i id="deleteBar"></i></div>
         <p id="deleteStats">0 deleted · 0 failed</p>
-        <div id="deleteActions" class="compact-actions single" hidden><button id="purgeAbort" disabled data-i18n="stop">Stop</button></div>
+        <div id="deleteActions" class="compact-actions single" hidden>
+          <button id="purgeAbort" disabled data-i18n="stop">Stop</button>
+          <button id="purgeResume" class="resume-delete" disabled hidden data-i18n="igStartDeletingNow">Start deleting now</button>
+        </div>
       </div>
       <div id="quotaProgress" class="progress-block quota-progress" hidden>
-        <div class="progress-label"><span data-i18n="dailyFreeUsage">Daily free usage</span><strong id="quotaCount">0/10</strong></div>
+        <div class="progress-label"><span data-i18n="dailyFreeUsage">Daily free usage</span><strong id="quotaCount">0/100</strong></div>
         <div class="track"><i id="quotaBar"></i></div>
-        <div class="quota-footer"><span data-i18n="quotaExplanation">Facebook and Instagram cleanup actions share 10 free uses per day.</span><button id="upgradeButton" data-i18n="getUnlimited">Get unlimited</button></div>
+        <div class="quota-footer"><span data-i18n="igQuotaExplanation">Instagram includes 100 free message deletions per day.</span><button id="upgradeButton" data-i18n="getUnlimited">Get unlimited</button></div>
       </div>
     </section>
 
@@ -80,7 +83,7 @@
       <div class="footer-meta">
         <span id="extensionVersion" class="extension-version">v—</span>
         <span aria-hidden="true">·</span>
-        <span>By <a href="https://cleanmysocial.verblike.com/" target="_blank" rel="noopener noreferrer">CleanMySocial</a></span>
+        <span>By <a href="https://cleanmysocial.com/facebook-instagram-cleaner" target="_blank" rel="noopener noreferrer">CleanMySocial</a></span>
       </div>
       <button id="igReviewEntry" class="footer-promo-link" data-i18n="footerReview">Enjoying DM Cleaner? Leave a review</button>
       <button id="igCompanionOffer" class="footer-promotion" hidden>

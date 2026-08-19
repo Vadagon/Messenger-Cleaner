@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "O Instagram inclui 100 exclusões gratuitas de mensagens por dia." },
+  "fbQuotaExplanation": { "message": "O Facebook inclui 20 ações gratuitas em conversas por dia." },
+  "fbMilestoneMessage": { "message": "Você excluiu $1 conversas!" },
   "extName": {
     "message": "Excluir todas as mensagens do Facebook e Instagram"
   },

@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram ஒரு நாளைக்கு 100 இலவச செய்தி நீக்கங்களை வழங்குகிறது." },
+  "fbQuotaExplanation": { "message": "Facebook ஒரு நாளைக்கு 20 இலவச உரையாடல் செயல்களை வழங்குகிறது." },
+  "fbMilestoneMessage": { "message": "நீங்கள் $1 உரையாடல்களை நீக்கியுள்ளீர்கள்!" },
   "extName": {
     "message": "Facebook மற்றும் Instagram அனைத்து செய்திகளையும் நீக்கு"
   },

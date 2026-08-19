@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
   "description": "__MSG_extDescription__",
-  "version": "56",
+  "version": "57",
   "default_locale": "en",
   "minimum_chrome_version": "114",
   "icons": {
@@ -27,7 +27,7 @@
     "https://web.facebook.com/*",
     "https://m.facebook.com/*",
     "https://www.messenger.com/*",
-    "https://cleanmysocial.verblike.com/*"
+    "https://cleanmysocial.com/*"
   ],
   "action": {
     "default_title": "__MSG_extShortName__",
@@ -58,7 +58,7 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' https://www.instagram.com https://cleanmysocial.verblike.com; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net"
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' https://www.instagram.com https://cleanmysocial.com; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net"
   },
   "incognito": "not_allowed"
 }

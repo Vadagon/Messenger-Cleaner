@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram inclut 100 suppressions gratuites de messages par jour." },
+  "fbQuotaExplanation": { "message": "Facebook inclut 20 actions gratuites sur les conversations par jour." },
+  "fbMilestoneMessage": { "message": "Vous avez supprimé $1 conversations !" },
   "extName": {
     "message": "Supprimer tous les messages Facebook et Instagram"
   },

@@ -4,6 +4,7 @@
 
   const state = {
     running: false,
+    operationId: null,
     operation: null,
     processed: 0,
     stopRequested: false,
@@ -61,7 +62,7 @@
   }
 
   async function readFacebookEntitlement() {
-    const response = await chrome.runtime.sendMessage({ type: 'cms.entitlement.state.read' });
+    const response = await chrome.runtime.sendMessage({ type: 'cms.entitlement.state.read', platform: 'facebook' });
     if (!response?.ok || !response.access) throw new Error(response?.error || 'Could not check access.');
     return response.access;
   }
@@ -75,7 +76,7 @@
 
   async function reserveFacebookUsage(operation) {
     if (!['delete', 'archive', 'unarchive'].includes(operation)) return null;
-    const response = await chrome.runtime.sendMessage({ type: 'cms.entitlement.usage.reserve' });
+    const response = await chrome.runtime.sendMessage({ type: 'cms.entitlement.usage.reserve', platform: 'facebook' });
     if (!response?.ok) throw new Error(response?.error || 'Could not reserve daily usage.');
     if (!response.allowed) throw new DailyLimitError();
     return response.reservationId || null;
@@ -136,6 +137,7 @@
   function snapshotMessengerOperation() {
     return {
       running: state.running,
+      operationId: state.operationId,
       operation: state.operation,
       processed: state.processed,
       paused: state.paused,
@@ -359,6 +361,7 @@
 
   async function executeConversationBatch(operation) {
     state.running = true;
+    state.operationId = crypto.randomUUID?.() || `fb-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     state.operation = operation;
     state.processed = 0;
     state.stopRequested = false;

@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram में प्रतिदिन 100 मुफ़्त संदेश डिलीट शामिल हैं।" },
+  "fbQuotaExplanation": { "message": "Facebook में प्रतिदिन 20 मुफ़्त बातचीत कार्रवाइयाँ शामिल हैं।" },
+  "fbMilestoneMessage": { "message": "आपने $1 बातचीत डिलीट की हैं!" },
   "extName": {
     "message": "Facebook और Instagram के सभी संदेश हटाएँ"
   },

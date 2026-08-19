@@ -27,6 +27,11 @@ const ui = {
   confirmDialog: document.querySelector('#confirmDialog'),
   confirmCheckbox: document.querySelector('#confirmCheckbox'),
   confirmDeleteButton: document.querySelector('#confirmDeleteButton'),
+  milestoneDialog: document.querySelector('#milestoneDialog'),
+  milestoneHeading: document.querySelector('#milestoneHeading'),
+  milestoneCopy: document.querySelector('#milestoneCopy'),
+  milestoneDismiss: document.querySelector('#milestoneDismiss'),
+  milestoneReview: document.querySelector('#milestoneReview'),
   upgradeDialog: document.querySelector('#upgradeDialog'),
   upgradeTitle: document.querySelector('#upgradeTitle'),
   upgradeDescription: document.querySelector('#upgradeDescription'),
@@ -43,8 +48,12 @@ let activeTab = null;
 let page = null;
 let activeOperation = null;
 let refreshGeneration = 0;
-let accessState = { unlimited: false, used: 0, limit: 10, remaining: 10 };
+let accessState = { unlimited: false, platform: 'facebook', used: 0, limit: 20, remaining: 20 };
 let licensePoll = null;
+const MILESTONES = [10, 50, 100, 500, 1000];
+const celebratedMilestones = new Set();
+const celebrationQueue = [];
+let celebrationOpen = false;
 const REVIEW_STATE_KEY = 'cms.feedback.reviewClicked';
 const LEGACY_REVIEW_STATE_KEY = 'dm-cleaner-review-opened';
 const FACEBOOK_PREFS_KEY = 'cms.facebook.preferences';
@@ -52,6 +61,10 @@ const LEGACY_FACEBOOK_PREFS_KEY = 'settings';
 
 function i18nText(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || key;
+}
+
+function i18nFacebookLimitText(key) {
+  return i18nText(key).replace(/10|العشرة/g, String(accessState.limit || 20));
 }
 
 function applyLocaleCatalog() {
@@ -77,6 +90,27 @@ function paintStepState(element, mode) {
 
 function operationName(operation) {
   return ({ delete: i18nText('deleteAll'), archive: i18nText('archiveAll'), unarchive: i18nText('restoreAll') })[operation] || i18nText('ready');
+}
+
+function enqueueFacebookMilestone(operation) {
+  if (operation?.operation !== 'delete' || !operation.operationId) return;
+  for (const milestone of MILESTONES) {
+    const key = `${operation.operationId}:${milestone}`;
+    if ((operation.processed || 0) >= milestone && !celebratedMilestones.has(key)) {
+      celebratedMilestones.add(key);
+      celebrationQueue.push(milestone);
+    }
+  }
+  presentFacebookMilestone();
+}
+
+function presentFacebookMilestone() {
+  if (celebrationOpen || !celebrationQueue.length) return;
+  const milestone = celebrationQueue.shift();
+  celebrationOpen = true;
+  ui.milestoneHeading.textContent = i18nText('milestoneTitle');
+  ui.milestoneCopy.textContent = i18nText('fbMilestoneMessage', [String(milestone)]);
+  ui.milestoneDialog.showModal();
 }
 
 async function hydrateFacebookPreferences() {
@@ -119,7 +153,7 @@ async function synchronizeFacebookPanel() {
 
 async function synchronizeFacebookEntitlement(force = false, licenseKey) {
   const type = force ? 'cms.entitlement.license.verify' : 'cms.entitlement.state.read';
-  const response = await chrome.runtime.sendMessage({ type, licenseKey }).catch(() => null);
+  const response = await chrome.runtime.sendMessage({ type, licenseKey, platform: 'facebook' }).catch(() => null);
   if (response?.ok && response.access) {
     accessState = response.access;
     paintFacebookMeter();
@@ -210,6 +244,7 @@ function paintOperationState(operation) {
   })[operation.status] || i18nText('status');
   ui.statusMessage.textContent = operation.message || i18nText('working');
   if (operation.status === 'limit') presentFacebookUpgrade(true);
+  enqueueFacebookMilestone(operation);
 }
 
 async function paintFacebookCompanionOffer() {
@@ -231,7 +266,7 @@ async function openFacebookReview() {
 }
 
 function paintFacebookMeter() {
-  const limit = accessState.limit || 10;
+  const limit = accessState.limit || 20;
   const used = Math.min(limit, Math.max(0, accessState.used || 0));
   ui.accessBadge.textContent = accessState.unlimited ? i18nText('unlimitedBadge') : i18nText('getUnlimited');
   ui.accessBadge.classList.toggle('unlimited', accessState.unlimited);
@@ -248,8 +283,8 @@ function paintFacebookMeter() {
 
 function presentFacebookUpgrade(limitReached = false) {
   if (accessState.unlimited) return;
-  ui.upgradeTitle.textContent = limitReached ? i18nText('dailyLimitTitle') : i18nText('upgradeTitle');
-  ui.upgradeDescription.textContent = limitReached ? i18nText('dailyLimitDescription') : i18nText('upgradeDescription');
+  ui.upgradeTitle.textContent = limitReached ? i18nFacebookLimitText('dailyLimitTitle') : i18nText('upgradeTitle');
+  ui.upgradeDescription.textContent = limitReached ? i18nFacebookLimitText('dailyLimitDescription') : i18nText('upgradeDescription');
   ui.licenseMessage.textContent = '';
   ui.licenseMessage.className = 'license-message';
   if (!ui.upgradeDialog.open) ui.upgradeDialog.showModal();
@@ -322,6 +357,12 @@ ui.purchaseButton.addEventListener('click', async () => {
   monitorFacebookLicense();
 });
 ui.fbReviewEntry.addEventListener('click', openFacebookReview);
+ui.milestoneDialog.addEventListener('close', async () => {
+  const leaveReview = ui.milestoneDialog.returnValue === 'review';
+  celebrationOpen = false;
+  if (leaveReview) await openFacebookReview();
+  presentFacebookMilestone();
+});
 ui.fbCompanionOffer.addEventListener('click', () => chrome.runtime.sendMessage({ type: 'cms.companion.open', platform: 'facebook' }));
 ui.unlockButton.addEventListener('click', async () => {
   const key = ui.licenseInput.value.trim();
@@ -373,7 +414,7 @@ chrome.runtime.onMessage.addListener(message => {
     paintFacebookPanel();
     return;
   }
-  if (message.type === 'cms.entitlement.state.changed' && message.access) {
+  if (message.type === 'cms.entitlement.state.changed' && message.access?.platform === 'facebook') {
     accessState = message.access;
     paintFacebookMeter();
     if (!accessState.unlimited && accessState.used >= accessState.limit) presentFacebookUpgrade(true);

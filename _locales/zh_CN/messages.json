@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram 每天可免费删除 100 条消息。" },
+  "fbQuotaExplanation": { "message": "Facebook 每天提供 20 次免费会话操作。" },
+  "fbMilestoneMessage": { "message": "您已删除 $1 个会话！" },
   "extName": {
     "message": "删除 Facebook 和 Instagram 的所有消息"
   },

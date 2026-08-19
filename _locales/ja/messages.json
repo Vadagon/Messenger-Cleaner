@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagramでは1日100件のメッセージを無料で削除できます。" },
+  "fbQuotaExplanation": { "message": "Facebookでは1日20件の会話操作を無料で利用できます。" },
+  "fbMilestoneMessage": { "message": "$1件の会話を削除しました！" },
   "extName": {
     "message": "Facebook・Instagramの全メッセージ削除"
   },

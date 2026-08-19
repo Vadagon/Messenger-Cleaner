@@ -35,7 +35,7 @@ npm run build
 
 Facebook deletes/archives and successful Instagram unsends share a local allowance of 10 actions per calendar day. Facebook restore actions and Instagram scans are not metered. The anonymous CleanMySocial license key is stored in `chrome.storage.sync`. The licence check asks as `facebook-instagram-cleaner` — not the shared `cleanmysocial` group — so the server can tell which tool is asking and per-product licences are enforceable. A key entitled to this extension unlocks both workflows.
 
-Checkout and license validation use `https://cleanmysocial.verblike.com/`. No Facebook or Instagram message content is sent to the licensing service.
+The upgrade flow opens `https://cleanmysocial.com/facebook-instagram-cleaner`, and license validation uses `https://cleanmysocial.com/`. No Facebook or Instagram message content is sent to the licensing service.
 
 ## Privacy
 

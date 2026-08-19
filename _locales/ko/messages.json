@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram은 하루 100개의 메시지 삭제를 무료로 제공합니다." },
+  "fbQuotaExplanation": { "message": "Facebook은 하루 20개의 대화 작업을 무료로 제공합니다." },
+  "fbMilestoneMessage": { "message": "$1개의 대화를 삭제했습니다!" },
   "extName": {
     "message": "Facebook 및 Instagram 모든 메시지 삭제"
   },

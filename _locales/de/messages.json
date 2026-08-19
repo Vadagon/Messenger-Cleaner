@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram enthält täglich 100 kostenlose Nachrichtenlöschungen." },
+  "fbQuotaExplanation": { "message": "Facebook enthält täglich 20 kostenlose Konversationsaktionen." },
+  "fbMilestoneMessage": { "message": "Du hast $1 Konversationen gelöscht!" },
   "extName": {
     "message": "Alle Nachrichten für Facebook & Instagram löschen"
   },

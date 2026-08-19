@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram günde 100 ücretsiz mesaj silme işlemi sunar." },
+  "fbQuotaExplanation": { "message": "Facebook günde 20 ücretsiz konuşma işlemi sunar." },
+  "fbMilestoneMessage": { "message": "$1 konuşmayı sildiniz!" },
   "extName": {
     "message": "Facebook ve Instagram'daki Tüm Mesajları Sil"
   },

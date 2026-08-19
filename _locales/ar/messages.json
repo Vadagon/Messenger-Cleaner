@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "يتضمن Instagram 100 عملية حذف مجانية للرسائل يوميًا." },
+  "fbQuotaExplanation": { "message": "يتضمن Facebook 20 إجراءً مجانيًا للمحادثات يوميًا." },
+  "fbMilestoneMessage": { "message": "لقد حذفت $1 من المحادثات!" },
   "extName": {
     "message": "حذف جميع رسائل Facebook وInstagram"
   },

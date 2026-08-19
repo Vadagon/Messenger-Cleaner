@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram includes 100 free message deletions per day." },
+  "fbQuotaExplanation": { "message": "Facebook includes 20 free conversation actions per day." },
+  "fbMilestoneMessage": { "message": "You’ve deleted $1 conversations!", "description": "$1 = milestone count" },
   "extensionName": {
     "message": "Messenger Cleaner – Delete All Facebook Messages"
   },

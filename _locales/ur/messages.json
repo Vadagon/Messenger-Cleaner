@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram روزانہ 100 مفت پیغام حذف کرنے کی سہولت دیتا ہے۔" },
+  "fbQuotaExplanation": { "message": "Facebook روزانہ 20 مفت گفتگو کی کارروائیاں دیتا ہے۔" },
+  "fbMilestoneMessage": { "message": "آپ نے $1 گفتگوئیں حذف کر دی ہیں!" },
   "extName": {
     "message": "Facebook اور Instagram کے تمام پیغامات حذف کریں"
   },

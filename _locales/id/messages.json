@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram mencakup 100 penghapusan pesan gratis per hari." },
+  "fbQuotaExplanation": { "message": "Facebook mencakup 20 tindakan percakapan gratis per hari." },
+  "fbMilestoneMessage": { "message": "Anda telah menghapus $1 percakapan!" },
   "extName": {
     "message": "Hapus Semua Pesan Facebook & Instagram"
   },

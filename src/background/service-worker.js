@@ -393,10 +393,10 @@ async function executeStreamingPurge() {
 }
 
 // Shared CleanMySocial access, daily quota, Facebook messaging, and panel routing.
-const PURCHASE_URL = 'https://cleanmysocial.verblike.com/';
+const PURCHASE_URL = 'https://cleanmysocial.com/facebook-instagram-cleaner';
 // Identify this extension specifically, so the server can tell which tool is
 // asking. Asking as 'cleanmysocial' means any purchase unlocks everything.
-const LICENSE_API = 'https://cleanmysocial.verblike.com/api/license?extension=facebook-instagram-cleaner&key=';
+const LICENSE_API = 'https://cleanmysocial.com/api/license?extension=facebook-instagram-cleaner&key=';
 const LICENSE_KEY_STORAGE = 'cms.entitlement.identity';
 const DAILY_USAGE_STORAGE = 'cms.entitlement.dailyMeter';
 const LICENSE_CACHE_STORAGE = 'cms.entitlement.verificationCache';
@@ -408,7 +408,7 @@ const PROMOTED_EXTENSION_IDS = {
   followers: 'kfaklckklmlknieiniakbekofgndfpbp',
   friends: 'fegkbiinmaoipoonnlhekdoefgebmdnj'
 };
-const DAILY_LIMIT = 10;
+const DAILY_LIMITS = { instagram: 100, facebook: 20 };
 const LICENSE_CACHE_TTL = 5 * 60 * 1000;
 let usageQueue = Promise.resolve();
 const meteredReservations = new Map();
@@ -445,18 +445,26 @@ function buildLocalDateStamp() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
+function normalizeMeterPlatform(platform) {
+  return platform === 'facebook' ? 'facebook' : 'instagram';
+}
+
 async function readDailyMeter() {
   const today = buildLocalDateStamp();
   const stored = await chrome.storage.local.get([DAILY_USAGE_STORAGE, LEGACY_DAILY_USAGE_STORAGE]);
   const usage = stored[DAILY_USAGE_STORAGE] || stored[LEGACY_DAILY_USAGE_STORAGE];
-  if (usage?.date === today && Number.isFinite(usage.count)) {
-    if (!stored[DAILY_USAGE_STORAGE]) {
-      await chrome.storage.local.set({ [DAILY_USAGE_STORAGE]: usage });
-      await chrome.storage.local.remove(LEGACY_DAILY_USAGE_STORAGE);
-    }
-    return { date: today, count: Math.max(0, Math.min(DAILY_LIMIT, usage.count)) };
+  if (usage?.date === today && usage.counts) {
+    return {
+      date: today,
+      counts: {
+        instagram: Math.max(0, Math.min(DAILY_LIMITS.instagram, Number(usage.counts.instagram) || 0)),
+        facebook: Math.max(0, Math.min(DAILY_LIMITS.facebook, Number(usage.counts.facebook) || 0))
+      }
+    };
   }
-  const fresh = { date: today, count: 0 };
+  // The previous shared counter cannot be attributed reliably to either
+  // platform, so begin both independent meters fresh during migration.
+  const fresh = { date: today, counts: { instagram: 0, facebook: 0 } };
   await chrome.storage.local.set({ [DAILY_USAGE_STORAGE]: fresh });
   await chrome.storage.local.remove(LEGACY_DAILY_USAGE_STORAGE);
   return fresh;
@@ -487,12 +495,16 @@ async function verifyLicensePass({ force = false, key: suppliedKey } = {}) {
 
 async function assembleEntitlementState(options = {}) {
   const [license, usage] = await Promise.all([verifyLicensePass(options), readDailyMeter()]);
+  const platform = normalizeMeterPlatform(options.platform);
+  const limit = DAILY_LIMITS[platform];
+  const used = usage.counts[platform];
   return {
     unlimited: license.active,
     licenseKey: license.key,
-    used: usage.count,
-    limit: DAILY_LIMIT,
-    remaining: license.active ? null : Math.max(0, DAILY_LIMIT - usage.count),
+    platform,
+    used,
+    limit,
+    remaining: license.active ? null : Math.max(0, limit - used),
     date: usage.date,
     licenseError: license.error || ''
   };
@@ -502,16 +514,18 @@ function broadcastEntitlementState(access) {
   chrome.runtime.sendMessage({ type: 'cms.entitlement.state.changed', access }).catch(() => {});
 }
 
-function reserveUsageSlot() {
+function reserveUsageSlot(requestedPlatform = 'instagram') {
+  const platform = normalizeMeterPlatform(requestedPlatform);
   const task = usageQueue.then(async () => {
-    const access = await assembleEntitlementState();
+    const access = await assembleEntitlementState({ platform });
     if (access.unlimited) return { allowed: true, access, reservationId: null };
-    if (access.used >= DAILY_LIMIT) return { allowed: false, access };
-    const usage = { date: buildLocalDateStamp(), count: access.used + 1 };
+    if (access.used >= access.limit) return { allowed: false, access };
+    const current = await readDailyMeter();
+    const usage = { ...current, counts: { ...current.counts, [platform]: access.used + 1 } };
     await chrome.storage.local.set({ [DAILY_USAGE_STORAGE]: usage });
     const reservationId = crypto.randomUUID?.() || `r-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    meteredReservations.set(reservationId, { date: usage.date });
-    const next = { ...access, used: usage.count, remaining: DAILY_LIMIT - usage.count, date: usage.date };
+    meteredReservations.set(reservationId, { date: usage.date, platform });
+    const next = { ...access, used: usage.counts[platform], remaining: access.limit - usage.counts[platform], date: usage.date };
     broadcastEntitlementState(next);
     return { allowed: true, access: next, reservationId };
   });
@@ -527,9 +541,10 @@ function releaseUsageSlot(reservationId) {
     meteredReservations.delete(reservationId);
     const usage = await readDailyMeter();
     if (usage.date !== reservation.date) return { released: false };
-    const nextUsage = { ...usage, count: Math.max(0, usage.count - 1) };
+    const platform = reservation.platform;
+    const nextUsage = { ...usage, counts: { ...usage.counts, [platform]: Math.max(0, usage.counts[platform] - 1) } };
     await chrome.storage.local.set({ [DAILY_USAGE_STORAGE]: nextUsage });
-    const access = await assembleEntitlementState();
+    const access = await assembleEntitlementState({ platform });
     broadcastEntitlementState(access);
     return { released: true, access };
   });
@@ -628,6 +643,7 @@ if (chrome.sidePanel.onClosed && chrome.sidePanel.close) {
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   const command = canonicalizeCommand(message);
   if (!command?.type) return false;
+  const requestPlatform = command.platform || classifyPlatformUrl(sender.tab?.url);
   if (command.type === 'cms.context.active.read') {
     queryForegroundTab().then(tab => {
       const platform = classifyPlatformUrl(tab?.url);
@@ -652,21 +668,21 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     return true;
   }
   if (command.type === 'cms.entitlement.state.read') {
-    assembleEntitlementState().then(access => respond({ ok: true, access })).catch(error => respond({ ok: false, error: error.message }));
+    assembleEntitlementState({ platform: requestPlatform }).then(access => respond({ ok: true, access })).catch(error => respond({ ok: false, error: error.message }));
     return true;
   }
   if (command.type === 'cms.entitlement.license.verify') {
-    assembleEntitlementState({ force: true, key: command.licenseKey }).then(access => {
+    assembleEntitlementState({ force: true, key: command.licenseKey, platform: requestPlatform }).then(access => {
       broadcastEntitlementState(access); respond({ ok: true, access });
     }).catch(error => respond({ ok: false, error: error.message }));
     return true;
   }
   if (command.type === 'cms.entitlement.usage.record') {
-    recordUsageSlot().then(result => respond({ ok: true, ...result })).catch(error => respond({ ok: false, error: error.message }));
+    recordUsageSlot(requestPlatform).then(result => respond({ ok: true, ...result })).catch(error => respond({ ok: false, error: error.message }));
     return true;
   }
   if (command.type === 'cms.entitlement.usage.reserve') {
-    reserveUsageSlot().then(result => respond({ ok: true, ...result })).catch(error => respond({ ok: false, error: error.message }));
+    reserveUsageSlot(requestPlatform).then(result => respond({ ok: true, ...result })).catch(error => respond({ ok: false, error: error.message }));
     return true;
   }
   if (command.type === 'cms.entitlement.usage.release') {

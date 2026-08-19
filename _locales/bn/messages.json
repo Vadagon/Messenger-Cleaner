@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram-এ প্রতিদিন 100টি বিনামূল্যের মেসেজ ডিলিট অন্তর্ভুক্ত।" },
+  "fbQuotaExplanation": { "message": "Facebook-এ প্রতিদিন 20টি বিনামূল্যের কথোপকথন অ্যাকশন অন্তর্ভুক্ত।" },
+  "fbMilestoneMessage": { "message": "আপনি $1টি কথোপকথন মুছে ফেলেছেন!" },
   "extName": {
     "message": "Facebook ও Instagram-এর সব মেসেজ মুছুন"
   },

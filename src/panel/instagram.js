@@ -1,6 +1,7 @@
 const byId = elementKey => document.getElementById(elementKey);
 const dispatchPanelRequest = type => chrome.runtime.sendMessage(typeof type === 'string' ? { type } : type);
 let workflowState = { status: null, scan: null, filtered: [], running: null };
+let resumePurgeMode = null;
 const REVIEW_STATE_KEY = 'cms.feedback.reviewClicked';
 const LEGACY_REVIEW_STATE_KEY = 'dm-cleaner-review-opened';
 const MILESTONES = [10, 50, 100, 500, 1000];
@@ -9,7 +10,7 @@ const celebrationQueue = [];
 let celebrationOpen = false;
 let pendingDeleteMode = 'scanned';
 let heavyThreadOfferShown = false;
-let accessState = { unlimited: false, used: 0, limit: 10, remaining: 10 };
+let accessState = { unlimited: false, platform: 'instagram', used: 0, limit: 100, remaining: 100 };
 let licensePoll = null;
 let refreshSequence = 0;
 
@@ -17,6 +18,10 @@ byId('extensionVersion').textContent = `v${chrome.runtime.getManifest().version}
 
 function i18nInstagramText(key, substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || key;
+}
+
+function i18nInstagramLimitText(key) {
+  return i18nInstagramText(key).replace(/10|العشرة/g, String(accessState.limit || 100));
 }
 
 function installLocaleText() {
@@ -36,14 +41,14 @@ function installLocaleText() {
 }
 
 async function synchronizeEntitlement(force = false, licenseKey) {
-  const response = await dispatchPanelRequest({ type: force ? 'cms.entitlement.license.verify' : 'cms.entitlement.state.read', licenseKey }).catch(() => null);
+  const response = await dispatchPanelRequest({ type: force ? 'cms.entitlement.license.verify' : 'cms.entitlement.state.read', licenseKey, platform: 'instagram' }).catch(() => null);
   if (response?.ok && response.access) accessState = response.access;
   paintEntitlementMeter();
   return accessState;
 }
 
 function paintEntitlementMeter() {
-  const limit = accessState.limit || 10;
+  const limit = accessState.limit || 100;
   const used = Math.max(0, Math.min(limit, accessState.used || 0));
   byId('accessBadge').textContent = accessState.unlimited ? i18nInstagramText('unlimitedBadge') : i18nInstagramText('getUnlimited');
   byId('accessBadge').classList.toggle('unlimited', accessState.unlimited);
@@ -55,9 +60,9 @@ function paintEntitlementMeter() {
 
 function presentUpgradeOffer(limitReached = false) {
   if (accessState.unlimited) return;
-  byId('upgradeTitle').textContent = limitReached ? i18nInstagramText('dailyLimitTitle') : i18nInstagramText('upgradeTitle');
+  byId('upgradeTitle').textContent = limitReached ? i18nInstagramLimitText('dailyLimitTitle') : i18nInstagramText('upgradeTitle');
   byId('upgradeText').textContent = limitReached
-    ? i18nInstagramText('dailyLimitDescription')
+    ? i18nInstagramLimitText('dailyLimitDescription')
     : i18nInstagramText('upgradeDescription');
   byId('licenseMessage').textContent = '';
   byId('upgradeDialog').hidden = false;
@@ -186,6 +191,10 @@ function resetThreadWorkflow() {
   byId('purgeMeter').hidden = true;
   byId('deleteActions').hidden = true;
   byId('purgeAbort').disabled = true;
+  byId('purgeAbort').hidden = false;
+  byId('purgeResume').disabled = true;
+  byId('purgeResume').hidden = true;
+  resumePurgeMode = null;
   byId('deleteBadge').hidden = true;
   byId('deleteButton').textContent = i18nInstagramText('igUnsendAll');
   byId('deleteButton').disabled = true;
@@ -454,6 +463,9 @@ async function launchStreamingPurge() {
   byId('heavyThreadOffer').hidden = true;
   byId('purgeMeter').hidden = false;
   byId('purgeAbort').disabled = false;
+  byId('purgeAbort').hidden = false;
+  byId('purgeResume').disabled = true;
+  byId('purgeResume').hidden = true;
   byId('deleteActions').hidden = false;
   byId('deleteLabel').textContent = i18nInstagramText('igScanningAndDeleting');
   byId('deletePercent').textContent = '';
@@ -461,11 +473,15 @@ async function launchStreamingPurge() {
   setStep('scanCard', 'done');
   setStep('deleteCard', 'active');
   workflowState.running = 'ig-purge-pass';
+  resumePurgeMode = 'streaming';
   paintEntitlementMeter();
   const result = await dispatchPanelRequest('cms.instagram.purge.streaming.start');
   workflowState.running = null;
   byId('purgeAbort').disabled = true;
-  byId('deleteActions').hidden = true;
+  byId('purgeAbort').hidden = true;
+  byId('purgeResume').disabled = !result.stopped;
+  byId('purgeResume').hidden = !result.stopped;
+  byId('deleteActions').hidden = !result.stopped;
   if (result.error) byId('deleteLabel').textContent = result.error;
   else if (result.limitReached) byId('deleteLabel').textContent = i18nInstagramText('igDailyLimitReached');
   else if (result.stopped) byId('deleteLabel').textContent = i18nInstagramText('stopped');
@@ -487,20 +503,29 @@ async function launchKnownQueuePurge() {
   byId('dialog').hidden = true;
   byId('deleteButton').disabled = true; byId('purgeMeter').hidden = false;
   byId('purgeAbort').disabled = false;
+  byId('purgeAbort').hidden = false;
+  byId('purgeResume').disabled = true;
+  byId('purgeResume').hidden = true;
   byId('deleteActions').hidden = false;
   byId('filters').disabled = true;
   byId('oldestFirst').disabled = true;
   workflowState.running = 'ig-purge-pass';
+  resumePurgeMode = 'scanned';
   paintEntitlementMeter();
   const result = await dispatchPanelRequest({ type: 'ig-purge-pass', threadId: workflowState.scan.threadId, messages: workflowState.filtered, oldestFirst: byId('oldestFirst').checked });
   byId('purgeAbort').disabled = true;
-  byId('deleteActions').hidden = true;
+  byId('purgeAbort').hidden = true;
   byId('filters').disabled = false;
   byId('oldestFirst').disabled = false;
   workflowState.running = null;
   paintEntitlementMeter();
   if (!deletedRawId || workflowState.status?.conversation?.rawId !== deletedRawId) return;
-  if (result.error) { byId('deleteLabel').textContent = result.error; return; }
+  if (result.error) {
+    byId('deleteLabel').textContent = result.error;
+    byId('deleteActions').hidden = true;
+    rebuildDeletionSelection();
+    return;
+  }
   byId('deleteLabel').textContent = result.limitReached ? i18nInstagramText('igDailyLimitReached') : result.stopped ? i18nInstagramText('stopped') : result.rateLimited ? i18nInstagramText('igRateLimited') : i18nInstagramText('igUnsendComplete');
   if (result.limitReached) presentUpgradeOffer(true);
   if (Array.isArray(result.deletedItemIds) && workflowState.scan) {
@@ -509,6 +534,10 @@ async function launchKnownQueuePurge() {
     applyInventoryResult({ ...workflowState.scan, total: Number(byId('totalCount').textContent) || 0 });
   }
   byId('deleteButton').disabled = workflowState.filtered.length === 0;
+  const canResume = Boolean(result.stopped && workflowState.filtered.length);
+  byId('purgeResume').disabled = !canResume;
+  byId('purgeResume').hidden = !canResume;
+  byId('deleteActions').hidden = !canResume;
   enqueueMilestone(result.jobId, result.deleted || 0);
 }
 
@@ -516,6 +545,9 @@ function paintPurgeProgress(message) {
   const percent = message.total ? Math.round(message.current / message.total * 100) : null;
   byId('purgeMeter').hidden = false;
   byId('purgeAbort').disabled = false;
+  byId('purgeAbort').hidden = false;
+  byId('purgeResume').disabled = true;
+  byId('purgeResume').hidden = true;
   byId('deleteActions').hidden = false;
   byId('deleteLabel').textContent = message.needsTab
     ? i18nInstagramText('igTabClosed')
@@ -540,18 +572,28 @@ function restorePurgeJob(job) {
     if (job.streaming) {
       setStep('scanCard', 'done');
       setStep('deleteCard', 'active');
-      byId('inventoryLaunch').disabled = true;
-      byId('livePurgeLaunch').disabled = true;
+      if (job.status === 'running') {
+        byId('inventoryLaunch').disabled = true;
+        byId('livePurgeLaunch').disabled = true;
+      }
     }
   }
+  resumePurgeMode = job.streaming ? 'streaming' : 'scanned';
   paintPurgeProgress(job.progress);
-  byId('purgeAbort').disabled = job.status !== 'running';
-  byId('deleteActions').hidden = job.status !== 'running';
+  const isRunning = job.status === 'running';
+  const canResume = (job.status === 'stopped' || job.status === 'interrupted')
+    && (job.streaming || workflowState.filtered.length > 0);
+  byId('purgeAbort').disabled = !isRunning;
+  byId('purgeAbort').hidden = !isRunning;
+  byId('purgeResume').disabled = !canResume;
+  byId('purgeResume').hidden = !canResume;
+  byId('deleteActions').hidden = !(isRunning || canResume);
   byId('filters').disabled = job.status === 'running';
   byId('oldestFirst').disabled = job.status === 'running';
   if (job.status !== 'running') {
     workflowState.running = null;
     byId('deleteLabel').textContent = job.status === 'done' ? i18nInstagramText('igUnsendComplete') : job.error || i18nInstagramText('stopped');
+    if (canResume) byId('deletePercent').textContent = '';
     enqueueMilestone(job.jobId, job.result?.deleted || job.progress?.deleted || 0);
   }
 }
@@ -576,6 +618,10 @@ byId('cancelDialog').addEventListener('click', () => { byId('dialog').hidden = t
 byId('confirmDialog').addEventListener('click', launchKnownQueuePurge);
 byId('inventoryAbort').addEventListener('click', async () => { byId('inventoryAbort').disabled = true; await dispatchPanelRequest('cms.instagram.inventory.stop'); });
 byId('purgeAbort').addEventListener('click', async () => { byId('purgeAbort').disabled = true; await dispatchPanelRequest('cms.instagram.purge.stop'); });
+byId('purgeResume').addEventListener('click', () => {
+  if (resumePurgeMode === 'streaming') confirmStreamingPurge();
+  else if (workflowState.filtered.length) confirmKnownQueuePurge();
+});
 byId('milestoneDismiss').addEventListener('click', async () => {
   byId('milestoneDialog').hidden = true;
   celebrationOpen = false;
@@ -622,7 +668,7 @@ chrome.runtime.onMessage.addListener(message => {
   if (message.type === 'cms.instagram.inventory.progress' && workflowState.running === 'ig-inventory-pass') paintInventoryProgress(message);
   if (message.type === 'cms.instagram.purge.progress' && workflowState.running === 'ig-purge-pass') paintPurgeProgress(message);
   if (message.type === 'cms.instagram.thread.changed') paintThreadSelection(message.conversation);
-  if (message.type === 'cms.entitlement.state.changed' && message.access) {
+  if (message.type === 'cms.entitlement.state.changed' && message.access?.platform === 'instagram') {
     accessState = message.access;
     paintEntitlementMeter();
     if (!accessState.unlimited && accessState.used >= accessState.limit) presentUpgradeOffer(true);

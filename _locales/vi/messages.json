@@ -1,4 +1,7 @@
 {
+  "igQuotaExplanation": { "message": "Instagram bao gồm 100 lượt xóa tin nhắn miễn phí mỗi ngày." },
+  "fbQuotaExplanation": { "message": "Facebook bao gồm 20 thao tác cuộc trò chuyện miễn phí mỗi ngày." },
+  "fbMilestoneMessage": { "message": "Bạn đã xóa $1 cuộc trò chuyện!" },
   "extName": {
     "message": "Xóa tất cả tin nhắn Facebook & Instagram"
   },
